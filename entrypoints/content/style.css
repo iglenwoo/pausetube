@@ -75,20 +75,68 @@ html.pausetube-scroll-lock body {
   opacity: 0;
 }
 
+/* Holds the orb and the rings it sends out. Tall enough that the outermost
+   ring (168px) stays clear of the title and the phase strip; rings paint
+   behind the text either way. */
+.pausetube-breathe-stage {
+  position: relative;
+  z-index: 0;
+  width: 80px;
+  height: 160px;
+  display: grid;
+  place-items: center;
+}
+
+.pausetube-breathe-stage > * {
+  grid-area: 1 / 1;
+}
+
 .pausetube-breathe-circle {
+  position: relative;
+  z-index: 1;
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: #4338ca; /* exhale: deep indigo */
-  transform: scale(0.7);
-  opacity: 0.5;
-  transition: transform 4s ease-in-out, opacity 4s ease-in-out, background-color 4s ease-in-out;
+  background-color: #a5b4fc; /* exhale: small bright periwinkle spark */
+  transform: scale(0.22);
+  box-shadow: 0 0 12px 3px rgba(165, 180, 252, 0.55);
+  transition: transform 4s ease-in-out, background-color 4s ease-in-out, box-shadow 4s ease-in-out;
 }
 
 .pausetube-breathe-circle.inhaling {
-  background: #a78bfa; /* inhale: bright violet */
+  background-color: #e9d5ff; /* inhale: pale lilac orb with a soft glow */
   transform: scale(1.3);
-  opacity: 1;
+  box-shadow: 0 0 40px 8px rgba(196, 181, 253, 0.35);
+}
+
+/* Soft bands that leave the full orb and drift out while fading. */
+.pausetube-breathe-ring {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 7px solid rgba(233, 213, 255, 0.16);
+  pointer-events: none;
+  opacity: 0;
+  animation: pausetube-ring-out 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) forwards;
+}
+
+@keyframes pausetube-ring-out {
+  0%   { transform: scale(1.3); opacity: 0; }
+  12%  { opacity: 1; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pausetube-breathe-ring {
+    display: none;
+  }
+}
+
+.pausetube-breathe-title,
+.pausetube-breathe-text {
+  position: relative;
+  z-index: 1;
 }
 
 .pausetube-breathe-title {

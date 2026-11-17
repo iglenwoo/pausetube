@@ -235,9 +235,35 @@ export default defineContentScript({
       const EXHALE_S = settings.breatheExhaleSec;
       // The circle's grow/shrink transition is 4s in CSS; override it so the
       // animation tracks the configured inhale/exhale lengths.
-      function setCircleDuration(sec) {
+      // Exhale uses a slower-finishing curve: with ease-in-out the orb looked
+      // fully shrunk while the count still read 1. This one keeps it visibly
+      // shrinking through the last second.
+      const EXHALE_EASE = "cubic-bezier(0.4, 0, 0.75, 0.9)";
+      function setCircleDuration(sec, ease = "ease-in-out") {
         circle.style.transition =
-          `transform ${sec}s ease-in-out, opacity ${sec}s ease-in-out, background-color ${sec}s ease-in-out`;
+          `transform ${sec}s ${ease}, background-color ${sec}s ${ease}, box-shadow ${sec}s ${ease}`;
+      }
+
+      // While the orb is full, soft bands keep leaving it and drifting out.
+      // They start a second before the inhale ends (the hold alone is only 1s)
+      // and stop when the exhale begins; bands already out finish fading.
+      const stage = banner.querySelector(".pausetube-breathe-stage");
+      let ringTimer = null;
+      function spawnRing() {
+        if (!banner.isConnected) return stopRings();
+        const ring = document.createElement("div");
+        ring.className = "pausetube-breathe-ring";
+        ring.addEventListener("animationend", () => ring.remove());
+        stage.insertBefore(ring, circle);
+      }
+      function startRings() {
+        if (ringTimer) return;
+        spawnRing();
+        ringTimer = setInterval(spawnRing, 800);
+      }
+      function stopRings() {
+        clearInterval(ringTimer);
+        ringTimer = null;
       }
       const PHASES = ["ready", "inhale", "hold", "exhale"];
 
@@ -278,17 +304,20 @@ export default defineContentScript({
           inhaleElapsed++;
           if (inhaleElapsed < INHALE_S) {
             countLabel.textContent = INHALE_S - inhaleElapsed;
+            if (INHALE_S - inhaleElapsed === 1) startRings();
           } else {
             clearInterval(inhaleTick);
             // t=5s: hold
             setActivePhase("hold");
             countLabel.textContent = "";
+            startRings();
 
             setTimeout(() => {
               // t=6s: exhale
+              stopRings();
               setActivePhase("exhale");
               countLabel.textContent = EXHALE_S;
-              setCircleDuration(EXHALE_S);
+              setCircleDuration(EXHALE_S, EXHALE_EASE);
               circle.classList.remove("inhaling");
 
               let exhaleElapsed = 0;
@@ -355,7 +384,9 @@ export default defineContentScript({
       banner.innerHTML = `
         <div class="pausetube-phase-breathe">
           <div class="pausetube-breathe-title">Deep Breath</div>
-          <div class="pausetube-breathe-circle"></div>
+          <div class="pausetube-breathe-stage">
+            <div class="pausetube-breathe-circle"></div>
+          </div>
           <div class="pausetube-breathe-text">
             <div class="pausetube-breathe-viewport">
               <div class="pausetube-breathe-strip">
