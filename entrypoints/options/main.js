@@ -42,6 +42,10 @@ function fieldHtml(spec) {
       `<span class="unit">${esc(spec.unit)}</span>`;
   } else if (spec.type === "minutes-list") {
     control = `<div class="chips" id="${id}" data-key="${spec.key}"></div>`;
+  } else if (spec.type === "select") {
+    control = `<select id="${id}" data-key="${spec.key}">${spec.options
+      .map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`)
+      .join("")}</select>`;
   } else if (spec.type === "text") {
     control = `<input type="text" id="${id}" data-key="${spec.key}" maxlength="${spec.maxLength}"
       placeholder="${esc(spec.placeholder || "")}" spellcheck="false" />`;
@@ -79,7 +83,7 @@ function apiKeyFieldHtml() {
     <div class="field">
       <label for="${API_KEY_ID}">
         <span class="field-label">Anthropic API key</span>
-        <span class="field-help">Stored only in this browser. Create one at console.anthropic.com. Each summary costs a few cents or less.</span>
+        <span class="field-help">Used only with the Anthropic API. Stored only in this browser. Create one at console.anthropic.com. Each summary costs a few cents.</span>
       </label>
       <div class="control">
         <input type="password" id="${API_KEY_ID}" placeholder="sk-ant-..." autocomplete="off" spellcheck="false" />
@@ -162,7 +166,7 @@ function loadValues(settings) {
     if (spec.type === "bool") el.checked = Boolean(v);
     else if (spec.type === "number") el.value = v / spec.scale;
     else if (spec.type === "minutes-list") renderChips(el, v || []);
-    else if (spec.type === "text") el.value = v ?? "";
+    else if (spec.type === "text" || spec.type === "select") el.value = v ?? "";
   }
 }
 
@@ -173,7 +177,7 @@ function readValue(spec, el) {
     return Number.isFinite(n) ? Math.round(n * spec.scale) : undefined;
   }
   if (spec.type === "minutes-list") return chipValues(el);
-  if (spec.type === "text") return el.value;
+  if (spec.type === "text" || spec.type === "select") return el.value;
 }
 
 function collectPatch() {
@@ -205,15 +209,21 @@ function onChange(e) {
     return;
   }
   if (!e.target.dataset.key) return;
-  if (e.target.dataset.key === "summaryEnabled" && e.target.checked) {
-    // Ask for api.anthropic.com access only when the summary is turned on. The
-    // request must start inside the click, before any await.
+  const key = e.target.dataset.key;
+  const usesApi =
+    document.getElementById(controlId("summaryEnabled")).checked &&
+    document.getElementById(controlId("summarySource")).value === "anthropic";
+  if ((key === "summaryEnabled" || key === "summarySource") && usesApi) {
+    // Ask for api.anthropic.com access only when the Anthropic API is chosen.
+    // The request must start inside the user's input, before any await.
     chrome.permissions.request({ origins: API_ORIGINS }).then((granted) => {
       if (granted) {
         save();
       } else {
-        e.target.checked = false;
-        flash("The summary needs access to api.anthropic.com");
+        if (key === "summaryEnabled") e.target.checked = false;
+        else e.target.value = "youtube";
+        flash("The Anthropic API needs access to api.anthropic.com");
+        save();
       }
     });
     return;

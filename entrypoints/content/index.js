@@ -3,6 +3,7 @@
 
 import { PauseTubeConfig as CONFIG } from "@/utils/config";
 import { fetchTranscript } from "@/utils/transcript";
+import { askYouTube, closeAskPanel, syntheticKeyEvents } from "@/utils/ask";
 import "./style.css";
 
 export default defineContentScript({
@@ -166,7 +167,7 @@ export default defineContentScript({
       }
 
       function onKeyDown(e) {
-        if (!isTop()) return;
+        if (!isTop() || syntheticKeyEvents.has(e)) return;
 
         if (!container.contains(e.target)) {
           // Focus escaped (or never landed): swallow the key and pull it back.
@@ -193,7 +194,8 @@ export default defineContentScript({
 
       // keypress/keyup carry YouTube shortcuts of their own, and nothing in the
       // dialogs listens for them.
-      const swallow = (e) => { if (isTop()) e.stopPropagation(); };
+      // The summary's own key event to YouTube's Ask box passes through.
+      const swallow = (e) => { if (isTop() && !syntheticKeyEvents.has(e)) e.stopPropagation(); };
 
       trapStack.push(token);
       document.addEventListener("keydown", onKeyDown, true);
@@ -629,9 +631,11 @@ export default defineContentScript({
     // --- AI Summary ---
 
     // When the summary is on, a watch page opens paused under a panel that
-    // covers the player. The panel shows a summary from the transcript, with
-    // "Close tab" and "Watch anyway". The background worker holds the API key
-    // and makes the API call; this side reads the transcript and draws.
+    // covers the player, with "Close tab" and "Watch anyway". The summary
+    // comes from one of two sources:
+    //   youtube    YouTube's own Ask feature, driven from this page (free).
+    //   anthropic  The transcript goes to the background worker, which holds
+    //              the user's API key and calls Claude.
 
     // Videos the user chose to watch in this tab. Coming back to one (the back
     // button, a replay) does not cover it again.
@@ -726,6 +730,51 @@ export default defineContentScript({
     }
 
     function runSummary(s) {
+      if (getSettings().summarySource === "youtube") runAskSummary(s);
+      else runApiSummary(s);
+    }
+
+    function runAskSummary(s) {
+      const statusEl = s.el.querySelector(".pausetube-summary-status");
+      const bodyEl = s.el.querySelector(".pausetube-summary-body");
+      const language = CONFIG.summaryLanguageName(
+        getSettings().summaryLanguage,
+        chrome.i18n.getUILanguage()
+      );
+      const prompt =
+        `Summarize this video in ${language}. Start with the main takeaway in one sentence. ` +
+        `Then give 3 to 7 short bullet points with the concrete points from the video.`;
+
+      statusEl.textContent = "Asking YouTube for a summary...";
+      askYouTube({
+        videoId: s.videoId,
+        prompt,
+        signal: s.abort.signal,
+        onText: (text) => {
+          if (summary !== s) return;
+          statusEl.textContent = "";
+          bodyEl.textContent = text;
+        },
+      })
+        .then((text) => {
+          if (summary !== s) return;
+          s.finished = true;
+          statusEl.textContent = "";
+          bodyEl.textContent = text;
+          // The Ask panel lists follow-up questions: one more way down the
+          // rabbit hole. The answer is in the summary panel now, so close it.
+          closeAskPanel();
+        })
+        .catch((err) => {
+          if (summary !== s || err.code === "aborted") return;
+          s.finished = true;
+          bodyEl.textContent = "";
+          statusEl.textContent = err.message;
+          s.el.classList.add("pausetube-summary-failed");
+        });
+    }
+
+    function runApiSummary(s) {
       const statusEl = s.el.querySelector(".pausetube-summary-status");
       const bodyEl = s.el.querySelector(".pausetube-summary-body");
       const setStatus = (text) => { statusEl.textContent = text; };

@@ -9,7 +9,7 @@ ADHD-friendly YouTube nudges. Instead of blocking YouTube, it adds friction to t
 - **Session timer** with minute pulses and a floating badge: blue = minutes left before the gate, yellow = minutes left in a snooze, red = minutes past the gate.
 - **Snooze count** on the extension icon. The color blends from blue at 1 through violet and crimson to red-black at 10+, getting more serious with each snooze. Resets with the session.
 - **Snooze, no off switch.** Suppress nudges for 1/5/10 min from the popup, or 1/3 min from the overlay. No disable toggle.
-- **AI summary (optional, off by default).** Each video opens paused under a summary of its transcript, in the language you pick, with **Close tab** and **Watch anyway**. Uses your own Anthropic API key.
+- **AI summary (optional, off by default).** Each video opens paused under a summary, in the language you pick, with **Close tab** and **Watch anyway**. The summary comes from YouTube's own Ask feature (free) or from the Anthropic API with your own key.
 
 ## Settings
 
@@ -19,11 +19,26 @@ You can tune the friction, but not turn it off, from the **⚙ Settings** link i
 - **Breathing inhale / exhale** length
 - **Snooze button** options for the popup and the gate
 - **Intent prompt** on/off, and whether to also prompt on links opened from outside YouTube
-- **AI summary** on/off, the summary language, and your Anthropic API key
+- **AI summary** on/off, the source (YouTube Ask or the Anthropic API), the summary language, and your Anthropic API key
 
 ## AI summary
 
-When you turn the summary on, the options page asks for access to `api.anthropic.com`. That permission is optional, so a default install never asks for it.
+The summary has two sources. You pick one in Settings.
+
+### YouTube Ask (default, free)
+
+YouTube's Ask feature (Gemini) answers questions about a video. YouTube offers it only to signed-in adults, in some countries, on some videos. [utils/ask.js](utils/ask.js) does what a person would do:
+
+1. Click the Ask button in the video description. The click works while the description is collapsed.
+2. Type the request into the Ask box with `document.execCommand("insertText")`, then send one `keyup`. YouTube enables Send only after a key event.
+3. Click Send, and read the answer from the panel as it streams in. The answer is complete when YouTube adds its follow-up question chips.
+4. Close the Ask panel, so its follow-up questions do not pull you in.
+
+The selectors use element names, not English labels, so the flow also works when YouTube's UI is in another language. PauseTube's focus trap lets its own `keyup` through while a gate is on screen.
+
+### Anthropic API (your key)
+
+When you choose this source, the options page asks for access to `api.anthropic.com`. That permission is optional, so a default install never asks for it.
 
 1. The content script reads the transcript the way YouTube's own "Show transcript" panel does: `/youtubei/v1/next` gives the panel's params, and `/youtubei/v1/get_panel` gives the segments. The caption track URLs in the player response return an empty body, so the script does not use them. The requests go out without cookies.
 2. The content script sends the transcript to the service worker over a port. The service worker holds the API key and calls Claude (`claude-opus-5-5`, low effort) with the Anthropic SDK. Text streams back into the panel.
@@ -54,6 +69,7 @@ The version comes from `package.json`; the rest of the manifest from `wxt.config
 ```
 wxt.config.js           Manifest fields (permissions, icons)
 utils/config.js         Settings schema + defaults + validation (shared everywhere)
+utils/ask.js            Gets a summary from YouTube's Ask panel (content script side)
 utils/transcript.js     Reads a video transcript from YouTube (content script side)
 utils/summary.js        Anthropic call, API key, and summary cache (service worker side)
 entrypoints/

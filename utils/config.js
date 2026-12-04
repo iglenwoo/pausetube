@@ -80,8 +80,19 @@ const SETTINGS_SCHEMA = [
     key: "summaryEnabled",
     group: "AI summary",
     label: "Summarize each video before it plays",
-    help: "Pauses the video and shows a summary over the player, so you can skip watching. Sends the video's transcript to Anthropic with your API key.",
+    help: "Pauses the video and shows a summary over the player, so you can skip watching.",
     type: "bool", default: false,
+  },
+  {
+    key: "summarySource",
+    group: "AI summary",
+    label: "Who writes the summary",
+    help: "YouTube Ask is free, but YouTube offers it only to signed-in accounts, in some countries, on some videos. The Anthropic API works on any video with a transcript, and you pay for it with your own key.",
+    type: "select", default: "youtube",
+    options: [
+      { value: "youtube", label: "YouTube Ask (free)" },
+      { value: "anthropic", label: "Anthropic API (your key)" },
+    ],
   },
   {
     key: "summaryLanguage",
@@ -134,6 +145,7 @@ function clampSettings(input) {
     else if (spec.type === "bool") v = Boolean(raw);
     else if (spec.type === "minutes-list") v = clampMinutesList(raw);
     else if (spec.type === "text") v = String(raw ?? "").trim().slice(0, spec.maxLength);
+    else if (spec.type === "select") v = spec.options.some((o) => o.value === raw) ? raw : undefined;
     if (v !== undefined) out[spec.key] = v;
   }
   return out;
@@ -212,6 +224,17 @@ function snoozeBadgeColors(count) {
 // Port name for the AI summary channel between a YouTube tab and the worker.
 const SUMMARY_PORT = "pausetube-summary";
 
+// The summary language as a name the model understands ("Korean"). An empty
+// setting means the browser's UI language.
+function summaryLanguageName(setting, uiLanguage) {
+  if (setting) return setting;
+  try {
+    return new Intl.DisplayNames(["en"], { type: "language" }).of(uiLanguage) || "English";
+  } catch {
+    return "English";
+  }
+}
+
 export const PauseTubeConfig = {
   SETTINGS_SCHEMA,
   SCHEMA_BY_KEY,
@@ -223,4 +246,5 @@ export const PauseTubeConfig = {
   badgeState,
   snoozeBadgeColors,
   SUMMARY_PORT,
+  summaryLanguageName,
 };

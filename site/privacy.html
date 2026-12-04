@@ -18,7 +18,7 @@
     <h1>Privacy policy</h1>
     <p>Last updated: December 3, 2026</p>
 
-    <p>PauseTube does not collect, sell, or share any personal data. It has no servers, no analytics, and no account. By default, nothing leaves your device. The one exception is the optional AI summary, which is off until you turn it on.</p>
+    <p>PauseTube does not collect, sell, or share any personal data. It has no servers, no analytics, and no account. By default, nothing leaves your device. The one exception is the optional AI summary with the Anthropic API, which is off until you choose it.</p>
 
     <h2>What the extension stores</h2>
     <p>PauseTube keeps a small amount of state in your browser with <code>chrome.storage.local</code>:</p>
@@ -30,7 +30,9 @@
     <p>Session data is replaced when a new session starts, after 30 minutes of inactivity by default. This data never leaves your device. Removing the extension deletes it.</p>
 
     <h2>AI summary (optional)</h2>
-    <p>When you turn on the AI summary in Settings, PauseTube reads the transcript of each video you open. For each new video, PauseTube sends the transcript, the video title, and the channel name to Anthropic's API (api.anthropic.com), with the API key that you entered. Anthropic's own <a href="https://www.anthropic.com/legal/privacy">privacy policy</a> covers that data. PauseTube does not send your YouTube account, cookies, or watch history. Turn the summary off, and PauseTube sends nothing.</p>
+    <p>The AI summary is off until you turn it on in Settings. It has two sources.</p>
+    <p>With YouTube Ask, the default, PauseTube asks YouTube's own Ask feature for a summary on the page, as you would by clicking Ask yourself. The question goes to YouTube in your signed-in account, and YouTube's and Google's terms cover it. YouTube can keep it with your account activity. PauseTube sends nothing anywhere else.</p>
+    <p>With the Anthropic API, PauseTube reads the transcript of each video you open. For each new video, PauseTube sends the transcript, the video title, and the channel name to Anthropic's API (api.anthropic.com), with the API key that you entered. Anthropic's own <a href="https://www.anthropic.com/legal/privacy">privacy policy</a> covers that data. PauseTube does not send your YouTube account, cookies, or watch history. Turn the summary off, and PauseTube sends nothing.</p>
 
     <h2>Permissions</h2>
     <ul>

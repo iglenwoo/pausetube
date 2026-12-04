@@ -4,20 +4,11 @@
 // cache of finished summaries, so the key never reaches the page.
 
 import Anthropic from "@anthropic-ai/sdk";
+import { PauseTubeConfig } from "@/utils/config";
 const API_ORIGINS = ["https://api.anthropic.com/*"];
 const MODEL = "claude-opus-5-5";
 const CACHE_KEY = "summaries";
 const CACHE_LIMIT = 30;
-
-function resolveLanguage(setting) {
-  if (setting) return setting;
-  try {
-    const code = chrome.i18n.getUILanguage();
-    return new Intl.DisplayNames(["en"], { type: "language" }).of(code) || "English";
-  } catch {
-    return "English";
-  }
-}
 
 function systemPrompt(language) {
   return `You summarize YouTube videos for someone who is trying to spend less time on YouTube. They read your summary instead of watching the video, so the summary must carry what the video actually says: its claims, steps, numbers, and conclusion. Do not describe what the video "talks about"; state it.
@@ -101,7 +92,7 @@ export function handleSummaryPort(port, getSettings) {
     if (msg.type === "open") {
       videoId = msg.videoId;
       const settings = await getSettings();
-      language = resolveLanguage(settings.summaryLanguage);
+      language = PauseTubeConfig.summaryLanguageName(settings.summaryLanguage, chrome.i18n.getUILanguage());
 
       const cached = await readCache(videoId, language);
       if (cached) return send({ type: "done", text: cached });
@@ -111,7 +102,7 @@ export function handleSummaryPort(port, getSettings) {
         return send({ type: "error", code: "no-key", message: "Add your Anthropic API key in PauseTube Settings to get summaries." });
       }
       if (!(await chrome.permissions.contains({ origins: API_ORIGINS }))) {
-        return send({ type: "error", code: "no-permission", message: "PauseTube needs access to api.anthropic.com. Turn the summary off and on again in Settings." });
+        return send({ type: "error", code: "no-permission", message: "PauseTube needs access to api.anthropic.com. In Settings, choose the Anthropic API again to grant it." });
       }
       return send({ type: "need-transcript" });
     }
