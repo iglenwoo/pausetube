@@ -9,7 +9,8 @@ ADHD-friendly YouTube nudges. Instead of blocking YouTube, it adds friction to t
 - **Session timer** with minute pulses and a floating badge: blue = minutes left before the gate, yellow = minutes left in a snooze, red = minutes past the gate.
 - **Snooze count** on the extension icon. The color blends from blue at 1 through violet and crimson to red-black at 10+, getting more serious with each snooze. Resets with the session.
 - **Snooze, no off switch.** Suppress nudges for 1/5/10 min from the popup, or 1/3 min from the overlay. No disable toggle.
-- **AI summary (on by default).** Each video opens paused, and PauseTube asks YouTube's own Ask feature for a summary in the language you pick. The answer shows in YouTube's Ask panel, and you decide whether to press play. You can switch the source to the Anthropic API with your own key; that summary shows over the player, with **Close tab** and **Watch anyway**.
+- **Stop autoplay (on by default).** Every video opens paused, including the next one in the queue. Your first click or key press lets play through. Thumbnails do not play a preview on hover. A snooze does not change this.
+- **AI summary (on by default).** Each video opens paused, and PauseTube clicks "Summarize the video" in YouTube's own Ask feature. Ask answers in your YouTube language. The answer shows in YouTube's Ask panel, and you decide whether to press play. You can switch the source to the Anthropic API with your own key; that summary shows over the player, with **Close tab** and **Watch anyway**.
 
 ## Settings
 
@@ -31,8 +32,8 @@ YouTube's Ask feature (Gemini) answers questions about a video. YouTube offers i
 
 1. Pause the video. It stays paused until the answer is on screen.
 2. Click the Ask button in the video description. The click works while the description is collapsed. When you move to the next video, the Ask panel stays open and YouTube starts a fresh chat in it.
-3. Type the request into the Ask box with `document.execCommand("insertText")`, then send one `keyup`. YouTube enables Send only after a key event. If the box empties before Send, PauseTube tries once more.
-4. Click Send. The answer stays in YouTube's Ask panel. PauseTube follows it until YouTube adds its follow-up question chips, then lets go of the pause.
+3. Click the "Summarize the video" suggestion. If the panel shows no suggestion, type "Summarize the video" into the Ask box instead, with `document.execCommand("insertText")` and one `keyup`, and click Send. YouTube enables Send only after a key event. If the box empties before Send, PauseTube tries once more.
+4. The answer stays in YouTube's Ask panel. PauseTube follows it until YouTube adds its follow-up question chips, then lets go of the pause.
 
 If a video has no Ask button, a short note says so and the video is left alone. A snooze does not skip the summary.
 

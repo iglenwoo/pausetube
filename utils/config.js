@@ -77,6 +77,13 @@ const SETTINGS_SCHEMA = [
     type: "bool", default: false,
   },
   {
+    key: "stopAutoplay",
+    group: "Playback",
+    label: "Stop autoplay",
+    help: "Every video opens paused, including the next one in the queue, and plays when you press play. Thumbnails do not play a preview when you hover over them. A snooze does not change this.",
+    type: "bool", default: true,
+  },
+  {
     key: "summaryEnabled",
     group: "AI summary",
     label: "Summarize each video before it plays",
@@ -98,7 +105,7 @@ const SETTINGS_SCHEMA = [
     key: "summaryLanguage",
     group: "AI summary",
     label: "Summary language",
-    help: "For example Korean or English. Leave it empty to use your browser's language.",
+    help: "Used by the Anthropic API. For example Korean or English. Leave it empty to use your browser's language. YouTube Ask answers in your YouTube language.",
     type: "text", default: "", maxLength: 40, placeholder: "Browser language",
   },
 ];

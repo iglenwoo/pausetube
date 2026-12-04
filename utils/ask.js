@@ -3,8 +3,8 @@
 // on some videos. Runs in the content script.
 //
 // The flow is what a person would do: open the Ask panel from the button in
-// the description, type a question, press Send, and read the answer as it
-// streams in. Selectors use element names, not English labels, so the flow
+// the description, click its "Summarize the video" suggestion, and read the
+// answer as it streams in. With no suggestion, it types the question instead. Selectors use element names, not English labels, so the flow
 // also works when YouTube's UI is in another language.
 
 const ASK_SECTION_BUTTON = "yt-video-description-youchat-section-view-model button";
@@ -77,6 +77,16 @@ function clean(text) {
   return text.replace(/\*\*?([^*\n]+?)\*\*?/g, "$1").replace(/\n{3,}/g, "\n\n").trim();
 }
 
+// The suggestion chips a fresh Ask chat opens with. "Summarize the video"
+// comes first. Its label follows the YouTube language, so match the word
+// where it can, and fall back to the first chip.
+function summarizeChip(panel) {
+  const chips = [...panel.querySelectorAll("yt-suggested-prompt-view-model button")].filter(
+    (b) => b.getClientRects().length > 0
+  );
+  return chips.find((b) => /summar|요약/i.test(b.innerText)) || chips[0] || null;
+}
+
 // Types the question the way a keyboard would, then presses Send. insertText
 // fires real input events, and the keyup is what makes YouTube enable Send.
 // Focus goes straight back, so someone typing in the intent prompt at that
@@ -142,14 +152,23 @@ export async function askYouTube({ videoId, prompt, signal, onText }) {
   // after this point.
   const seen = new Set(chatItems(panel));
 
-  // Type and send. A panel reset can empty the box before Send is pressed,
-  // so the step gets a second try.
-  let sent = false;
-  for (let attempt = 0; attempt < 2 && !sent; attempt++) {
-    if (attempt > 0) await sleep(1000);
-    sent = await typeAndSend(document.querySelector(ASK_PANEL) || panel, prompt, signal);
+  // Click "Summarize the video". The chips can load a moment after the panel.
+  const chip = await waitFor(() => summarizeChip(document.querySelector(ASK_PANEL) || panel), {
+    timeout: 3000,
+    signal,
+  });
+  if (chip) {
+    chip.click();
+  } else {
+    // No chip (a chat already under way): type the question. A panel reset
+    // can empty the box before Send is pressed, so the step gets a second try.
+    let sent = false;
+    for (let attempt = 0; attempt < 2 && !sent; attempt++) {
+      if (attempt > 0) await sleep(1000);
+      sent = await typeAndSend(document.querySelector(ASK_PANEL) || panel, prompt, signal);
+    }
+    if (!sent) throw new AskError("no-send", "PauseTube could not send the question to YouTube's Ask.");
   }
-  if (!sent) throw new AskError("no-send", "PauseTube could not send the question to YouTube's Ask.");
 
   // Wait for the answer, then follow it until the follow-up chips show up
   // (the answer is complete) or the text stops changing.

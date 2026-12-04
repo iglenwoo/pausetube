@@ -652,6 +652,7 @@ export default defineContentScript({
     }
 
     function syncSummary() {
+      syncAutoplay();
       const videoId = currentVideoId();
       const settings = getSettings();
 
@@ -743,6 +744,46 @@ export default defineContentScript({
       }
     }
 
+    // --- Autoplay ---
+
+    // Each new watch video opens paused, snooze or not. The hold lasts until
+    // the user's first real click or key press (isTrusted), so YouTube's
+    // autoplay and "Up next" cannot start it, but the user's own play can.
+    // PauseTube's own clicks and key events are not trusted and do not count.
+    let autoplayVideoId = null;
+
+    function syncAutoplay() {
+      const stop = getSettings().stopAutoplay;
+      // Hover previews on thumbnails: hidden by CSS, paused by onPreviewPlay.
+      document.documentElement.classList.toggle("pausetube-no-previews", stop);
+      const videoId = stop ? currentVideoId() : null;
+      if (!videoId) {
+        autoplayVideoId = null;
+        stopPauseEnforcement("autoplay");
+        return;
+      }
+      if (videoId === autoplayVideoId) return;
+      autoplayVideoId = videoId;
+      startPauseEnforcement("autoplay");
+    }
+
+    function onUserGesture(e) {
+      if (e.isTrusted && pauseOwners.has("autoplay")) stopPauseEnforcement("autoplay");
+    }
+    document.addEventListener("pointerdown", onUserGesture, true);
+    document.addEventListener("keydown", onUserGesture, true);
+
+    // A thumbnail's hover preview plays in its own small player. Hidden, it
+    // would still play sound and use data, so pause it as well.
+    document.addEventListener(
+      "play",
+      (e) => {
+        if (!getSettings().stopAutoplay) return;
+        if (e.target.closest?.("#inline-preview-player, ytd-video-preview")) e.target.pause();
+      },
+      true
+    );
+
     // --- YouTube Ask ---
 
     // The video PauseTube asked about, so the 10-second sync does not ask
@@ -762,15 +803,10 @@ export default defineContentScript({
       ask = a;
       startPauseEnforcement("ask");
 
-      const language = CONFIG.summaryLanguageName(
-        getSettings().summaryLanguage,
-        chrome.i18n.getUILanguage()
-      );
-      const prompt =
-        `Summarize this video in ${language}. Start with the main takeaway in one sentence. ` +
-        `Then give 3 to 7 short bullet points with the concrete points from the video.`;
-
-      askYouTube({ videoId, prompt, signal: a.abort.signal })
+      // PauseTube clicks Ask's own "Summarize the video". The prompt is only
+      // typed when that suggestion is missing. Ask answers in the language of
+      // the YouTube interface.
+      askYouTube({ videoId, prompt: "Summarize the video", signal: a.abort.signal })
         .catch((err) => {
           if (ask === a && err.code !== "aborted") showNote(err.message);
         })

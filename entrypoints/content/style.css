@@ -38,6 +38,15 @@ html.pausetube-scroll-lock body {
   visibility: hidden !important;
 }
 
+/* --- Hover Previews (Stop autoplay) --- */
+
+/* The hover preview player sits over the thumbnail. Hidden, the thumbnail
+   stays still, and clicks fall through to the link underneath. */
+.pausetube-no-previews ytd-video-preview,
+.pausetube-no-previews #inline-preview-player {
+  visibility: hidden !important;
+}
+
 /* --- Feed Hidden Banner --- */
 
 .pausetube-feed-banner {
