@@ -3,7 +3,7 @@
 
 import { PauseTubeConfig as CONFIG } from "@/utils/config";
 import { fetchTranscript } from "@/utils/transcript";
-import { askYouTube, closeAskPanel, syntheticKeyEvents } from "@/utils/ask";
+import { askYouTube, syntheticKeyEvents } from "@/utils/ask";
 import "./style.css";
 
 export default defineContentScript({
@@ -486,6 +486,7 @@ export default defineContentScript({
       clearTimeout(toastMidpointTimer);
       urlObserver.disconnect();
       closeSummary();
+      ask?.abort.abort();
       stopPauseEnforcement();
       releaseGateFocus?.();
       releaseIntentFocus?.();
@@ -630,12 +631,15 @@ export default defineContentScript({
 
     // --- AI Summary ---
 
-    // When the summary is on, a watch page opens paused under a panel that
-    // covers the player, with "Close tab" and "Watch anyway". The summary
-    // comes from one of two sources:
+    // When the summary is on, a watch page opens paused, and a summary comes
+    // from one of two sources:
     //   youtube    YouTube's own Ask feature, driven from this page (free).
+    //              The answer stays in YouTube's Ask panel. The video stays
+    //              paused while PauseTube asks, then it is the user's call.
     //   anthropic  The transcript goes to the background worker, which holds
-    //              the user's API key and calls Claude.
+    //              the user's API key and calls Claude. The answer shows in
+    //              a panel over the player, with "Close tab" and
+    //              "Watch anyway".
 
     // Videos the user chose to watch in this tab. Coming back to one (the back
     // button, a replay) does not cover it again.
@@ -649,8 +653,18 @@ export default defineContentScript({
 
     function syncSummary() {
       const videoId = currentVideoId();
+      const settings = getSettings();
+
+      if (settings.summarySource === "youtube") {
+        closeSummary();
+        // A snooze lifts the nudges, but the summary still helps: it runs.
+        syncAsk(settings.summaryEnabled ? videoId : null);
+        return;
+      }
+      syncAsk(null);
+
       const wanted =
-        getSettings().summaryEnabled && videoId && !isSnoozed() && !watchedAnyway.has(videoId);
+        settings.summaryEnabled && videoId && !isSnoozed() && !watchedAnyway.has(videoId);
       if (!wanted) {
         closeSummary();
         return;
@@ -729,14 +743,25 @@ export default defineContentScript({
       }
     }
 
-    function runSummary(s) {
-      if (getSettings().summarySource === "youtube") runAskSummary(s);
-      else runApiSummary(s);
-    }
+    // --- YouTube Ask ---
 
-    function runAskSummary(s) {
-      const statusEl = s.el.querySelector(".pausetube-summary-status");
-      const bodyEl = s.el.querySelector(".pausetube-summary-body");
+    // The video PauseTube asked about, so the 10-second sync does not ask
+    // again. A new video, or leaving the watch page, cancels a pending ask.
+    let ask = null; // { videoId, abort }
+
+    function syncAsk(videoId) {
+      if (ask?.videoId === videoId) return;
+      if (ask) {
+        ask.abort.abort();
+        stopPauseEnforcement("ask");
+        ask = null;
+      }
+      if (!videoId) return;
+
+      const a = { videoId, abort: new AbortController() };
+      ask = a;
+      startPauseEnforcement("ask");
+
       const language = CONFIG.summaryLanguageName(
         getSettings().summaryLanguage,
         chrome.i18n.getUILanguage()
@@ -745,36 +770,30 @@ export default defineContentScript({
         `Summarize this video in ${language}. Start with the main takeaway in one sentence. ` +
         `Then give 3 to 7 short bullet points with the concrete points from the video.`;
 
-      statusEl.textContent = "Asking YouTube for a summary...";
-      askYouTube({
-        videoId: s.videoId,
-        prompt,
-        signal: s.abort.signal,
-        onText: (text) => {
-          if (summary !== s) return;
-          statusEl.textContent = "";
-          bodyEl.textContent = text;
-        },
-      })
-        .then((text) => {
-          if (summary !== s) return;
-          s.finished = true;
-          statusEl.textContent = "";
-          bodyEl.textContent = text;
-          // The Ask panel lists follow-up questions: one more way down the
-          // rabbit hole. The answer is in the summary panel now, so close it.
-          closeAskPanel();
-        })
+      askYouTube({ videoId, prompt, signal: a.abort.signal })
         .catch((err) => {
-          if (summary !== s || err.code === "aborted") return;
-          s.finished = true;
-          bodyEl.textContent = "";
-          statusEl.textContent = err.message;
-          s.el.classList.add("pausetube-summary-failed");
+          if (ask === a && err.code !== "aborted") showNote(err.message);
+        })
+        .finally(() => {
+          // The answer is on screen (or there is none). Play is the user's call.
+          if (ask === a) stopPauseEnforcement("ask");
         });
     }
 
-    function runApiSummary(s) {
+    function showNote(text) {
+      const note = document.createElement("div");
+      note.className = "pausetube-toast pausetube-toast-note";
+      note.textContent = text;
+      document.body.appendChild(note);
+      setTimeout(() => {
+        note.classList.add("pausetube-toast-hide");
+        setTimeout(() => note.remove(), 500);
+      }, 6000);
+    }
+
+    // --- Summary over the player (Anthropic API) ---
+
+    function runSummary(s) {
       const statusEl = s.el.querySelector(".pausetube-summary-status");
       const bodyEl = s.el.querySelector(".pausetube-summary-body");
       const setStatus = (text) => { statusEl.textContent = text; };
@@ -862,7 +881,7 @@ export default defineContentScript({
     // --- Toast ---
 
     function showToast() {
-      document.querySelector(".pausetube-toast")?.remove();
+      document.querySelector(".pausetube-toast:not(.pausetube-toast-note)")?.remove();
 
       const snoozeCount = currentState?.session?.snoozeCount || 0;
       const totalSnoozedMs = currentState?.session?.totalSnoozedMs || 0;

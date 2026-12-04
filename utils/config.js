@@ -80,8 +80,8 @@ const SETTINGS_SCHEMA = [
     key: "summaryEnabled",
     group: "AI summary",
     label: "Summarize each video before it plays",
-    help: "Pauses the video and shows a summary over the player, so you can skip watching.",
-    type: "bool", default: false,
+    help: "Pauses the video and gets a summary, so you can skip watching. YouTube Ask shows it in its own panel. The Anthropic API shows it over the player.",
+    type: "bool", default: true,
   },
   {
     key: "summarySource",

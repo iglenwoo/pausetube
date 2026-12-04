@@ -77,15 +77,42 @@ function clean(text) {
   return text.replace(/\*\*?([^*\n]+?)\*\*?/g, "$1").replace(/\n{3,}/g, "\n\n").trim();
 }
 
-export function closeAskPanel() {
-  const panel = document.querySelector(ASK_PANEL);
-  if (panel?.getAttribute("visibility") === PANEL_OPEN) {
-    panel.querySelector("#visibility-button button")?.click();
-  }
+// Types the question the way a keyboard would, then presses Send. insertText
+// fires real input events, and the keyup is what makes YouTube enable Send.
+// Focus goes straight back, so someone typing in the intent prompt at that
+// moment does not lose keys to the Ask box.
+async function typeAndSend(panel, prompt, signal) {
+  const box = panel.querySelector("yt-chat-input-view-model textarea");
+  if (!box) return false;
+  const hadFocus = document.activeElement;
+  box.focus();
+  box.select();
+  document.execCommand("insertText", false, prompt);
+  const keyup = new KeyboardEvent("keyup", { bubbles: true, key: " " });
+  syntheticKeyEvents.add(keyup);
+  box.dispatchEvent(keyup);
+  if (hadFocus && hadFocus !== document.body) hadFocus.focus?.();
+  else box.blur();
+
+  const send = await waitFor(
+    () => {
+      // Send is the form's submit button. It has no type attribute, so match
+      // the property (a button's type defaults to "submit").
+      const b = [...panel.querySelectorAll("yt-chat-input-view-model button")].find(
+        (x) => x.type === "submit"
+      );
+      return b && !b.disabled ? b : null;
+    },
+    { timeout: 3000, signal, every: 100 }
+  );
+  if (!send) return false;
+  send.click();
+  return true;
 }
 
-// Asks for a summary of the video on screen. Calls onText with the answer so
-// far while it streams, and resolves with the final text.
+// Asks for a summary of the video on screen and leaves the answer in YouTube's
+// Ask panel. Calls onText with the answer so far while it streams, and
+// resolves with the final text.
 export async function askYouTube({ videoId, prompt, signal, onText }) {
   // After an in-app navigation the watch page swaps its data in place. Wait
   // until it shows this video, so the Ask button belongs to it.
@@ -110,36 +137,19 @@ export async function askYouTube({ videoId, prompt, signal, onText }) {
   }
   if (!panel) throw new AskError("no-panel", "YouTube's Ask panel did not open.");
 
-  const before = chatItems(panel).length;
+  // Remember the entries already there, not their count: when the video
+  // changes, YouTube resets an open panel to a fresh chat, and that can land
+  // after this point.
+  const seen = new Set(chatItems(panel));
 
-  // Type the question the way a keyboard would. insertText fires real input
-  // events, and the keyup is what makes YouTube enable the Send button.
-  // Focus goes straight back, so someone typing in the intent prompt at that
-  // moment does not lose keys to the Ask box.
-  const box = panel.querySelector("yt-chat-input-view-model textarea");
-  const hadFocus = document.activeElement;
-  box.focus();
-  box.select();
-  document.execCommand("insertText", false, prompt);
-  const keyup = new KeyboardEvent("keyup", { bubbles: true, key: " " });
-  syntheticKeyEvents.add(keyup);
-  box.dispatchEvent(keyup);
-  if (hadFocus && hadFocus !== document.body) hadFocus.focus?.();
-  else box.blur();
-
-  const send = await waitFor(
-    () => {
-      // Send is the form's submit button. It has no type attribute, so match
-      // the property (a button's type defaults to "submit").
-      const b = [...panel.querySelectorAll("yt-chat-input-view-model button")].find(
-        (x) => x.type === "submit"
-      );
-      return b && !b.disabled ? b : null;
-    },
-    { timeout: 3000, signal, every: 100 }
-  );
-  if (!send) throw new AskError("no-send", "PauseTube could not send the question to YouTube's Ask.");
-  send.click();
+  // Type and send. A panel reset can empty the box before Send is pressed,
+  // so the step gets a second try.
+  let sent = false;
+  for (let attempt = 0; attempt < 2 && !sent; attempt++) {
+    if (attempt > 0) await sleep(1000);
+    sent = await typeAndSend(document.querySelector(ASK_PANEL) || panel, prompt, signal);
+  }
+  if (!sent) throw new AskError("no-send", "PauseTube could not send the question to YouTube's Ask.");
 
   // Wait for the answer, then follow it until the follow-up chips show up
   // (the answer is complete) or the text stops changing.
@@ -148,7 +158,8 @@ export async function askYouTube({ videoId, prompt, signal, onText }) {
   let stableSince = Date.now();
   for (;;) {
     if (signal?.aborted) throw new AskError("aborted", "Stopped.");
-    const fresh = chatItems(panel).slice(before);
+    const current = document.querySelector(ASK_PANEL) || panel;
+    const fresh = chatItems(current).filter((i) => !seen.has(i));
     const answers = fresh.filter((i) => !isChips(i));
     const text = clean(answers.map(answerText).join("\n\n"));
     if (text !== last) {

@@ -401,6 +401,14 @@ html.pausetube-scroll-lock body {
   opacity: 0;
 }
 
+/* A longer note, such as "Ask is not available", wraps. */
+.pausetube-toast-note {
+  white-space: normal;
+  max-width: min(440px, 90vw);
+  text-align: center;
+  line-height: 1.4;
+}
+
 /* --- Intent Prompt Overlay --- */
 
 .pausetube-intent-overlay {
