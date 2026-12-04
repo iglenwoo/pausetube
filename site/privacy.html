@@ -16,17 +16,21 @@
     </header>
 
     <h1>Privacy policy</h1>
-    <p>Last updated: October 12, 2026</p>
+    <p>Last updated: December 3, 2026</p>
 
-    <p>PauseTube does not collect, transmit, sell, or share any personal data. It has no servers, no analytics, and no account.</p>
+    <p>PauseTube does not collect, sell, or share any personal data. It has no servers, no analytics, and no account. By default, nothing leaves your device. The one exception is the optional AI summary, which is off until you turn it on.</p>
 
     <h2>What the extension stores</h2>
     <p>PauseTube keeps a small amount of state in your browser with <code>chrome.storage.local</code>:</p>
     <ul>
       <li>Your settings, such as the gate timer and snooze options.</li>
       <li>The current viewing session: start time, elapsed time, the IDs of the YouTube videos opened in it and how many, snooze state and snooze count, and the intent you typed into the prompt.</li>
+      <li>If you use the AI summary: your Anthropic API key, and the last 30 summaries with their video IDs, so a video you open again does not need a new summary.</li>
     </ul>
     <p>Session data is replaced when a new session starts, after 30 minutes of inactivity by default. This data never leaves your device. Removing the extension deletes it.</p>
+
+    <h2>AI summary (optional)</h2>
+    <p>When you turn on the AI summary in Settings, PauseTube reads the transcript of each video you open. For each new video, PauseTube sends the transcript, the video title, and the channel name to Anthropic's API (api.anthropic.com), with the API key that you entered. Anthropic's own <a href="https://www.anthropic.com/legal/privacy">privacy policy</a> covers that data. PauseTube does not send your YouTube account, cookies, or watch history. Turn the summary off, and PauseTube sends nothing.</p>
 
     <h2>Permissions</h2>
     <ul>
@@ -35,6 +39,7 @@
       <li><strong>tabs</strong> and <strong>webNavigation</strong>: detect when a YouTube tab is open or navigates, so the timer runs only while you're on YouTube.</li>
       <li><strong>scripting</strong>: adds PauseTube to YouTube tabs that were already open when the extension was installed or updated.</li>
       <li><strong>alarms</strong>: runs the session timer.</li>
+      <li><strong>Access to api.anthropic.com</strong> (optional): requested only when you turn on the AI summary, to send transcripts for summaries.</li>
     </ul>
     <p>PauseTube does not read your YouTube account, watch history, or any site other than youtube.com.</p>
 

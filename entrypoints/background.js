@@ -2,8 +2,9 @@
 // Manages session state, timers, snooze logic, and badge updates
 
 import { PauseTubeConfig } from "@/utils/config";
+import { handleSummaryPort } from "@/utils/summary";
 
-const { effectiveSettings, toSparse, snoozeBadgeColors } = PauseTubeConfig;
+const { effectiveSettings, toSparse, snoozeBadgeColors, SUMMARY_PORT } = PauseTubeConfig;
 
 export default defineBackground(() => {
   const EMPTY_SESSION = {
@@ -360,12 +361,27 @@ export default defineBackground(() => {
     { url: [{ hostContains: "youtube.com" }] }
   );
 
+  // --- AI Summary ---
+
+  chrome.runtime.onConnect.addListener((port) => {
+    if (port.name !== SUMMARY_PORT) return;
+    handleSummaryPort(port, async () => (await getState()).settings);
+  });
+
   // --- Message Handling ---
 
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg.type === "get-state") {
       getState().then(sendResponse);
       return true;
+    }
+    if (msg.type === "close-tab") {
+      if (sender.tab?.id != null) chrome.tabs.remove(sender.tab.id);
+      return;
+    }
+    if (msg.type === "open-options") {
+      chrome.runtime.openOptionsPage();
+      return;
     }
     if (msg.type === "set-intent") {
       getState().then(async ({ session }) => {

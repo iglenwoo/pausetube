@@ -9,6 +9,7 @@ ADHD-friendly YouTube nudges. Instead of blocking YouTube, it adds friction to t
 - **Session timer** with minute pulses and a floating badge: blue = minutes left before the gate, yellow = minutes left in a snooze, red = minutes past the gate.
 - **Snooze count** on the extension icon. The color blends from blue at 1 through violet and crimson to red-black at 10+, getting more serious with each snooze. Resets with the session.
 - **Snooze, no off switch.** Suppress nudges for 1/5/10 min from the popup, or 1/3 min from the overlay. No disable toggle.
+- **AI summary (optional, off by default).** Each video opens paused under a summary of its transcript, in the language you pick, with **Close tab** and **Watch anyway**. Uses your own Anthropic API key.
 
 ## Settings
 
@@ -18,6 +19,17 @@ You can tune the friction, but not turn it off, from the **⚙ Settings** link i
 - **Breathing inhale / exhale** length
 - **Snooze button** options for the popup and the gate
 - **Intent prompt** on/off, and whether to also prompt on links opened from outside YouTube
+- **AI summary** on/off, the summary language, and your Anthropic API key
+
+## AI summary
+
+When you turn the summary on, the options page asks for access to `api.anthropic.com`. That permission is optional, so a default install never asks for it.
+
+1. The content script reads the transcript the way YouTube's own "Show transcript" panel does: `/youtubei/v1/next` gives the panel's params, and `/youtubei/v1/get_panel` gives the segments. The caption track URLs in the player response return an empty body, so the script does not use them. The requests go out without cookies.
+2. The content script sends the transcript to the service worker over a port. The service worker holds the API key and calls Claude (`claude-opus-5-5`, low effort) with the Anthropic SDK. Text streams back into the panel.
+3. The service worker caches the last 30 summaries in `chrome.storage.local`.
+
+A summary of a 15-minute talk sends about 3,500 input tokens. With the reply, it costs two to four cents.
 
 Settings are sparse overrides on the schema in [`utils/config.js`](./utils/config.js). That one schema drives the defaults, the options form, and validation. Only changed knobs are stored, so the rest keep tracking the defaults across updates.
 
@@ -42,9 +54,11 @@ The version comes from `package.json`; the rest of the manifest from `wxt.config
 ```
 wxt.config.js           Manifest fields (permissions, icons)
 utils/config.js         Settings schema + defaults + validation (shared everywhere)
+utils/transcript.js     Reads a video transcript from YouTube (content script side)
+utils/summary.js        Anthropic call, API key, and summary cache (service worker side)
 entrypoints/
   background.js         Service worker (session, timers, snooze, settings, tab tracking)
-  content/index.js      Injected on youtube.com (overlay, intent, badge, pulse)
+  content/index.js      Injected on youtube.com (overlay, intent, badge, pulse, summary panel)
   content/style.css     Overlay + badge styles
   popup/                Extension popup (stats, snooze, cancel)
   options/              Settings page

@@ -1,7 +1,8 @@
 // PauseTube content script
-// Injected into YouTube pages: blur, intent prompt, floating badge
+// Injected into YouTube pages: blur, intent prompt, floating badge, AI summary
 
 import { PauseTubeConfig as CONFIG } from "@/utils/config";
+import { fetchTranscript } from "@/utils/transcript";
 import "./style.css";
 
 export default defineContentScript({
@@ -89,12 +90,15 @@ export default defineContentScript({
       window.scrollTo(0, lockedScrollY);
     }
 
-    // The gate pauses playback for as long as it's on screen, not just once at
-    // mount. Otherwise YouTube's autoplay (or a click that lands before the
-    // overlay does) restarts the video behind it.
+    // The gate and the summary panel pause playback for as long as they are on
+    // screen, not just once at mount. Otherwise YouTube's autoplay (or a click
+    // that lands before the overlay does) restarts the video behind them. Each
+    // holds the guard under its own name; it lifts when the last one lets go.
     let pauseGuard = null;
+    const pauseOwners = new Set();
 
-    function startPauseEnforcement() {
+    function startPauseEnforcement(owner) {
+      pauseOwners.add(owner);
       if (!pauseGuard) {
         pauseGuard = (e) => {
           if (e.target instanceof HTMLMediaElement) e.target.pause();
@@ -106,8 +110,11 @@ export default defineContentScript({
       document.querySelectorAll("video").forEach((v) => v.pause());
     }
 
-    function stopPauseEnforcement() {
-      if (!pauseGuard) return;
+    // With no owner, drop every hold (the orphaned-copy teardown).
+    function stopPauseEnforcement(owner) {
+      if (owner) pauseOwners.delete(owner);
+      else pauseOwners.clear();
+      if (pauseOwners.size > 0 || !pauseGuard) return;
       document.removeEventListener("play", pauseGuard, true);
       pauseGuard = null;
     }
@@ -476,6 +483,7 @@ export default defineContentScript({
       clearInterval(heartbeatInterval);
       clearTimeout(toastMidpointTimer);
       urlObserver.disconnect();
+      closeSummary();
       stopPauseEnforcement();
       releaseGateFocus?.();
       releaseIntentFocus?.();
@@ -486,7 +494,7 @@ export default defineContentScript({
     function removeStaleUI() {
       document
         .querySelectorAll(
-          ".pausetube-feed-banner, .pausetube-intent-overlay, .pausetube-intent-sticky, " +
+          ".pausetube-feed-banner, .pausetube-intent-overlay, .pausetube-intent-sticky, .pausetube-summary, " +
             ".pausetube-badge, .pausetube-toast, .pausetube-minute-pulse-backdrop, .pausetube-minute-pulse"
         )
         .forEach((el) => el.remove());
@@ -505,14 +513,14 @@ export default defineContentScript({
 
       if (risk === "snoozed" || risk === "none") {
         document.documentElement.classList.remove("pausetube-blur");
-        stopPauseEnforcement();
+        stopPauseEnforcement("gate");
         removeFeedHiddenBanner();
         return;
       }
 
       // high
       document.documentElement.classList.add("pausetube-blur");
-      startPauseEnforcement();
+      startPauseEnforcement("gate");
       showFeedHiddenBanner();
     }
 
@@ -616,6 +624,190 @@ export default defineContentScript({
         stickyEl.remove();
         stickyEl = null;
       }
+    }
+
+    // --- AI Summary ---
+
+    // When the summary is on, a watch page opens paused under a panel that
+    // covers the player. The panel shows a summary from the transcript, with
+    // "Close tab" and "Watch anyway". The background worker holds the API key
+    // and makes the API call; this side reads the transcript and draws.
+
+    // Videos the user chose to watch in this tab. Coming back to one (the back
+    // button, a replay) does not cover it again.
+    const watchedAnyway = new Set();
+    let summary = null; // { videoId, el, port, pingTimer, mountTimer, abort, finished }
+
+    function currentVideoId() {
+      if (location.pathname !== "/watch") return null;
+      return new URLSearchParams(location.search).get("v");
+    }
+
+    function syncSummary() {
+      const videoId = currentVideoId();
+      const wanted =
+        getSettings().summaryEnabled && videoId && !isSnoozed() && !watchedAnyway.has(videoId);
+      if (!wanted) {
+        closeSummary();
+        return;
+      }
+      if (summary?.videoId === videoId) {
+        // YouTube can rebuild the player. Put the panel back if it went with it.
+        if (!summary.el.isConnected) mountSummary(summary);
+        return;
+      }
+      closeSummary();
+      openSummary(videoId);
+    }
+
+    function openSummary(videoId) {
+      startPauseEnforcement("summary");
+
+      const el = document.createElement("div");
+      el.className = "pausetube-summary";
+      el.setAttribute("role", "region");
+      el.setAttribute("aria-label", "PauseTube video summary");
+      el.innerHTML = `
+        <div class="pausetube-summary-card">
+          <div class="pausetube-summary-head">Summary</div>
+          <div class="pausetube-summary-status"></div>
+          <div class="pausetube-summary-body" aria-live="polite"></div>
+          <div class="pausetube-summary-actions">
+            <button class="pausetube-summary-settings" hidden>Open settings</button>
+            <button class="pausetube-summary-watch">Watch anyway</button>
+            <button class="pausetube-summary-close">Close tab</button>
+          </div>
+        </div>
+      `;
+      // The panel sits inside the player. Keep mouse events from reaching the
+      // player, where a click toggles playback.
+      for (const type of ["click", "dblclick", "mousedown", "mouseup", "wheel"]) {
+        el.addEventListener(type, (e) => e.stopPropagation());
+      }
+      el.querySelector(".pausetube-summary-watch").addEventListener("click", () => {
+        watchedAnyway.add(videoId);
+        closeSummary();
+        document.querySelectorAll("video").forEach((v) => v.play().catch(() => {}));
+      });
+      el.querySelector(".pausetube-summary-close").addEventListener("click", () => {
+        chrome.runtime.sendMessage({ type: "close-tab" });
+      });
+      el.querySelector(".pausetube-summary-settings").addEventListener("click", () => {
+        chrome.runtime.sendMessage({ type: "open-options" });
+      });
+
+      summary = {
+        videoId,
+        el,
+        port: null,
+        pingTimer: null,
+        mountTimer: null,
+        abort: new AbortController(),
+        finished: false,
+      };
+      mountSummary(summary);
+      runSummary(summary);
+    }
+
+    // The player can still be building right after a navigation, so retry for
+    // a few seconds before giving up.
+    function mountSummary(s, tries = 40) {
+      clearTimeout(s.mountTimer);
+      const player =
+        document.querySelector("ytd-watch-flexy #movie_player") ||
+        document.querySelector("#movie_player");
+      if (player) {
+        player.appendChild(s.el);
+      } else if (tries > 0) {
+        s.mountTimer = setTimeout(() => {
+          if (summary === s) mountSummary(s, tries - 1);
+        }, 250);
+      }
+    }
+
+    function runSummary(s) {
+      const statusEl = s.el.querySelector(".pausetube-summary-status");
+      const bodyEl = s.el.querySelector(".pausetube-summary-body");
+      const setStatus = (text) => { statusEl.textContent = text; };
+
+      function finish() {
+        s.finished = true;
+        clearInterval(s.pingTimer);
+        s.pingTimer = null;
+      }
+
+      function fail(message, code) {
+        finish();
+        bodyEl.textContent = "";
+        setStatus(message);
+        s.el.classList.add("pausetube-summary-failed");
+        if (["no-key", "auth", "no-permission"].includes(code)) {
+          s.el.querySelector(".pausetube-summary-settings").hidden = false;
+        }
+      }
+
+      setStatus("Looking for a summary...");
+      const port = chrome.runtime.connect({ name: CONFIG.SUMMARY_PORT });
+      s.port = port;
+      // Any message resets the service worker's idle timer, so a long summary
+      // is not cut off when the worker goes to sleep.
+      s.pingTimer = setInterval(() => port.postMessage({ type: "ping" }), 20000);
+
+      port.onDisconnect.addListener(() => {
+        if (summary === s && !s.finished) {
+          fail("PauseTube stopped before the summary was ready. Reload the page to try again.");
+        }
+      });
+
+      port.onMessage.addListener(async (msg) => {
+        if (summary !== s) return;
+        if (msg.type === "need-transcript") {
+          setStatus("Reading the transcript...");
+          let result;
+          try {
+            result = await fetchTranscript(s.videoId, s.abort.signal);
+          } catch (err) {
+            if (summary === s) fail(`PauseTube could not read the transcript. ${err.message}`);
+            return;
+          }
+          if (summary !== s) return;
+          if (!result) {
+            fail("This video has no transcript, so there is nothing to summarize.");
+            return;
+          }
+          setStatus("Summarizing...");
+          port.postMessage({ type: "transcript", ...result });
+        } else if (msg.type === "delta") {
+          setStatus("");
+          bodyEl.textContent += msg.text;
+        } else if (msg.type === "done") {
+          finish();
+          setStatus("");
+          bodyEl.textContent = msg.text;
+          port.disconnect();
+        } else if (msg.type === "error") {
+          fail(msg.message, msg.code);
+          port.disconnect();
+        }
+      });
+
+      port.postMessage({ type: "open", videoId: s.videoId });
+    }
+
+    function closeSummary() {
+      if (!summary) return;
+      const s = summary;
+      summary = null;
+      clearInterval(s.pingTimer);
+      clearTimeout(s.mountTimer);
+      s.abort.abort();
+      try {
+        s.port?.disconnect();
+      } catch {
+        // Already gone (orphaned copy).
+      }
+      s.el.remove();
+      stopPauseEnforcement("summary");
     }
 
     // --- Toast ---
@@ -724,6 +916,7 @@ export default defineContentScript({
       removeStaleUI();
       await fetchState();
       applyRiskUI();
+      syncSummary();
 
       // Intent prompt
       if (shouldShowIntent()) {
@@ -741,6 +934,7 @@ export default defineContentScript({
         if (stopIfOrphaned()) return;
         updateBadge();
         applyRiskUI();
+        syncSummary();
       }, 10000);
 
       // Heartbeat to keep session alive
@@ -754,8 +948,12 @@ export default defineContentScript({
     function onNavigate() {
       if (stopIfOrphaned()) return;
       removeFeedHiddenBanner();
+      // Settings are already in hand. Cover the new video before its autoplay
+      // gets far, then check again once state is fresh.
+      syncSummary();
       fetchState().then(() => {
         applyRiskUI();
+        syncSummary();
         updateBadge();
         if (shouldShowIntent()) {
           showIntentPrompt();
@@ -812,12 +1010,14 @@ export default defineContentScript({
         currentState.settings = CONFIG.effectiveSettings(changes.settings.newValue);
         applyRiskUI();
         updateBadge();
+        syncSummary();
       }
 
       if (changes.snooze) {
         currentState.snooze = changes.snooze.newValue || {};
         applyRiskUI();
         updateBadge();
+        syncSummary();
 
         if (currentState.snooze.active) {
           fetchState().then(() => {

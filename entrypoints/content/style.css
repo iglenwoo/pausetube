@@ -569,3 +569,112 @@ html.pausetube-scroll-lock body {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.4; }
 }
+
+/* --- AI Summary (covers the player) --- */
+
+.pausetube-summary {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  background: rgba(15, 15, 35, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  cursor: default;
+}
+
+.pausetube-summary-card {
+  width: 100%;
+  max-width: 760px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #e0e0e0;
+  text-align: left;
+}
+
+.pausetube-summary-head {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #818cf8;
+}
+
+.pausetube-summary-status {
+  color: #8b8ba7;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.pausetube-summary-failed .pausetube-summary-status {
+  color: #fca5a5;
+}
+
+.pausetube-summary-body {
+  min-height: 0;
+  overflow-y: auto;
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overscroll-behavior: contain;
+}
+
+.pausetube-summary-status:empty,
+.pausetube-summary-body:empty {
+  display: none;
+}
+
+.pausetube-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.pausetube-summary-actions button {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.pausetube-summary-actions button[hidden] {
+  display: none;
+}
+
+.pausetube-summary-close {
+  background: #6366f1;
+  border: 1px solid #6366f1;
+  color: #fff;
+}
+
+.pausetube-summary-close:hover,
+.pausetube-summary-close:focus-visible {
+  background: #4f46e5;
+}
+
+.pausetube-summary-watch,
+.pausetube-summary-settings {
+  background: none;
+  border: 1px solid #34344e;
+  color: #8b8ba7;
+}
+
+.pausetube-summary-watch:hover,
+.pausetube-summary-watch:focus-visible,
+.pausetube-summary-settings:hover,
+.pausetube-summary-settings:focus-visible {
+  border-color: #6366f1;
+  color: #c7d2fe;
+}

@@ -4,10 +4,16 @@
 // clamps and stores overrides sparsely. Number knobs are shown in display units
 // (value / scale) and converted back on save. Minute lists are edited as chips:
 // "+ Add" opens a small input, × removes one.
+//
+// The Anthropic API key for the AI summary lives outside the schema, in its own
+// storage key, so it never travels with the settings to the content script.
 
 import { PauseTubeConfig as CONFIG } from "@/utils/config";
 
 const { SETTINGS_SCHEMA } = CONFIG;
+
+const API_ORIGINS = ["https://api.anthropic.com/*"];
+const API_KEY_ID = "opt-anthropicApiKey";
 
 const form = document.getElementById("form");
 const statusEl = document.getElementById("status");
@@ -36,6 +42,9 @@ function fieldHtml(spec) {
       `<span class="unit">${esc(spec.unit)}</span>`;
   } else if (spec.type === "minutes-list") {
     control = `<div class="chips" id="${id}" data-key="${spec.key}"></div>`;
+  } else if (spec.type === "text") {
+    control = `<input type="text" id="${id}" data-key="${spec.key}" maxlength="${spec.maxLength}"
+      placeholder="${esc(spec.placeholder || "")}" spellcheck="false" />`;
   }
   return `
     <div class="field">
@@ -56,12 +65,26 @@ function buildForm() {
   }
   form.innerHTML = order
     .map(
-      (g) => `<section class="panel"><h2>${esc(g)}</h2>${byGroup.get(g).map(fieldHtml).join("")}</section>`
+      (g) => `<section class="panel" data-group="${esc(g)}"><h2>${esc(g)}</h2>${byGroup.get(g).map(fieldHtml).join("")}</section>`
     )
     .join("");
+  form.querySelector('[data-group="AI summary"]')?.insertAdjacentHTML("beforeend", apiKeyFieldHtml());
   form.addEventListener("change", onChange);
   form.addEventListener("click", onChipClick);
   form.addEventListener("submit", (e) => e.preventDefault());
+}
+
+function apiKeyFieldHtml() {
+  return `
+    <div class="field">
+      <label for="${API_KEY_ID}">
+        <span class="field-label">Anthropic API key</span>
+        <span class="field-help">Stored only in this browser. Create one at console.anthropic.com. Each summary costs a few cents or less.</span>
+      </label>
+      <div class="control">
+        <input type="password" id="${API_KEY_ID}" placeholder="sk-ant-..." autocomplete="off" spellcheck="false" />
+      </div>
+    </div>`;
 }
 
 // --- Minute chips ---
@@ -139,6 +162,7 @@ function loadValues(settings) {
     if (spec.type === "bool") el.checked = Boolean(v);
     else if (spec.type === "number") el.value = v / spec.scale;
     else if (spec.type === "minutes-list") renderChips(el, v || []);
+    else if (spec.type === "text") el.value = v ?? "";
   }
 }
 
@@ -149,6 +173,7 @@ function readValue(spec, el) {
     return Number.isFinite(n) ? Math.round(n * spec.scale) : undefined;
   }
   if (spec.type === "minutes-list") return chipValues(el);
+  if (spec.type === "text") return el.value;
 }
 
 function collectPatch() {
@@ -175,8 +200,32 @@ async function save() {
 }
 
 function onChange(e) {
+  if (e.target.id === API_KEY_ID) {
+    saveApiKey(e.target.value);
+    return;
+  }
   if (!e.target.dataset.key) return;
+  if (e.target.dataset.key === "summaryEnabled" && e.target.checked) {
+    // Ask for api.anthropic.com access only when the summary is turned on. The
+    // request must start inside the click, before any await.
+    chrome.permissions.request({ origins: API_ORIGINS }).then((granted) => {
+      if (granted) {
+        save();
+      } else {
+        e.target.checked = false;
+        flash("The summary needs access to api.anthropic.com");
+      }
+    });
+    return;
+  }
   save();
+}
+
+async function saveApiKey(raw) {
+  const key = raw.trim();
+  if (key) await chrome.storage.local.set({ anthropicApiKey: key });
+  else await chrome.storage.local.remove("anthropicApiKey");
+  flash(key ? "API key saved" : "API key removed");
 }
 
 document.getElementById("reset").addEventListener("click", async () => {
@@ -189,3 +238,6 @@ document.getElementById("reset").addEventListener("click", async () => {
 
 buildForm();
 reload();
+chrome.storage.local.get("anthropicApiKey").then(({ anthropicApiKey }) => {
+  document.getElementById(API_KEY_ID).value = anthropicApiKey || "";
+});

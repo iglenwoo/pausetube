@@ -76,6 +76,20 @@ const SETTINGS_SCHEMA = [
     help: "By default, videos opened from a shared link skip the intent prompt.",
     type: "bool", default: false,
   },
+  {
+    key: "summaryEnabled",
+    group: "AI summary",
+    label: "Summarize each video before it plays",
+    help: "Pauses the video and shows a summary over the player, so you can skip watching. Sends the video's transcript to Anthropic with your API key.",
+    type: "bool", default: false,
+  },
+  {
+    key: "summaryLanguage",
+    group: "AI summary",
+    label: "Summary language",
+    help: "For example Korean or English. Leave it empty to use your browser's language.",
+    type: "text", default: "", maxLength: 40, placeholder: "Browser language",
+  },
 ];
 
 const SCHEMA_BY_KEY = Object.fromEntries(SETTINGS_SCHEMA.map((s) => [s.key, s]));
@@ -119,6 +133,7 @@ function clampSettings(input) {
     if (spec.type === "number") v = clampNumber(spec, raw);
     else if (spec.type === "bool") v = Boolean(raw);
     else if (spec.type === "minutes-list") v = clampMinutesList(raw);
+    else if (spec.type === "text") v = String(raw ?? "").trim().slice(0, spec.maxLength);
     if (v !== undefined) out[spec.key] = v;
   }
   return out;
@@ -194,6 +209,9 @@ function snoozeBadgeColors(count) {
   return { background: toHex(rgb), text: "#FFFFFF" };
 }
 
+// Port name for the AI summary channel between a YouTube tab and the worker.
+const SUMMARY_PORT = "pausetube-summary";
+
 export const PauseTubeConfig = {
   SETTINGS_SCHEMA,
   SCHEMA_BY_KEY,
@@ -204,4 +222,5 @@ export const PauseTubeConfig = {
   BADGE_COLORS,
   badgeState,
   snoozeBadgeColors,
+  SUMMARY_PORT,
 };
