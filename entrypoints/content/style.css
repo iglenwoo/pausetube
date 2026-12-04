@@ -1,4 +1,6 @@
-/* PauseTube content styles */
+/* PauseTube content styles. Colors and sizes come from DESIGN.md tokens. */
+
+@import "../../assets/tokens.css";
 
 /* --- Feed Hide --- */
 
@@ -19,7 +21,7 @@
   content: '';
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.9);
+  background: var(--pt-color-scrim);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   z-index: 9998;
@@ -106,13 +108,14 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: #1a1a2e;
-  border-radius: 16px;
-  padding: 32px 40px;
+  background: var(--pt-color-surface);
+  border: 1px solid var(--pt-color-border);
+  border-radius: var(--pt-radius-xl);
+  padding: var(--pt-space-8) var(--pt-space-10);
   text-align: center;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--pt-font-family);
   z-index: 9999;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 32px var(--pt-color-shadow);
   width: 360px;
   min-height: 280px;
   display: flex;
@@ -158,16 +161,16 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background-color: #a5b4fc; /* exhale: small bright periwinkle spark */
+  background-color: var(--pt-color-breath-exhale); /* exhale: small bright iris spark */
   transform: scale(0.22);
-  box-shadow: 0 0 12px 3px rgba(165, 180, 252, 0.55);
+  box-shadow: 0 0 12px 3px color-mix(in srgb, var(--pt-color-breath-exhale) 55%, transparent);
   transition: transform 4s ease-in-out, background-color 4s ease-in-out, box-shadow 4s ease-in-out;
 }
 
 .pausetube-breathe-circle.inhaling {
-  background-color: #e9d5ff; /* inhale: pale lilac orb with a soft glow */
+  background-color: var(--pt-color-breath-inhale); /* inhale: pale iris orb with a soft glow */
   transform: scale(1.3);
-  box-shadow: 0 0 40px 8px rgba(196, 181, 253, 0.35);
+  box-shadow: 0 0 40px 8px color-mix(in srgb, var(--pt-color-breath-exhale) 35%, transparent);
 }
 
 /* Soft bands that leave the full orb and drift out while fading. */
@@ -176,7 +179,7 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   height: 80px;
   border-radius: 50%;
   box-sizing: border-box;
-  border: 7px solid rgba(233, 213, 255, 0.16);
+  border: 7px solid color-mix(in srgb, var(--pt-color-breath-inhale) 16%, transparent);
   pointer-events: none;
   opacity: 0;
   animation: pausetube-ring-out 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) forwards;
@@ -201,9 +204,9 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
 }
 
 .pausetube-breathe-title {
-  color: #c4c4d6;
-  font-size: 18px;
-  font-weight: 600;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-font-size-title-sm);
+  font-weight: var(--pt-font-weight-title-sm);
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -223,9 +226,10 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  /* Soft-fade the edges so items feel like they drift in/out of focus */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+  /* Soft-fade the edges so items feel like they drift in/out of focus. A mask
+     reads only alpha, so currentColor stands in for any opaque color. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, currentColor 18%, currentColor 82%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, currentColor 18%, currentColor 82%, transparent 100%);
 }
 
 .pausetube-breathe-strip {
@@ -235,7 +239,7 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   gap: 8px;
   flex: none; /* preserve intrinsic width so the strip can overflow the viewport */
   white-space: nowrap;
-  font-size: 11px;
+  font-size: var(--pt-font-size-overline);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
@@ -243,31 +247,31 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
 }
 
 .pausetube-breathe-step {
-  color: #3a3a4e; /* upcoming */
+  color: var(--pt-color-border-strong); /* upcoming */
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: var(--pt-radius-full);
   transition: color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .pausetube-breathe-step.past {
-  color: #555;
+  color: var(--pt-color-text-subtle);
 }
 
 .pausetube-breathe-step.active {
-  color: #ede9fe;
-  background-color: rgba(167, 139, 250, 0.2);
-  box-shadow: 0 0 12px rgba(167, 139, 250, 0.35);
+  color: var(--pt-color-accent-text-strong);
+  background-color: color-mix(in srgb, var(--pt-color-primary) 25%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pt-color-primary) 40%, transparent);
 }
 
 .pausetube-breathe-arrow {
-  color: #2a2a3e;
-  font-size: 10px;
+  color: var(--pt-color-border);
+  font-size: var(--pt-font-size-caption);
 }
 
 .pausetube-breathe-count {
-  color: #e0e0e0;
-  font-size: 36px;
-  font-weight: 200;
+  color: var(--pt-color-text);
+  font-size: var(--pt-font-size-count);
+  font-weight: var(--pt-font-weight-count);
   font-variant-numeric: tabular-nums;
   line-height: 1;
   min-height: 36px;
@@ -282,7 +286,7 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   gap: 8px;
   width: 240px;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity var(--pt-duration-surface-enter) var(--pt-ease-surface-enter);
 }
 
 .pausetube-phase-snooze.visible {
@@ -304,65 +308,65 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   align-items: center;
   gap: 4px;
   padding: 10px 0 8px;
-  border-radius: 10px;
-  background: #23233a;
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-surface-raised);
 }
 
 .pausetube-stat-num {
-  color: #f0f0f5;
-  font-size: 30px;
-  font-weight: 700;
+  color: var(--pt-color-text);
+  font-size: var(--pt-font-size-stat);
+  font-weight: var(--pt-font-weight-stat);
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--pt-letter-spacing-stat);
 }
 
 .pausetube-stat-label {
-  color: #8a8aa3;
-  font-size: 10px;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-font-size-caption);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
 .pausetube-stat-snoozes.active .pausetube-stat-label {
-  color: rgba(255, 255, 255, 0.8);
+  color: color-mix(in srgb, var(--pt-color-on-status) 85%, transparent);
 }
 
 /* "I'm done": most visually prominent, feels restful */
 .pausetube-choice-done {
   padding: 15px 16px;
-  background: #f0f0f5;
+  background: var(--pt-color-text);
   border: none;
-  border-radius: 10px;
-  color: #0f0f1a;
-  font-size: 15px;
-  font-weight: 600;
+  border-radius: var(--pt-radius-lg);
+  color: var(--pt-color-page);
+  font-size: var(--pt-font-size-button);
+  font-weight: var(--pt-font-weight-button);
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background var(--pt-duration-state-change);
   letter-spacing: -0.01em;
 }
 
 .pausetube-choice-done:hover,
 .pausetube-choice-done:focus {
-  background: #ffffff;
+  background: var(--pt-color-accent-text-strong);
 }
 
 /* Continue options: visible but de-emphasized */
 .pausetube-choice-snooze {
   padding: 10px 16px;
   background: transparent;
-  border: 1px solid #2a2a3e;
-  border-radius: 8px;
-  color: #666;
-  font-size: 13px;
+  border: 1px solid var(--pt-color-border);
+  border-radius: var(--pt-radius-md);
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-font-size-body-sm);
   cursor: pointer;
-  transition: border-color 0.15s, color 0.15s;
+  transition: border-color var(--pt-duration-state-change), color var(--pt-duration-state-change);
 }
 
 .pausetube-choice-snooze:hover,
 .pausetube-choice-snooze:focus {
-  border-color: #4a4a5e;
-  color: #aaa;
+  border-color: var(--pt-color-border-strong);
+  color: var(--pt-color-text);
 }
 
 /* Cancel session: softest option */
@@ -370,10 +374,10 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   padding: 8px 16px;
   background: none;
   border: none;
-  color: #444;
-  font-size: 12px;
+  color: var(--pt-color-text-subtle);
+  font-size: var(--pt-font-size-label);
   cursor: pointer;
-  transition: color 0.15s;
+  transition: color var(--pt-duration-state-change);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -381,7 +385,7 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
 
 .pausetube-choice-cancel:hover,
 .pausetube-choice-cancel:focus {
-  color: #a5b4fc;
+  color: var(--pt-color-accent-text);
 }
 
 /* Keyboard focus ring. Plain :focus, not :focus-visible. The gate moves focus
@@ -389,7 +393,7 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
    only style if the last input happened to be a key press. */
 .pausetube-feed-banner button:focus,
 .pausetube-intent-card button:focus {
-  outline: 2px solid #a5b4fc;
+  outline: 2px solid var(--pt-color-focus);
   outline-offset: 3px;
 }
 
@@ -398,7 +402,7 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
 .pausetube-minute-pulse-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: color-mix(in srgb, var(--pt-color-scrim) 55%, transparent);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
   z-index: 99998;
@@ -411,13 +415,13 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  color: #ffffff;
-  font-size: 180px;
-  font-weight: 700;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--pt-color-text);
+  font-size: var(--pt-font-size-pulse);
+  font-weight: var(--pt-font-weight-pulse);
+  font-family: var(--pt-font-family);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.04em;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  letter-spacing: var(--pt-letter-spacing-pulse);
+  text-shadow: 0 4px 24px var(--pt-color-shadow);
   z-index: 99999;
   pointer-events: none;
   animation: pausetube-minute-blink 1s ease-out forwards;
@@ -444,18 +448,19 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   top: 72px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(26, 26, 46, 0.95);
-  color: #e0e0e0;
+  background: color-mix(in srgb, var(--pt-color-surface) 95%, transparent);
+  border: 1px solid var(--pt-color-border);
+  color: var(--pt-color-text);
   padding: 10px 20px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  border-radius: var(--pt-radius-full);
+  font-size: var(--pt-font-size-body-sm);
+  font-family: var(--pt-font-family);
   z-index: 99999;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 16px var(--pt-color-shadow);
   pointer-events: none;
   white-space: nowrap;
   opacity: 1;
-  transition: opacity 0.5s ease;
+  transition: opacity var(--pt-duration-surface-exit) var(--pt-ease-surface-exit);
 }
 
 .pausetube-toast-hide {
@@ -478,91 +483,95 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.9);
+  background: var(--pt-color-scrim);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 99999;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--pt-font-family);
 }
 
 .pausetube-intent-card {
-  background: #1a1a2e;
-  border-radius: 16px;
-  padding: 48px;
+  background: var(--pt-color-surface);
+  border: 1px solid var(--pt-color-border);
+  border-radius: var(--pt-radius-xl);
+  padding: var(--pt-space-12);
   max-width: 480px;
   width: 90%;
   text-align: center;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 24px 48px var(--pt-color-shadow);
 }
 
 .pausetube-intent-card h1 {
-  color: #e0e0e0;
-  font-size: 24px;
-  font-weight: 600;
+  color: var(--pt-color-text);
+  font-size: var(--pt-font-size-title-lg);
+  font-weight: var(--pt-font-weight-title-lg);
   margin: 0 0 8px 0;
 }
 
 .pausetube-intent-card p {
-  color: #888;
-  font-size: 14px;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-font-size-body);
   margin: 0 0 32px 0;
 }
 
 .pausetube-intent-input {
   width: 100%;
   padding: 14px 18px;
-  border: 2px solid #333;
-  border-radius: 10px;
-  background: #0f0f23;
-  color: #e0e0e0;
-  font-size: 16px;
+  border: 2px solid var(--pt-color-border-strong);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-page);
+  color: var(--pt-color-text);
+  font-family: inherit;
+  font-size: var(--pt-font-size-body-lg);
   outline: none;
   box-sizing: border-box;
-  transition: border-color 0.2s;
+  transition: border-color var(--pt-duration-state-change);
 }
 
 .pausetube-intent-input:focus {
-  border-color: #6366f1;
+  border-color: var(--pt-color-primary);
 }
 
 .pausetube-intent-input::placeholder {
-  color: #555;
+  color: var(--pt-color-text-subtle);
 }
 
 .pausetube-intent-submit {
   margin-top: 16px;
   padding: 12px 32px;
-  background: #6366f1;
-  color: white;
+  background: var(--pt-color-primary);
+  color: var(--pt-color-on-primary);
   border: none;
-  border-radius: 10px;
-  font-size: 15px;
+  border-radius: var(--pt-radius-lg);
+  font-family: inherit;
+  font-size: var(--pt-font-size-button);
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--pt-duration-state-change);
 }
 
 .pausetube-intent-submit:hover,
 .pausetube-intent-submit:focus {
-  background: #4f46e5;
+  background: var(--pt-color-primary-hover);
 }
 
 .pausetube-intent-skip {
   margin-top: 12px;
   padding: 8px 16px;
   background: none;
-  color: #666;
+  color: var(--pt-color-text-subtle);
   border: none;
-  font-size: 13px;
+  font-family: inherit;
+  font-size: var(--pt-font-size-body-sm);
   cursor: pointer;
 }
 
 .pausetube-intent-skip:hover,
 .pausetube-intent-skip:focus {
-  color: #999;
+  color: var(--pt-color-text-muted);
 }
 
 /* --- Intent Sticky Reminder --- */
@@ -571,18 +580,19 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   position: fixed;
   top: 16px;
   right: 16px;
-  background: #1a1a2e;
-  color: #a5b4fc;
+  background: var(--pt-color-surface);
+  border: 1px solid var(--pt-color-border);
+  color: var(--pt-color-accent-text);
   padding: 8px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  border-radius: var(--pt-radius-md);
+  font-size: var(--pt-font-size-body-sm);
+  font-family: var(--pt-font-family);
   z-index: 99990;
   max-width: 280px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 12px var(--pt-color-shadow);
   opacity: 0.9;
   transition: opacity 0.2s;
 }
@@ -597,15 +607,16 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   position: fixed;
   bottom: 16px;
   right: 16px;
-  background: #1a1a2e;
-  color: #e0e0e0;
+  background: var(--pt-color-surface);
+  border: 1px solid var(--pt-color-border);
+  color: var(--pt-color-text);
   padding: 8px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  border-radius: var(--pt-radius-full);
+  font-size: var(--pt-font-size-body-sm);
+  font-family: var(--pt-font-family);
   font-variant-numeric: tabular-nums;
   z-index: 99990;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 12px var(--pt-color-shadow);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -622,15 +633,15 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #3b82f6;
+  background: var(--pt-color-status-ok);
 }
 
 .pausetube-badge-snoozed .pausetube-badge-dot {
-  background: #f59e0b;
+  background: var(--pt-color-status-snoozed);
 }
 
 .pausetube-badge-over .pausetube-badge-dot {
-  background: #ef4444;
+  background: var(--pt-color-status-over);
   animation: pausetube-pulse 2s infinite;
 }
 

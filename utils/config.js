@@ -9,6 +9,8 @@
 // top (see effectiveSettings). Keeping overrides sparse means a future change
 // to a default automatically reaches anyone who hasn't overridden that key.
 
+import { COLORS } from "./tokens.js";
+
 // Each entry drives three things at once: the default value, the Options-page
 // control, and the clamp applied on every write. Add a knob here and it shows
 // up in the Options UI and gets validated automatically.
@@ -178,9 +180,9 @@ function toSparse(full) {
 // In-page timer pill. Every number counts toward something: blue = minutes left before the gate, yellow =
 // minutes left in a snooze (borrowed time), red = minutes past the gate.
 const BADGE_COLORS = {
-  ok: { background: "#3B82F6", text: "#FFFFFF" },
-  snoozed: { background: "#F59E0B", text: "#1F2937" },
-  over: { background: "#991B1B", text: "#FFFFFF" },
+  ok: { background: COLORS["status-ok"], text: COLORS["on-status"] },
+  snoozed: { background: COLORS["status-snoozed"], text: COLORS["on-status-snoozed"] },
+  over: { background: COLORS["status-over"], text: COLORS["on-status"] },
 };
 
 function badgeState({ elapsedMs, highRiskMs, snooze, now = Date.now() }) {
@@ -200,12 +202,11 @@ function badgeState({ elapsedMs, highRiskMs, snooze, now = Date.now() }) {
 // Toolbar badge: snoozes this session. The color blends from calm blue at 1
 // through violet and crimson to red-black at 10+, getting more serious with
 // each snooze. The top is near-black so it stays distinct on the red icon.
-const SNOOZE_BADGE_STOPS = [
-  { count: 1, color: [0x3b, 0x82, 0xf6] }, // blue
-  { count: 4, color: [0x7c, 0x3a, 0xed] }, // violet
-  { count: 7, color: [0xbe, 0x12, 0x3c] }, // crimson
-  { count: 10, color: [0x45, 0x0a, 0x0a] }, // red-black
-];
+const fromHex = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const SNOOZE_BADGE_STOPS = [1, 4, 7, 10].map((count) => ({
+  count,
+  color: fromHex(COLORS[`snooze-${count}`]), // blue, violet, red, red-black
+}));
 
 const toHex = (rgb) => "#" + rgb.map((c) => c.toString(16).padStart(2, "0")).join("");
 
@@ -219,7 +220,7 @@ function snoozeBadgeColors(count) {
   const t = hi === lo ? 0 : (n - lo.count) / (hi.count - lo.count);
   const rgb = lo.color.map((c, k) => Math.round(c + (hi.color[k] - c) * t));
   // Every color on the ramp is dark enough for white text.
-  return { background: toHex(rgb), text: "#FFFFFF" };
+  return { background: toHex(rgb), text: COLORS["on-status"] };
 }
 
 export const PauseTubeConfig = {

@@ -11,11 +11,17 @@
     "build": "wxt build",
     "zip": "wxt zip",
     "icons": "node icons/generate.mjs",
+    "tokens": "node scripts/tokens.mjs",
+    "lint": "node scripts/tokens.mjs --check && node scripts/lint-design.mjs && stylelint \"**/*.css\" && node scripts/check-colors.mjs",
     "postinstall": "wxt prepare"
   },
   "devDependencies": {
+    "@google/design.md": "0.4.0",
     "@resvg/resvg-js": "^2.6.2",
+    "stylelint": "18.2.0",
+    "stylelint-declaration-strict-value": "1.13.0",
     "web-ext": "^10.7.0",
-    "wxt": "^0.21.4"
+    "wxt": "^0.21.4",
+    "yaml": "2.9.1"
   }
 }

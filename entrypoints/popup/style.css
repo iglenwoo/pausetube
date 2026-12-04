@@ -1,0 +1,159 @@
+@import "../../assets/tokens.css";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 280px;
+  font-family: var(--pt-font-family);
+  font-size: var(--pt-font-size-body);
+  line-height: var(--pt-line-height-body);
+  background: var(--pt-color-page);
+  color: var(--pt-color-text);
+  padding: var(--pt-space-4);
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: var(--pt-font-size-body-lg);
+  font-weight: var(--pt-font-weight-title);
+}
+
+.stats {
+  font-size: var(--pt-font-size-label);
+  color: var(--pt-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.intent {
+  color: var(--pt-color-accent-text);
+  font-size: var(--pt-font-size-label);
+  font-style: italic;
+  margin-bottom: var(--pt-space-4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.intent.empty {
+  display: none;
+}
+
+.snooze-row {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.snooze-label {
+  font-size: var(--pt-font-size-label);
+  color: var(--pt-color-text-muted);
+}
+
+.snooze-btn {
+  flex: 1;
+  padding: 10px var(--pt-space-1);
+  background: var(--pt-color-surface);
+  border: 1px solid var(--pt-color-border);
+  border-radius: var(--pt-radius-md);
+  color: var(--pt-color-text);
+  font-size: var(--pt-font-size-body-sm);
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: background var(--pt-duration-state-change), border-color var(--pt-duration-state-change);
+}
+
+.snooze-btn:hover {
+  background: var(--pt-color-surface-raised);
+  border-color: var(--pt-color-primary);
+}
+
+/* Active snooze */
+.snooze-active {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--pt-color-surface);
+  border: 1px solid var(--pt-color-border);
+  border-radius: var(--pt-radius-md);
+  padding: 10px 14px;
+}
+
+.snooze-active .remaining {
+  font-size: var(--pt-font-size-body-sm);
+  color: var(--pt-color-accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.snooze-cancel,
+.session-cancel {
+  background: none;
+  border: 1px solid var(--pt-color-border);
+  border-radius: var(--pt-radius-sm);
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-font-size-label);
+  cursor: pointer;
+  transition: border-color var(--pt-duration-state-change), color var(--pt-duration-state-change);
+}
+
+.snooze-cancel {
+  padding: 6px var(--pt-space-3);
+}
+
+.session-cancel {
+  display: block;
+  width: 100%;
+  margin-top: var(--pt-space-3);
+  padding: var(--pt-space-2);
+}
+
+.snooze-cancel:hover,
+.session-cancel:hover {
+  border-color: var(--pt-color-border-strong);
+  color: var(--pt-color-text);
+}
+
+.session-cancel.hidden {
+  display: none;
+}
+
+.footer {
+  display: flex;
+  gap: var(--pt-space-2);
+  margin-top: var(--pt-space-3);
+}
+
+.debug-link {
+  flex: 1;
+  display: block;
+  padding: 6px;
+  background: none;
+  border: none;
+  color: var(--pt-color-text-subtle);
+  font-size: var(--pt-font-size-caption);
+  cursor: pointer;
+  transition: color var(--pt-duration-state-change);
+}
+
+.debug-link:hover {
+  color: var(--pt-color-accent-text);
+}

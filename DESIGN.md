@@ -1,0 +1,287 @@
+---
+version: alpha
+name: PauseTube Iris night
+description: Calm, cool design system for the PauseTube extension and website. Slate neutrals with one iris accent, built from Radix Colors.
+colors:
+  primary: "#5b5bd6"
+  on-primary: "#ffffff"
+  breath-exhale: "#b1a9ff"
+  breath-inhale: "#e0dffe"
+  status-ok: "#3e63dd"
+  status-snoozed: "#ffc53d"
+  on-status-snoozed: "#4f3422"
+  status-over: "#e5484d"
+  on-status: "#ffffff"
+  snooze:
+    "1": "#3e63dd"
+    "4": "#6e56cf"
+    "7": "#ce2c31"
+    "10": "#500f1c"
+  dark:
+    page: "#111113"
+    surface: "#171625"
+    surface-raised: "#202248"
+    border: "#262a65"
+    border-strong: "#3d3e82"
+    text: "#edeef0"
+    text-muted: "#b0b4ba"
+    text-subtle: "#777b84"
+    accent-text: "#b1a9ff"
+    accent-text-strong: "#e0dffe"
+    primary-hover: "#6e6ade"
+    focus: "#b1a9ff"
+    danger-text: "#ff9592"
+    success-text: "#3dd68c"
+    scrim: "#000000e6"
+    shadow: "#00000066"
+  light:
+    page: "#f9f9fb"
+    surface: "#ffffff"
+    surface-raised: "#f0f1fe"
+    border: "#d9d9e0"
+    border-strong: "#b9bbc6"
+    text: "#1c2024"
+    text-muted: "#60646c"
+    text-subtle: "#80838d"
+    accent-text: "#5753c6"
+    accent-text-strong: "#272962"
+    primary-hover: "#5151cd"
+    focus: "#5753c6"
+    danger-text: "#ce2c31"
+    success-text: "#218358"
+    scrim: "#1c202480"
+    shadow: "#1c20241a"
+typography:
+  body:
+    fontFamily: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.5
+  caption:
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 1.4
+  overline:
+    fontSize: 11px
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: 0.08em
+  label:
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.4
+  body-sm:
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.5
+  body-lg:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.6
+  button:
+    fontSize: 15px
+    fontWeight: 600
+    lineHeight: 1.2
+  title-sm:
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 1.2
+  title:
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 1.3
+  title-lg:
+    fontSize: 24px
+    fontWeight: 600
+    lineHeight: 1.25
+  stat:
+    fontSize: 30px
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: -0.02em
+  count:
+    fontSize: 36px
+    fontWeight: 200
+    lineHeight: 1
+  pulse:
+    fontSize: 180px
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: -0.04em
+  mono:
+    fontFamily: '"SF Mono", Menlo, monospace'
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.5
+  site-body:
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 1.6
+  site-lede:
+    fontSize: 20px
+    fontWeight: 400
+    lineHeight: 1.5
+  site-h2:
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 1.3
+  site-h1:
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: -0.02em
+rounded:
+  sm: 6px
+  md: 8px
+  lg: 12px
+  xl: 16px
+  full: 999px
+spacing:
+  "1": 4px
+  "2": 8px
+  "3": 12px
+  "4": 16px
+  "5": 20px
+  "6": 24px
+  "8": 32px
+  "10": 40px
+  "12": 48px
+motion:
+  state-change:
+    duration: 150ms
+    delay: 0ms
+    timingFunction: ease
+  surface-enter:
+    duration: 400ms
+    delay: 0ms
+    timingFunction: ease
+  surface-exit:
+    duration: 500ms
+    delay: 0ms
+    timingFunction: ease
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.md}"
+  button-primary-hover:
+    backgroundColor: "{colors.dark.primary-hover}"
+  button-secondary:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.text}"
+    rounded: "{rounded.md}"
+  button-quiet:
+    backgroundColor: transparent
+    textColor: "{colors.dark.text-subtle}"
+  card:
+    backgroundColor: "{colors.dark.surface}"
+    rounded: "{rounded.xl}"
+  input:
+    backgroundColor: "{colors.dark.page}"
+    textColor: "{colors.dark.text}"
+    rounded: "{rounded.md}"
+  chip:
+    backgroundColor: "{colors.dark.surface-raised}"
+    textColor: "{colors.dark.text}"
+    rounded: "{rounded.full}"
+  badge-dot-ok:
+    backgroundColor: "{colors.status-ok}"
+  badge-dot-snoozed:
+    backgroundColor: "{colors.status-snoozed}"
+  badge-dot-over:
+    backgroundColor: "{colors.status-over}"
+---
+
+# PauseTube design system: Iris night
+
+This file is the source of truth for how PauseTube looks, in the extension and on the website. The tokens in the front matter are the values. The prose explains when to use them.
+
+`pnpm tokens` reads the front matter and writes the CSS and JavaScript files that the code uses. Do not edit the generated files by hand.
+
+## Overview
+
+PauseTube adds a pause to YouTube. The interface feels calm, cool, and quiet. It is friction without shame: it slows the user down, but it never scolds.
+
+The UI always sits next to YouTube, which is neutral gray with red for action. PauseTube uses a cool iris tint so that the user sees at once that the gate is not part of YouTube. Red means "YouTube is winning" in this product, so red appears only when the user is past the gate.
+
+The extension is dark. The YouTube overlays are always dark, because they cover a video behind a dark scrim. The popup, options, and debug pages are dark too. The website follows the system setting, light or dark.
+
+## Colors
+
+All values come from Radix Colors: Slate for neutrals, Iris for the accent, and Indigo, Amber, Red, Violet, and Green for status. Each Radix scale has 12 steps, and each step has a job: steps 1 and 2 are backgrounds, 3 to 5 are component backgrounds, 6 to 8 are borders, 9 and 10 are solid fills, and 11 and 12 are text.
+
+- Primary (`primary`, Iris 9): the one accent. Use it for the main action on a screen and for selected states. One primary button per view.
+- Page (`page`, Slate 1 in dark, Slate 2 in light): the page background and the background of text fields.
+- Surface (`surface`, Iris 2 in dark): cards, panels, the gate, and the popup controls. The faint iris tint is what makes PauseTube look different from YouTube.
+- Surface raised (`surface-raised`, Iris 3 in dark): items that sit on a card, such as stat tiles and chips.
+- Border (`border`, Iris 4) and border strong (`border-strong`, Iris 6): hairlines and the hover state of outlined controls.
+- Text (`text`, Slate 12), text muted (`text-muted`, Slate 11), and text subtle (`text-subtle`, Slate 10): three levels of text. Text subtle is for the softest choices, such as "Cancel session". Do not use it for anything the user must read.
+- Accent text (`accent-text`, Iris 11): links, section headings, and the intent reminder.
+- Breath colors (`breath-exhale`, `breath-inhale`): the breathing orb only.
+- Status colors: `status-ok` (blue) is time left before the gate, `status-snoozed` (amber) is borrowed time, and `status-over` (red) is time past the gate.
+- Snooze ramp (`snooze.1` to `snooze.10`): the toolbar badge color for 1 to 10 snoozes. It blends from blue through violet and red to red-black.
+
+Mode-dependent colors live in the `dark` and `light` groups. Both groups use the same names, so one CSS rule works in both modes.
+
+## Typography
+
+The font is the system font stack. MV3 extensions cannot load remote fonts, and the system font loads at once on YouTube.
+
+- `body` (14px) is the default text in the extension.
+- `caption`, `label`, and `body-sm` are for help text, units, and small controls.
+- `overline` is for small uppercase section headings. Use it with `text-transform: uppercase`.
+- `title-sm`, `title`, and `title-lg` are headings in the overlays and pages.
+- `stat`, `count`, and `pulse` are the large numbers on the gate, the breathing count, and the minute pulse.
+- `mono` is for raw values on the debug page.
+- The `site-` tokens are for the website only, which uses a larger reading size.
+
+All sizes are in px. A `rem` value on YouTube scales from YouTube's root font size, not from ours.
+
+## Layout
+
+Spacing uses a 4px base. The tokens `space-1` to `space-12` are multiples of 4px. The popup is 280px wide. The options page is a 560px column. The gate card is 360px wide. The website is a 680px column.
+
+## Elevation & Depth
+
+Depth comes from tonal layers: page, then surface, then surface raised. Each step is one Radix step lighter in dark mode. Shadows use the `shadow` color and only appear on floating overlays: the gate, the intent card, the toast, the badge, and the intent reminder.
+
+## Shapes
+
+- `rounded.sm` (6px): small buttons on the debug page.
+- `rounded.md` (8px): buttons, inputs, and the intent reminder.
+- `rounded.lg` (12px): panels, stat tiles, and large buttons.
+- `rounded.xl` (16px): the gate card and the intent card.
+- `rounded.full`: chips, the badge, the toast, and the toggle.
+
+## Motion & Micro-interaction
+
+Hover and focus changes use `state-change` (150ms). Phases that appear, such as the snooze choices, use `surface-enter`. The toast fades out with `surface-exit`. The breathing animation takes its timing from the user's settings. Honor `prefers-reduced-motion`: the breathing rings do not show when it is set.
+
+## Voice & Content Strategy
+
+- Tone: calm, direct, and kind. No exclamation marks. No guilt.
+- Sentence case for all headings, buttons, and labels.
+- Buttons name the outcome: "I'm done", "3 more min", "Close tab", "Watch anyway".
+- Numbers are exact: "12 min here", "2 snoozes".
+
+## Components
+
+- Primary button: `primary` fill, `on-primary` text, `primary-hover` on hover. Only one per view.
+- Secondary button: `surface` fill with a `border` outline. On hover, the border becomes `border-strong` or `primary`.
+- Quiet button: no fill and no border, `text-subtle` text. It is for "Cancel session" and "Skip".
+- The gate's "I'm done" button is the restful choice and the most prominent one. It uses `text` as its fill and `page` as its text color, so that it reads as calm and not as a call to action.
+- Card: `surface` fill, `border` outline, `rounded.xl`.
+- Input: `page` fill, `border-strong` outline, `primary` outline on focus.
+- Chip: `surface-raised` fill, `border-strong` outline, `rounded.full`.
+- Focus ring: 2px `focus` outline with a 3px offset.
+- Badge dot: `status-ok`, `status-snoozed`, or `status-over`. These colors fill small dots and the toolbar badge. Do not put text on `status-over`: white text on it is below 4.5:1.
+
+## Do's and Don'ts
+
+- Do use only the `--pt-*` tokens in CSS. A raw hex value or an `rgb()` call fails the lint.
+- Do use the semantic names (`surface`, `text-muted`). Do not pick a color because of how it looks.
+- Do use `color-mix(in srgb, var(--pt-color-...) N%, transparent)` when you need a see-through color.
+- Do use px. Do not use `rem` or `em` for sizes.
+- Do not use red for decoration or for a normal action. Red means past the gate.
+- Do not add a second accent hue.
+- Do not add a new token in CSS. Add it here, then run `pnpm tokens`.

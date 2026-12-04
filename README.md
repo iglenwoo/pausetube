@@ -49,6 +49,8 @@ pnpm dev      # dev build in dist/chrome-mv3-dev/ with hot reload; load it unpac
 pnpm build    # production build in dist/chrome-mv3/
 pnpm zip      # store-ready zip in dist/
 pnpm icons    # regenerate public/icons/*.png from icons/icon.svg
+pnpm tokens   # regenerate the token files from DESIGN.md
+pnpm lint     # check that all styles use the DESIGN.md tokens
 ```
 
 To load a build by hand: `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select `dist/chrome-mv3/`.
@@ -58,9 +60,13 @@ The version comes from `package.json`; the rest of the manifest from `wxt.config
 ## Project layout
 
 ```
+DESIGN.md               Design system: tokens and rules (source for pnpm tokens)
 wxt.config.js           Manifest fields (permissions, icons)
 utils/config.js         Settings schema + defaults + validation (shared everywhere)
 utils/ask.js            Sends a question to YouTube's Ask panel (content script side)
+utils/tokens.js         Generated color tokens for JavaScript
+assets/tokens.css       Generated CSS tokens for the extension
+scripts/                Token generator and style checks
 entrypoints/
   background.js         Service worker (session, timers, snooze, settings, tab tracking)
   content/index.js      Injected on youtube.com (overlay, intent, badge, pulse, autoplay, Ask)
@@ -70,7 +76,7 @@ entrypoints/
   debug/                Developer state console
 public/icons/           Action icons
 icons/                  Icon source SVG + generator
-site/                   pausetube.com landing and privacy pages
+site/                   pausetube.com landing and privacy pages (site/tokens.css is generated)
 ```
 
 State lives in `chrome.storage.local`. Timer runs only while a YouTube tab is open.
