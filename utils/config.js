@@ -84,6 +84,18 @@ const SETTINGS_SCHEMA = [
     type: "bool", default: true,
   },
   {
+    key: "calmThumbnails",
+    group: "Playback",
+    label: "Calm thumbnails",
+    help: "Takes the color, and the pull, out of thumbnails on the home page, in search, next to a video, and on the end screen. With blur, a thumbnail gets sharp (but stays gray) when you point at it. A snooze does not change this.",
+    type: "select", default: "grayBlur",
+    options: [
+      { value: "grayBlur", label: "Gray, blurred until you point at it" },
+      { value: "gray", label: "Gray" },
+      { value: "off", label: "Off" },
+    ],
+  },
+  {
     key: "summaryEnabled",
     group: "AI summary",
     label: "Summarize each video before it plays",

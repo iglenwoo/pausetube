@@ -47,6 +47,45 @@ html.pausetube-scroll-lock body {
   visibility: hidden !important;
 }
 
+/* The preview layer, with its loader, also sits over the thumbnail under the
+   pointer. It must let the pointer through, or the thumbnail never gets the
+   hover that Calm thumbnails needs. */
+.pausetube-no-previews #video-preview,
+.pausetube-no-previews #video-preview * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* --- Calm Thumbnails --- */
+
+/* Feed and sidebar cards (yt-thumbnail-view-model), search results
+   (ytd-thumbnail) and their chapter images, playlists, the end screen, and
+   the hover preview. */
+.pausetube-calm-gray :is(yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail) img,
+.pausetube-calm-gray ytd-expandable-metadata-renderer #thumbnail img,
+.pausetube-calm-gray :is(.ytp-modern-videowall-still-image, .ytp-videowall-still-image, .ytp-ce-covering-image, .ytp-autonav-endscreen-upnext-thumbnail),
+.pausetube-calm-gray :is(ytd-video-preview, #inline-preview-player) video {
+  filter: grayscale(1) !important;
+}
+
+/* Blur until you point at it. The thumbnail boxes clip their content, and
+   the scale keeps the blurred edge from fading into the page. */
+.pausetube-calm-blur :is(yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail) img,
+.pausetube-calm-blur :is(.ytp-modern-videowall-still-image, .ytp-videowall-still-image, .ytp-ce-covering-image, .ytp-autonav-endscreen-upnext-thumbnail) {
+  filter: grayscale(1) blur(12px) !important;
+  transform: scale(1.12);
+  transition: filter 0.2s, transform 0.2s;
+}
+
+/* Pointing at a thumbnail, or tabbing to its link, makes it sharp. It stays
+   gray, so the color never comes back right before a click. */
+.pausetube-calm-blur :is(yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail):is(:hover, :focus-within) img,
+.pausetube-calm-blur a:is(:hover, :focus-visible) :is(yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail) img,
+.pausetube-calm-blur :is(.ytp-modern-videowall-still, .ytp-videowall-still, .ytp-ce-element, .ytp-autonav-endscreen-upnext-container):is(:hover, :focus-within) :is(.ytp-modern-videowall-still-image, .ytp-videowall-still-image, .ytp-ce-covering-image, .ytp-autonav-endscreen-upnext-thumbnail) {
+  filter: grayscale(1) !important;
+  transform: none;
+}
+
 /* --- Feed Hidden Banner --- */
 
 .pausetube-feed-banner {

@@ -653,6 +653,7 @@ export default defineContentScript({
 
     function syncSummary() {
       syncAutoplay();
+      syncThumbnails();
       const videoId = currentVideoId();
       const settings = getSettings();
 
@@ -744,6 +745,16 @@ export default defineContentScript({
       }
     }
 
+    // --- Calm thumbnails ---
+
+    // style.css does the work, keyed on these classes.
+    function syncThumbnails() {
+      const mode = getSettings().calmThumbnails;
+      const root = document.documentElement.classList;
+      root.toggle("pausetube-calm-gray", mode === "gray" || mode === "grayBlur");
+      root.toggle("pausetube-calm-blur", mode === "grayBlur");
+    }
+
     // --- Autoplay ---
 
     // Each new watch video opens paused, snooze or not. The hold lasts until
@@ -754,7 +765,7 @@ export default defineContentScript({
 
     function syncAutoplay() {
       const stop = getSettings().stopAutoplay;
-      // Hover previews on thumbnails: hidden by CSS, paused by onPreviewPlay.
+      // Hover previews on thumbnails: hidden by CSS, paused by the play listener below.
       document.documentElement.classList.toggle("pausetube-no-previews", stop);
       const videoId = stop ? currentVideoId() : null;
       if (!videoId) {
