@@ -10,84 +10,85 @@
     <h1>PauseTube Debug</h1>
     <div class="header-actions">
       <span class="tick" id="tick-status">live</span>
-      <button id="pause-btn">⏸ Pause</button>
-      <button id="copy-json-btn">Copy JSON</button>
+      <button class="pt-button pt-button--sm" id="pause-btn">⏸ Pause</button>
+      <button class="pt-button pt-button--sm" id="copy-json-btn">Copy JSON</button>
+      <a class="pt-button pt-button--sm" href="gallery.html" target="_blank">Gallery</a>
     </div>
   </header>
 
-  <section class="panel">
-    <h2>Derived</h2>
+  <section class="panel pt-card">
+    <h2 class="pt-overline">Derived</h2>
     <div id="derived" class="grid"></div>
   </section>
 
-  <section class="panel">
-    <h2>Session</h2>
+  <section class="panel pt-card">
+    <h2 class="pt-overline">Session</h2>
     <div id="session" class="grid"></div>
   </section>
 
-  <section class="panel">
-    <h2>Snooze</h2>
+  <section class="panel pt-card">
+    <h2 class="pt-overline">Snooze</h2>
     <div id="snooze" class="grid"></div>
   </section>
 
-  <section class="panel">
-    <h2>Settings</h2>
+  <section class="panel pt-card">
+    <h2 class="pt-overline">Settings</h2>
     <div id="settings" class="grid"></div>
   </section>
 
-  <section class="panel">
-    <h2>Controls</h2>
+  <section class="panel pt-card">
+    <h2 class="pt-overline">Controls</h2>
     <div class="controls">
       <div class="ctl-row">
         <span class="ctl-label">Time</span>
-        <button data-act="jump-risk">Jump to high risk</button>
-        <button data-act="add" data-ms="60000">+1m</button>
-        <button data-act="add" data-ms="30000">+30s</button>
-        <button data-act="reset-elapsed">Reset to 0</button>
-        <input id="set-elapsed" type="number" min="0" placeholder="sec" />
-        <button data-act="set-elapsed">Set elapsed</button>
+        <button class="pt-button pt-button--sm" data-act="jump-risk">Jump to high risk</button>
+        <button class="pt-button pt-button--sm" data-act="add" data-ms="60000">+1m</button>
+        <button class="pt-button pt-button--sm" data-act="add" data-ms="30000">+30s</button>
+        <button class="pt-button pt-button--sm" data-act="reset-elapsed">Reset to 0</button>
+        <input class="pt-input pt-input--sm" id="set-elapsed" type="number" min="0" placeholder="sec" />
+        <button class="pt-button pt-button--sm" data-act="set-elapsed">Set elapsed</button>
       </div>
       <div class="ctl-row">
         <span class="ctl-label">Counters</span>
-        <button data-act="add-video">videoCount +1</button>
+        <button class="pt-button pt-button--sm" data-act="add-video">videoCount +1</button>
       </div>
       <div class="ctl-row">
         <span class="ctl-label">Snooze</span>
-        <button data-act="snooze" data-min="1">1m</button>
-        <button data-act="snooze" data-min="3">3m</button>
-        <button data-act="snooze" data-min="5">5m</button>
-        <button data-act="end-snooze">End snooze</button>
+        <button class="pt-button pt-button--sm" data-act="snooze" data-min="1">1m</button>
+        <button class="pt-button pt-button--sm" data-act="snooze" data-min="3">3m</button>
+        <button class="pt-button pt-button--sm" data-act="snooze" data-min="5">5m</button>
+        <button class="pt-button pt-button--sm" data-act="end-snooze">End snooze</button>
       </div>
       <div class="ctl-row">
         <span class="ctl-label">Intent</span>
-        <input id="set-intent" type="text" placeholder="intent text" />
-        <button data-act="set-intent">Apply</button>
-        <button data-act="clear-intent">Clear</button>
-        <button data-act="just-browsing">Just browsing</button>
+        <input class="pt-input pt-input--sm" id="set-intent" type="text" placeholder="intent text" />
+        <button class="pt-button pt-button--sm" data-act="set-intent">Apply</button>
+        <button class="pt-button pt-button--sm" data-act="clear-intent">Clear</button>
+        <button class="pt-button pt-button--sm" data-act="just-browsing">Just browsing</button>
       </div>
       <div class="ctl-row">
         <span class="ctl-label">Thresholds</span>
-        <input id="set-highrisk" type="number" min="0" placeholder="highRisk s" />
-        <button data-act="set-highrisk">Set highRisk</button>
-        <input id="set-timeout" type="number" min="0" placeholder="timeout m" />
-        <button data-act="set-timeout">Set timeout</button>
+        <input class="pt-input pt-input--sm" id="set-highrisk" type="number" min="0" placeholder="highRisk s" />
+        <button class="pt-button pt-button--sm" data-act="set-highrisk">Set highRisk</button>
+        <input class="pt-input pt-input--sm" id="set-timeout" type="number" min="0" placeholder="timeout m" />
+        <button class="pt-button pt-button--sm" data-act="set-timeout">Set timeout</button>
       </div>
       <div class="ctl-row">
         <span class="ctl-label">Lifecycle</span>
-        <button data-act="reset-session">Reset session</button>
-        <button data-act="age-activity">Age lastActivity past timeout</button>
+        <button class="pt-button pt-button--sm" data-act="reset-session">Reset session</button>
+        <button class="pt-button pt-button--sm" data-act="age-activity">Age lastActivity past timeout</button>
       </div>
     </div>
     <div id="ctl-status" class="ctl-status"></div>
   </section>
 
-  <section class="panel">
-    <h2>Raw JSON: { session, snooze, settings }</h2>
-    <textarea id="raw" spellcheck="false"></textarea>
+  <section class="panel pt-card">
+    <h2 class="pt-overline">Raw JSON: { session, snooze, settings }</h2>
+    <textarea class="pt-input pt-input--multiline" id="raw" spellcheck="false"></textarea>
     <div class="ctl-row">
-      <button data-act="raw-load">Load current</button>
-      <button data-act="raw-apply">Apply</button>
-      <button data-act="raw-copy">Copy</button>
+      <button class="pt-button pt-button--sm" data-act="raw-load">Load current</button>
+      <button class="pt-button pt-button--sm" data-act="raw-apply">Apply</button>
+      <button class="pt-button pt-button--sm" data-act="raw-copy">Copy</button>
       <span id="raw-status" class="ctl-status"></span>
     </div>
   </section>

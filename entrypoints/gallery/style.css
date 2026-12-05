@@ -1,0 +1,176 @@
+/* The gallery page. The content style brings in the tokens, the components,
+   and every overlay rule. */
+@import "../content/style.css";
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 880px;
+  padding: var(--pt-space-8) var(--pt-space-5) var(--pt-space-12);
+  background: var(--pt-color-page);
+  color: var(--pt-color-text);
+  font-family: var(--pt-font-family);
+  font-size: var(--pt-font-size-body);
+  line-height: var(--pt-line-height-body);
+}
+
+.page-head h1 {
+  margin: 0;
+  font-size: var(--pt-font-size-title);
+  font-weight: var(--pt-font-weight-title);
+}
+
+.sub {
+  margin: var(--pt-space-1) 0 var(--pt-space-8);
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-font-size-body-sm);
+}
+
+.block {
+  margin-bottom: var(--pt-space-10);
+}
+
+.block > .pt-overline {
+  margin-bottom: var(--pt-space-4);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-3);
+  margin-bottom: var(--pt-space-4);
+}
+
+.narrow {
+  max-width: 280px;
+  margin-bottom: var(--pt-space-4);
+}
+
+.states {
+  border-collapse: collapse;
+  margin-bottom: var(--pt-space-4);
+}
+
+.states th {
+  padding: var(--pt-space-1) var(--pt-space-3) var(--pt-space-2) 0;
+  color: var(--pt-color-text-subtle);
+  font-size: var(--pt-font-size-label);
+  font-weight: 400;
+  text-align: left;
+}
+
+.states td {
+  padding: var(--pt-space-2) var(--pt-space-4) var(--pt-space-2) 0;
+}
+
+.states input[type="text"],
+.states select {
+  width: 160px;
+}
+
+.num {
+  width: 84px;
+  text-align: right;
+}
+
+.chip-input {
+  width: 64px;
+  text-align: center;
+}
+
+textarea.pt-input {
+  display: block;
+  width: 100%;
+}
+
+.toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-font-size-body-sm);
+}
+
+.cards > .pt-card {
+  flex: 1;
+}
+
+.cards p {
+  margin: var(--pt-space-2) 0 var(--pt-space-3);
+  color: var(--pt-color-text-muted);
+}
+
+.ramp-swatch {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--pt-radius-full);
+  font-size: var(--pt-font-size-label);
+  font-weight: 600;
+}
+
+.type p {
+  margin: 0 0 var(--pt-space-2);
+}
+
+.t-title-lg { font-size: var(--pt-font-size-title-lg); font-weight: var(--pt-font-weight-title-lg); }
+.t-title { font-size: var(--pt-font-size-title); font-weight: var(--pt-font-weight-title); }
+.t-title-sm { font-size: var(--pt-font-size-title-sm); font-weight: var(--pt-font-weight-title-sm); }
+.t-body-lg { font-size: var(--pt-font-size-body-lg); }
+.t-body { font-size: var(--pt-font-size-body); }
+.t-body-sm { font-size: var(--pt-font-size-body-sm); color: var(--pt-color-text-muted); }
+.t-label { font-size: var(--pt-font-size-label); color: var(--pt-color-text-muted); }
+.t-caption { font-size: var(--pt-font-size-caption); color: var(--pt-color-text-subtle); }
+.t-mono { font-family: var(--pt-font-family-mono); font-size: var(--pt-font-size-mono); color: var(--pt-color-accent-text-strong); }
+
+/* A stage stands in for a YouTube page. The transform makes it the
+   containing block for the overlays, which are position: fixed. */
+.stage {
+  position: relative;
+  transform: translateZ(0);
+  overflow: hidden;
+  height: 520px;
+  margin-bottom: var(--pt-space-4);
+  border: 1px solid var(--pt-color-border);
+  border-radius: var(--pt-radius-lg);
+  background:
+    linear-gradient(135deg, var(--pt-color-surface-raised), var(--pt-color-page) 60%);
+}
+
+.stage-short {
+  height: 300px;
+}
+
+.stage-player {
+  height: 300px;
+}
+
+.stage-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--pt-color-scrim);
+}
+
+.stage .pausetube-intent-overlay {
+  width: 100%;
+  height: 100%;
+}
+
+/* Freeze the animations, so that a screenshot shows them. */
+.stage .pausetube-breathe-ring {
+  animation: none;
+  opacity: 1;
+  transform: scale(1.7);
+}
+
+.stage .pausetube-breathe-circle {
+  transition: none;
+}
+
+.stage .pausetube-minute-pulse {
+  animation: none;
+  font-size: var(--pt-font-size-stat);
+}

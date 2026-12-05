@@ -1,0 +1,359 @@
+/* PauseTube components. Style "Pill": round controls, tonal cards without
+   borders. Every surface imports this file: the popup, options, debug and
+   gallery pages, and the YouTube overlays. See DESIGN.md, Components.
+
+   Rules for this file:
+   - Every class starts with `pt-`, so nothing collides with YouTube.
+   - Only tokens. No layout: margins and positions belong to the page.
+   - `[data-pt-state~="hover"]` (and focus, active) forces a state. Only the
+     gallery page sets it, so that every state shows without a mouse. */
+
+/* --- Button --- */
+
+.pt-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pt-space-2);
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--pt-space-2) var(--pt-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--pt-radius-full);
+  background: var(--pt-color-surface-raised);
+  color: var(--pt-color-text);
+  font-family: var(--pt-font-family);
+  font-size: var(--pt-font-size-body-sm);
+  font-weight: 500;
+  line-height: var(--pt-line-height-button);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--pt-duration-state-change) var(--pt-ease-state-change),
+    border-color var(--pt-duration-state-change) var(--pt-ease-state-change),
+    color var(--pt-duration-state-change) var(--pt-ease-state-change),
+    transform var(--pt-duration-state-change) var(--pt-ease-state-change);
+}
+
+.pt-button[hidden] {
+  display: none;
+}
+
+.pt-button:hover:not(:disabled),
+.pt-button[data-pt-state~="hover"] {
+  background: var(--pt-color-border);
+}
+
+.pt-button:active:not(:disabled),
+.pt-button[data-pt-state~="active"] {
+  transform: scale(0.98);
+}
+
+/* Primary: the one main action in a view. */
+.pt-button--primary {
+  background: var(--pt-color-primary);
+  color: var(--pt-color-on-primary);
+}
+
+.pt-button--primary:hover:not(:disabled),
+.pt-button--primary[data-pt-state~="hover"] {
+  background: var(--pt-color-primary-hover);
+}
+
+/* Quiet: no fill. For the softest choice, such as "Cancel session". */
+.pt-button--quiet {
+  background: transparent;
+  color: var(--pt-color-text-subtle);
+}
+
+.pt-button--quiet:hover:not(:disabled),
+.pt-button--quiet[data-pt-state~="hover"] {
+  background: transparent;
+  color: var(--pt-color-accent-text);
+}
+
+.pt-button:disabled,
+.pt-button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pt-button--sm {
+  padding: var(--pt-space-1) var(--pt-space-3);
+  font-size: var(--pt-font-size-label);
+}
+
+.pt-button--lg {
+  padding: var(--pt-space-3) var(--pt-space-6);
+  font-size: var(--pt-font-size-button);
+  font-weight: var(--pt-font-weight-button);
+}
+
+.pt-button--block {
+  display: flex;
+  width: 100%;
+}
+
+/* --- Input, select, textarea --- */
+
+.pt-input {
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--pt-space-2) var(--pt-space-4);
+  border: 1px solid var(--pt-color-border-strong);
+  border-radius: var(--pt-radius-full);
+  background: var(--pt-color-page);
+  color: var(--pt-color-text);
+  font-family: var(--pt-font-family);
+  font-size: var(--pt-font-size-body);
+  line-height: var(--pt-line-height-label);
+  transition: border-color var(--pt-duration-state-change) var(--pt-ease-state-change);
+}
+
+.pt-input::placeholder {
+  color: var(--pt-color-text-subtle);
+}
+
+.pt-input:hover:not(:disabled):not(:focus),
+.pt-input[data-pt-state~="hover"] {
+  border-color: var(--pt-color-text-subtle);
+}
+
+.pt-input:focus,
+.pt-input[data-pt-state~="focus"] {
+  border-color: var(--pt-color-primary);
+}
+
+.pt-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pt-input--sm {
+  padding: var(--pt-space-1) var(--pt-space-3);
+  font-size: var(--pt-font-size-body-sm);
+}
+
+.pt-input--lg {
+  padding: var(--pt-space-3) var(--pt-space-5);
+  font-size: var(--pt-font-size-body-lg);
+}
+
+/* A textarea cannot be a pill. */
+.pt-input--multiline {
+  border-radius: var(--pt-radius-lg);
+  resize: vertical;
+}
+
+/* --- Card --- */
+
+.pt-card {
+  box-sizing: border-box;
+  padding: var(--pt-space-5);
+  border-radius: var(--pt-radius-xl);
+  background: var(--pt-color-surface);
+  color: var(--pt-color-text);
+}
+
+/* An item that sits on a card, such as a stat tile. */
+.pt-card--raised {
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-surface-raised);
+}
+
+/* A card that floats over YouTube, such as the gate. */
+.pt-card--floating {
+  box-shadow: 0 24px 48px var(--pt-color-shadow);
+}
+
+/* --- Chip --- */
+
+.pt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-1);
+  box-sizing: border-box;
+  padding: var(--pt-space-1) var(--pt-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--pt-radius-full);
+  background: var(--pt-color-surface-raised);
+  color: var(--pt-color-text);
+  font-family: var(--pt-font-family);
+  font-size: var(--pt-font-size-body-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--pt-line-height-label);
+  white-space: nowrap;
+}
+
+.pt-chip:has(.pt-chip-remove) {
+  padding-right: var(--pt-space-1);
+}
+
+/* The "+ Add" chip is a button with a dashed outline. */
+.pt-chip--add {
+  border: 1px dashed var(--pt-color-border-strong);
+  background: transparent;
+  color: var(--pt-color-text-muted);
+  cursor: pointer;
+  transition:
+    border-color var(--pt-duration-state-change) var(--pt-ease-state-change),
+    color var(--pt-duration-state-change) var(--pt-ease-state-change);
+}
+
+.pt-chip--add:hover,
+.pt-chip--add[data-pt-state~="hover"] {
+  border-color: var(--pt-color-primary);
+  color: var(--pt-color-accent-text);
+}
+
+.pt-chip-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: var(--pt-radius-full);
+  background: transparent;
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-font-family);
+  font-size: var(--pt-font-size-body);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pt-chip-remove:hover,
+.pt-chip-remove[data-pt-state~="hover"] {
+  background: var(--pt-color-border-strong);
+  color: var(--pt-color-text);
+}
+
+/* --- Toggle (on an input type="checkbox") --- */
+
+.pt-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  border-radius: var(--pt-radius-full);
+  background: var(--pt-color-border-strong);
+  cursor: pointer;
+  transition: background-color var(--pt-duration-state-change) var(--pt-ease-state-change);
+}
+
+.pt-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--pt-radius-full);
+  background: var(--pt-color-text);
+  transition: transform var(--pt-duration-state-change) var(--pt-ease-state-change);
+}
+
+.pt-toggle:checked {
+  background: var(--pt-color-primary);
+}
+
+.pt-toggle:checked::after {
+  background: var(--pt-color-on-primary);
+  transform: translateX(18px);
+}
+
+.pt-toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* --- Focus ring: one ring for every control --- */
+
+.pt-button:focus-visible,
+.pt-input:focus-visible,
+.pt-toggle:focus-visible,
+.pt-chip--add:focus-visible,
+.pt-chip-remove:focus-visible,
+[data-pt-state~="focus"] {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+/* --- Overline: small uppercase section heading --- */
+
+.pt-overline {
+  margin: 0;
+  color: var(--pt-color-accent-text);
+  font-family: var(--pt-font-family);
+  font-size: var(--pt-font-size-overline);
+  font-weight: var(--pt-font-weight-overline);
+  line-height: var(--pt-line-height-overline);
+  letter-spacing: var(--pt-letter-spacing-overline);
+  text-transform: uppercase;
+}
+
+/* --- Status dot --- */
+
+.pt-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--pt-radius-full);
+  background: var(--pt-color-status-ok);
+}
+
+.pt-dot--snoozed {
+  background: var(--pt-color-status-snoozed);
+}
+
+.pt-dot--over {
+  background: var(--pt-color-status-over);
+  animation: pt-dot-pulse 2s infinite;
+}
+
+@keyframes pt-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-dot--over {
+    animation: none;
+  }
+}
+
+/* --- Badge and toast: pills that float over YouTube ---
+   They keep a hairline border, because the page behind them can be any color. */
+
+.pt-badge,
+.pt-toast {
+  box-sizing: border-box;
+  border: 1px solid var(--pt-color-border);
+  border-radius: var(--pt-radius-full);
+  color: var(--pt-color-text);
+  font-family: var(--pt-font-family);
+  font-size: var(--pt-font-size-body-sm);
+  line-height: var(--pt-line-height-body-sm);
+}
+
+.pt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-2) 14px;
+  background: var(--pt-color-surface);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 12px var(--pt-color-shadow);
+}
+
+.pt-toast {
+  padding: 10px var(--pt-space-5);
+  background: color-mix(in srgb, var(--pt-color-surface) 95%, transparent);
+  box-shadow: 0 4px 16px var(--pt-color-shadow);
+}

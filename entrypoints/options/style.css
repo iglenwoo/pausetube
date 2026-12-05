@@ -1,4 +1,5 @@
 @import "../../assets/tokens.css";
+@import "../../assets/components.css";
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -13,8 +14,6 @@ body {
   line-height: var(--pt-line-height-body);
 }
 
-button, input { font-family: inherit; }
-
 h1 {
   font-size: var(--pt-font-size-title);
   font-weight: var(--pt-font-weight-title);
@@ -27,20 +26,13 @@ h1 {
   margin: var(--pt-space-1) 0 22px;
 }
 
+/* Each settings group is a pt-card. */
 .panel {
-  background: var(--pt-color-surface);
-  border: 1px solid var(--pt-color-border);
-  border-radius: var(--pt-radius-lg);
-  padding: var(--pt-space-4) 18px;
+  padding: var(--pt-space-4) var(--pt-space-5);
   margin-bottom: var(--pt-space-4);
 }
 
 .panel h2 {
-  font-size: var(--pt-font-size-overline);
-  font-weight: var(--pt-font-weight-overline);
-  letter-spacing: var(--pt-letter-spacing-overline);
-  text-transform: uppercase;
-  color: var(--pt-color-accent-text);
   margin-bottom: 14px;
 }
 
@@ -49,7 +41,7 @@ h1 {
   align-items: center;
   justify-content: space-between;
   gap: var(--pt-space-4);
-  padding: 10px 0;
+  padding: var(--pt-space-3) 0;
   border-top: 1px solid var(--pt-color-border);
 }
 
@@ -67,32 +59,17 @@ h1 {
 
 .unit { color: var(--pt-color-text-muted); font-size: var(--pt-font-size-label); }
 
-input[type="number"],
-select,
-input[type="text"],
-input[type="password"] {
-  background: var(--pt-color-page);
-  border: 1px solid var(--pt-color-border-strong);
-  border-radius: var(--pt-radius-md);
-  color: var(--pt-color-text);
-  font-size: var(--pt-font-size-body);
-  padding: var(--pt-space-2) 10px;
-  transition: border-color var(--pt-duration-state-change);
-}
-
-input[type="number"] {
+input[type="number"].pt-input {
   width: 84px;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-select,
-input[type="text"],
-input[type="password"] {
+select.pt-input,
+input[type="text"].pt-input,
+input[type="password"].pt-input {
   width: 180px;
 }
-
-input::placeholder { color: var(--pt-color-text-subtle); }
 
 /* Minute chips: one per snooze button, "+ Add" opens an inline input */
 .chips {
@@ -104,89 +81,13 @@ input::placeholder { color: var(--pt-color-text-subtle); }
   max-width: 240px;
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--pt-space-1);
-  background: var(--pt-color-surface-raised);
-  border: 1px solid var(--pt-color-border-strong);
-  border-radius: var(--pt-radius-full);
-  color: var(--pt-color-text);
-  font-size: var(--pt-font-size-body-sm);
-  font-variant-numeric: tabular-nums;
-  padding: var(--pt-space-1) 6px var(--pt-space-1) 10px;
-  white-space: nowrap;
-}
-
-.chip:not(:has(.chip-remove)) { padding-right: 10px; }
-
-.chip-remove {
-  background: none;
-  border: none;
-  border-radius: 50%;
-  color: var(--pt-color-text-muted);
-  cursor: pointer;
-  font-size: var(--pt-font-size-body);
-  line-height: 1;
-  width: 18px;
-  height: 18px;
-}
-.chip-remove:hover { background: var(--pt-color-border-strong); color: var(--pt-color-text); }
-
-.chip-add {
-  background: none;
-  border: 1px dashed var(--pt-color-border-strong);
-  border-radius: var(--pt-radius-full);
-  color: var(--pt-color-text-muted);
-  cursor: pointer;
-  font-size: var(--pt-font-size-body-sm);
-  padding: var(--pt-space-1) 10px;
-}
-.chip-add:hover { border-color: var(--pt-color-primary); color: var(--pt-color-accent-text); }
-
 input[type="number"].chip-input {
   width: 64px;
-  padding: var(--pt-space-1) var(--pt-space-2);
-  border-radius: var(--pt-radius-full);
-  font-size: var(--pt-font-size-body-sm);
   text-align: center;
   appearance: textfield;
 }
 .chip-input::-webkit-inner-spin-button,
 .chip-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-input:focus,
-select:focus { outline: none; border-color: var(--pt-color-primary); }
-
-/* Toggle switch */
-input[type="checkbox"] {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 42px;
-  height: 24px;
-  border-radius: var(--pt-radius-full);
-  background: var(--pt-color-border-strong);
-  position: relative;
-  cursor: pointer;
-  transition: background var(--pt-duration-state-change);
-}
-input[type="checkbox"]::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--pt-color-text);
-  transition: transform var(--pt-duration-state-change);
-}
-input[type="checkbox"]:checked { background: var(--pt-color-primary); }
-input[type="checkbox"]:checked::after { transform: translateX(18px); }
-input[type="checkbox"]:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--pt-color-focus);
-  outline-offset: 2px;
-}
 
 .actions {
   display: flex;
@@ -194,17 +95,5 @@ button:focus-visible {
   gap: 14px;
   margin-top: var(--pt-space-2);
 }
-
-#reset {
-  background: none;
-  border: 1px solid var(--pt-color-border);
-  border-radius: var(--pt-radius-md);
-  color: var(--pt-color-text-muted);
-  font-size: var(--pt-font-size-body-sm);
-  padding: var(--pt-space-2) 14px;
-  cursor: pointer;
-  transition: border-color var(--pt-duration-state-change), color var(--pt-duration-state-change);
-}
-#reset:hover { border-color: var(--pt-color-border-strong); color: var(--pt-color-text); }
 
 #status { color: var(--pt-color-success-text); font-size: var(--pt-font-size-body-sm); min-height: 18px; }

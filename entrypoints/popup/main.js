@@ -28,7 +28,7 @@ function buildSnoozeButtons(options) {
   snoozeControls.querySelectorAll(".snooze-btn").forEach((b) => b.remove());
   options.forEach((min) => {
     const btn = document.createElement("button");
-    btn.className = "snooze-btn";
+    btn.className = "snooze-btn pt-button";
     btn.textContent = `${min}m`;
     btn.addEventListener("click", async () => {
       await chrome.runtime.sendMessage({ type: "start-snooze", minutes: min, videoLimit: null });

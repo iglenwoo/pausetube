@@ -163,23 +163,49 @@ components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.full}"
+    padding: 8px 16px
   button-primary-hover:
     backgroundColor: "{colors.dark.primary-hover}"
   button-secondary:
-    backgroundColor: "{colors.dark.surface}"
+    backgroundColor: "{colors.dark.surface-raised}"
     textColor: "{colors.dark.text}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.full}"
+    padding: 8px 16px
+  button-secondary-hover:
+    backgroundColor: "{colors.dark.border}"
   button-quiet:
     backgroundColor: transparent
     textColor: "{colors.dark.text-subtle}"
+    rounded: "{rounded.full}"
+  button-quiet-hover:
+    textColor: "{colors.dark.accent-text}"
   card:
     backgroundColor: "{colors.dark.surface}"
     rounded: "{rounded.xl}"
+    padding: 20px
+  card-raised:
+    backgroundColor: "{colors.dark.surface-raised}"
+    rounded: "{rounded.lg}"
   input:
     backgroundColor: "{colors.dark.page}"
     textColor: "{colors.dark.text}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.full}"
+    padding: 8px 16px
+  input-multiline:
+    backgroundColor: "{colors.dark.page}"
+    textColor: "{colors.dark.text}"
+    rounded: "{rounded.lg}"
+  toggle-on:
+    backgroundColor: "{colors.primary}"
+    rounded: "{rounded.full}"
+  toggle-off:
+    backgroundColor: "{colors.dark.border-strong}"
+    rounded: "{rounded.full}"
+  toast:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.text}"
+    rounded: "{rounded.full}"
   chip:
     backgroundColor: "{colors.dark.surface-raised}"
     textColor: "{colors.dark.text}"
@@ -203,6 +229,8 @@ This file is the source of truth for how PauseTube looks, in the extension and o
 PauseTube adds a pause to YouTube. The interface feels calm, cool, and quiet. It is friction without shame: it slows the user down, but it never scolds.
 
 The UI always sits next to YouTube, which is neutral gray with red for action. PauseTube uses a cool iris tint so that the user sees at once that the gate is not part of YouTube. Red means "YouTube is winning" in this product, so red appears only when the user is past the gate.
+
+The component style is "Pill": every control is fully round, and cards are tonal fills with no border. Round shapes read as soft and calm, and the chips, badge, and toast were already pills.
 
 The extension is dark. The YouTube overlays are always dark, because they cover a video behind a dark scrim. The popup, options, and debug pages are dark too. The website follows the system setting, light or dark.
 
@@ -243,15 +271,16 @@ Spacing uses a 4px base. The tokens `space-1` to `space-12` are multiples of 4px
 
 ## Elevation & Depth
 
-Depth comes from tonal layers: page, then surface, then surface raised. Each step is one Radix step lighter in dark mode. Shadows use the `shadow` color and only appear on floating overlays: the gate, the intent card, the toast, the badge, and the intent reminder.
+Depth comes from tonal layers: page, then surface, then surface raised. Each step is one Radix step lighter in dark mode. Cards have no border: the fill alone separates them from the layer below. Shadows use the `shadow` color and only appear on floating overlays: the gate, the intent card, the toast, the badge, and the intent reminder.
+
+The badge, the toast, and the intent reminder float straight on YouTube, which can be any color. These three keep a 1px `border` hairline so that their edge always shows.
 
 ## Shapes
 
-- `rounded.sm` (6px): small buttons on the debug page.
-- `rounded.md` (8px): buttons, inputs, and the intent reminder.
-- `rounded.lg` (12px): panels, stat tiles, and large buttons.
-- `rounded.xl` (16px): the gate card and the intent card.
-- `rounded.full`: chips, the badge, the toast, and the toggle.
+- `rounded.full`: every control. Buttons, inputs, selects, chips, toggles, the badge, the toast, and the intent reminder.
+- `rounded.xl` (16px): cards, such as the gate, the intent card, and the settings panels.
+- `rounded.lg` (12px): items on a card, such as stat tiles, and text areas, because a pill cannot hold many lines.
+- `rounded.sm` (6px) and `rounded.md` (8px): not used by the components. Do not use them for a control.
 
 ## Motion & Micro-interaction
 
@@ -266,15 +295,35 @@ Hover and focus changes use `state-change` (150ms). Phases that appear, such as 
 
 ## Components
 
-- Primary button: `primary` fill, `on-primary` text, `primary-hover` on hover. Only one per view.
-- Secondary button: `surface` fill with a `border` outline. On hover, the border becomes `border-strong` or `primary`.
-- Quiet button: no fill and no border, `text-subtle` text. It is for "Cancel session" and "Skip".
-- The gate's "I'm done" button is the restful choice and the most prominent one. It uses `text` as its fill and `page` as its text color, so that it reads as calm and not as a call to action.
-- Card: `surface` fill, `border` outline, `rounded.xl`.
-- Input: `page` fill, `border-strong` outline, `primary` outline on focus.
-- Chip: `surface-raised` fill, `border-strong` outline, `rounded.full`.
-- Focus ring: 2px `focus` outline with a 3px offset.
-- Badge dot: `status-ok`, `status-snoozed`, or `status-over`. These colors fill small dots and the toolbar badge. Do not put text on `status-over`: white text on it is below 4.5:1.
+The components live in `assets/components.css`. Every surface imports it: the popup, the options, debug, and gallery pages, and the YouTube overlays. A component class starts with `pt-`. Page CSS adds layout only, such as margins, widths, and positions, and never restyles a component.
+
+To see every component in every state, open the gallery page (`gallery.html`, linked from the debug page). After a UI change, take a screenshot of it.
+
+| Class | Use |
+|---|---|
+| `pt-button` | Secondary button: `surface-raised` fill, `text` color, `border` fill on hover. |
+| `pt-button--primary` | The one main action in a view: `primary` fill, `on-primary` text, `primary-hover` on hover. |
+| `pt-button--quiet` | The softest choice, such as "Cancel session" or "Just browsing": no fill, `text-subtle` text, `accent-text` on hover. |
+| `pt-button--sm`, `pt-button--lg`, `pt-button--block` | Sizes, and full width. |
+| `pt-input` | Text, number, and select fields: `page` fill, `border-strong` outline, `primary` outline on focus. Sizes `pt-input--sm` and `pt-input--lg`. |
+| `pt-input--multiline` | A text area. It uses `rounded.lg`. |
+| `pt-card` | A panel: `surface` fill, `rounded.xl`, no border. |
+| `pt-card--raised` | An item on a card: `surface-raised` fill, `rounded.lg`. |
+| `pt-card--floating` | A card over YouTube. It adds a shadow. |
+| `pt-chip`, `pt-chip-remove`, `pt-chip--add` | Minute chips on the options page. |
+| `pt-toggle` | An on and off switch, on an `input type="checkbox"`. |
+| `pt-overline` | A small uppercase heading in `accent-text`. |
+| `pt-dot`, `--ok`, `--snoozed`, `--over` | A status dot in `status-ok`, `status-snoozed`, or `status-over`. The over dot pulses. |
+| `pt-badge`, `pt-toast` | Pills that float over YouTube. |
+
+Rules for the components:
+
+- The gate's "I'm done" button is the restful choice and the most prominent one. It is `pt-button--primary pt-button--lg`. The snooze choices are secondary, and "Cancel session" is quiet.
+- Use one primary button per view.
+- Focus ring: every control shows a 2px `focus` outline with a 2px offset when it has keyboard focus. The gate and the intent card show it on any focus, because the gate moves focus to "I'm done" by code.
+- Disabled controls have 45% opacity and a `not-allowed` cursor.
+- Do not put text on `status-over`: white text on it is below 4.5:1.
+- The gallery uses `data-pt-state="hover"` (or `focus`, `active`) to force a state. Do not use it in product code.
 
 ## Do's and Don'ts
 
@@ -285,3 +334,5 @@ Hover and focus changes use `state-change` (150ms). Phases that appear, such as 
 - Do not use red for decoration or for a normal action. Red means past the gate.
 - Do not add a second accent hue.
 - Do not add a new token in CSS. Add it here, then run `pnpm tokens`.
+- Do use a `pt-` component before you write a new button, field, or card. If a new component is necessary, add it to `assets/components.css` and to the gallery page.
+- Do not give a control a corner radius other than `rounded.full`.

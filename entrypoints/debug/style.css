@@ -1,4 +1,5 @@
 @import "../../assets/tokens.css";
+@import "../../assets/components.css";
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -31,20 +32,13 @@ header h1 { font-size: var(--pt-font-size-title-sm); font-weight: var(--pt-font-
 
 .tick { font-size: var(--pt-font-size-caption); color: var(--pt-color-text-subtle); font-variant-numeric: tabular-nums; }
 
+/* Each section is a pt-card. */
 .panel {
-  background: var(--pt-color-surface);
-  border: 1px solid var(--pt-color-border);
-  border-radius: var(--pt-radius-lg);
-  padding: 14px;
+  padding: var(--pt-space-4);
   margin-bottom: 14px;
 }
 
 .panel h2 {
-  font-size: var(--pt-font-size-overline);
-  font-weight: var(--pt-font-weight-overline);
-  text-transform: uppercase;
-  letter-spacing: var(--pt-letter-spacing-overline);
-  color: var(--pt-color-accent-text);
   margin-bottom: 10px;
 }
 
@@ -86,49 +80,22 @@ b { color: var(--pt-color-accent-text-strong); font-weight: 600; }
   font-size: var(--pt-font-size-label);
 }
 
-button {
-  background: var(--pt-color-surface-raised);
-  border: 1px solid var(--pt-color-border-strong);
-  border-radius: var(--pt-radius-sm);
-  color: var(--pt-color-text);
-  font-family: inherit;
-  font-size: var(--pt-font-size-label);
-  padding: 6px 10px;
-  cursor: pointer;
-  transition: background var(--pt-duration-state-change), border-color var(--pt-duration-state-change);
-}
-
-button:hover { border-color: var(--pt-color-primary); }
-button:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
-
-input {
-  background: var(--pt-color-page);
-  border: 1px solid var(--pt-color-border-strong);
-  border-radius: var(--pt-radius-sm);
-  color: var(--pt-color-text);
-  font-size: var(--pt-font-size-label);
-  padding: 6px var(--pt-space-2);
-  width: 88px;
+/* Inputs show raw values, so they use the mono font. */
+.pt-input {
   font-family: var(--pt-font-family-mono);
+  font-size: var(--pt-font-size-mono);
 }
 
-input[type="text"] { width: 180px; }
-input:focus { outline: none; border-color: var(--pt-color-primary); }
+input.pt-input { width: 96px; }
+input[type="text"].pt-input { width: 180px; }
 
 .ctl-status { margin-top: var(--pt-space-2); font-size: var(--pt-font-size-label); min-height: 16px; }
 
-textarea {
+textarea.pt-input {
+  display: block;
   width: 100%;
   height: 260px;
-  background: var(--pt-color-page);
-  border: 1px solid var(--pt-color-border-strong);
-  border-radius: var(--pt-radius-md);
   color: var(--pt-color-accent-text-strong);
-  font-family: var(--pt-font-family-mono);
-  font-size: var(--pt-font-size-mono);
   padding: 10px;
-  resize: vertical;
   margin-bottom: var(--pt-space-2);
 }
-
-textarea:focus { outline: none; border-color: var(--pt-color-primary); }

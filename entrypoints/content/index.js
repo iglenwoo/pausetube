@@ -385,7 +385,7 @@ export default defineContentScript({
       const snoozeOptions = getSettings().gateSnoozeOptions;
 
       const banner = document.createElement("div");
-      banner.className = "pausetube-feed-banner";
+      banner.className = "pausetube-feed-banner pt-card pt-card--floating";
       banner.setAttribute("role", "dialog");
       banner.setAttribute("aria-modal", "true");
       banner.setAttribute("aria-label", "PauseTube session check");
@@ -425,8 +425,8 @@ export default defineContentScript({
               <span class="pausetube-stat-label">snooze${snoozes !== 1 ? "s" : ""}</span>
             </div>
           </div>
-          <button class="pausetube-choice-done">I'm done</button>
-          <button class="pausetube-choice-cancel">Cancel session</button>
+          <button class="pausetube-choice-done pt-button pt-button--primary pt-button--lg">I'm done</button>
+          <button class="pausetube-choice-cancel pt-button pt-button--quiet pt-button--sm">Cancel session</button>
         </div>
       `;
 
@@ -436,7 +436,7 @@ export default defineContentScript({
       const cancelBtn = snoozePhase.querySelector(".pausetube-choice-cancel");
       snoozeOptions.forEach((minutes) => {
         const btn = document.createElement("button");
-        btn.className = "pausetube-choice-snooze";
+        btn.className = "pausetube-choice-snooze pt-button";
         btn.textContent = `${minutes} more min`;
         btn.addEventListener("click", () => handleSnoozeClick(minutes, null));
         snoozePhase.insertBefore(btn, cancelBtn);
@@ -563,14 +563,14 @@ export default defineContentScript({
       overlay.setAttribute("aria-modal", "true");
       overlay.setAttribute("aria-labelledby", "pausetube-intent-title");
       overlay.innerHTML = `
-        <div class="pausetube-intent-card">
+        <div class="pausetube-intent-card pt-card pt-card--floating">
           <h1 id="pausetube-intent-title">What are you here to watch?</h1>
           <p>Having a purpose helps you stay in control.</p>
-          <input class="pausetube-intent-input" type="text" placeholder="e.g. Next.js tutorial, music for studying..." autofocus />
+          <input class="pausetube-intent-input pt-input pt-input--lg" type="text" placeholder="e.g. Next.js tutorial, music for studying..." autofocus />
           <br />
-          <button class="pausetube-intent-submit">Let's go</button>
+          <button class="pausetube-intent-submit pt-button pt-button--primary pt-button--lg">Let's go</button>
           <br />
-          <button class="pausetube-intent-skip">Just browsing</button>
+          <button class="pausetube-intent-skip pt-button pt-button--quiet">Just browsing</button>
         </div>
       `;
 
@@ -747,7 +747,7 @@ export default defineContentScript({
 
     function showNote(text) {
       const note = document.createElement("div");
-      note.className = "pausetube-toast pausetube-toast-note";
+      note.className = "pausetube-toast pausetube-toast-note pt-toast";
       note.textContent = text;
       document.body.appendChild(note);
       setTimeout(() => {
@@ -769,7 +769,7 @@ export default defineContentScript({
         : `Snoozed ${snoozeCount}×`;
 
       const toast = document.createElement("div");
-      toast.className = "pausetube-toast";
+      toast.className = "pausetube-toast pt-toast";
       toast.textContent = text;
       document.body.appendChild(toast);
 
@@ -801,7 +801,7 @@ export default defineContentScript({
       if (badgeEl) return;
 
       badgeEl = document.createElement("div");
-      badgeEl.className = "pausetube-badge";
+      badgeEl.className = "pausetube-badge pt-badge";
       document.body.appendChild(badgeEl);
       updateBadge();
     }
@@ -821,7 +821,7 @@ export default defineContentScript({
         snooze: currentState.snooze,
       });
 
-      badgeEl.className = `pausetube-badge pausetube-badge-${kind}`;
+      badgeEl.className = `pausetube-badge pt-badge pausetube-badge-${kind}`;
 
       let timeText;
       if (kind === "ok") timeText = `${minutes}m left`;
@@ -830,7 +830,7 @@ export default defineContentScript({
       else timeText = `${minutes}m snooze`;
       const text = `${timeText} · ${videos} video${videos !== 1 ? "s" : ""}`;
 
-      badgeEl.innerHTML = `<span class="pausetube-badge-dot"></span>${text}`;
+      badgeEl.innerHTML = `<span class="pt-dot pt-dot--${kind}"></span>${text}`;
 
       // Pulse each minute ticked off the countdown to the gate.
       if (

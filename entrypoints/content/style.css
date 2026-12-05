@@ -1,6 +1,7 @@
 /* PauseTube content styles. Colors and sizes come from DESIGN.md tokens. */
 
 @import "../../assets/tokens.css";
+@import "../../assets/components.css";
 
 /* --- Feed Hide --- */
 
@@ -103,19 +104,16 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
 
 /* --- Feed Hidden Banner --- */
 
+/* The gate. Its look comes from .pt-card and .pt-card--floating. */
 .pausetube-feed-banner {
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: var(--pt-color-surface);
-  border: 1px solid var(--pt-color-border);
-  border-radius: var(--pt-radius-xl);
   padding: var(--pt-space-8) var(--pt-space-10);
   text-align: center;
   font-family: var(--pt-font-family);
   z-index: 9999;
-  box-shadow: 0 8px 32px var(--pt-color-shadow);
   width: 360px;
   min-height: 280px;
   display: flex;
@@ -332,61 +330,8 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   color: color-mix(in srgb, var(--pt-color-on-status) 85%, transparent);
 }
 
-/* "I'm done": most visually prominent, feels restful */
-.pausetube-choice-done {
-  padding: 15px 16px;
-  background: var(--pt-color-text);
-  border: none;
-  border-radius: var(--pt-radius-lg);
-  color: var(--pt-color-page);
-  font-size: var(--pt-font-size-button);
-  font-weight: var(--pt-font-weight-button);
-  cursor: pointer;
-  transition: background var(--pt-duration-state-change);
-  letter-spacing: -0.01em;
-}
-
-.pausetube-choice-done:hover,
-.pausetube-choice-done:focus {
-  background: var(--pt-color-accent-text-strong);
-}
-
-/* Continue options: visible but de-emphasized */
-.pausetube-choice-snooze {
-  padding: 10px 16px;
-  background: transparent;
-  border: 1px solid var(--pt-color-border);
-  border-radius: var(--pt-radius-md);
-  color: var(--pt-color-text-muted);
-  font-size: var(--pt-font-size-body-sm);
-  cursor: pointer;
-  transition: border-color var(--pt-duration-state-change), color var(--pt-duration-state-change);
-}
-
-.pausetube-choice-snooze:hover,
-.pausetube-choice-snooze:focus {
-  border-color: var(--pt-color-border-strong);
-  color: var(--pt-color-text);
-}
-
-/* Cancel session: softest option */
-.pausetube-choice-cancel {
-  padding: 8px 16px;
-  background: none;
-  border: none;
-  color: var(--pt-color-text-subtle);
-  font-size: var(--pt-font-size-label);
-  cursor: pointer;
-  transition: color var(--pt-duration-state-change);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pausetube-choice-cancel:hover,
-.pausetube-choice-cancel:focus {
-  color: var(--pt-color-accent-text);
-}
+/* Gate buttons are pt-buttons: "I'm done" is primary and large, the snooze
+   choices are secondary, and "Cancel session" is quiet and small. */
 
 /* Keyboard focus ring. Plain :focus, not :focus-visible. The gate moves focus
    programmatically when the snooze phase appears, which :focus-visible would
@@ -394,7 +339,7 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
 .pausetube-feed-banner button:focus,
 .pausetube-intent-card button:focus {
   outline: 2px solid var(--pt-color-focus);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 /* --- Minute Pulse (every 1m tick) --- */
@@ -443,20 +388,13 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
 
 /* --- Toast --- */
 
+/* Position and timing only. The look comes from .pt-toast. */
 .pausetube-toast {
   position: fixed;
   top: 72px;
   left: 50%;
   transform: translateX(-50%);
-  background: color-mix(in srgb, var(--pt-color-surface) 95%, transparent);
-  border: 1px solid var(--pt-color-border);
-  color: var(--pt-color-text);
-  padding: 10px 20px;
-  border-radius: var(--pt-radius-full);
-  font-size: var(--pt-font-size-body-sm);
-  font-family: var(--pt-font-family);
   z-index: 99999;
-  box-shadow: 0 4px 16px var(--pt-color-shadow);
   pointer-events: none;
   white-space: nowrap;
   opacity: 1;
@@ -494,14 +432,10 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
 }
 
 .pausetube-intent-card {
-  background: var(--pt-color-surface);
-  border: 1px solid var(--pt-color-border);
-  border-radius: var(--pt-radius-xl);
   padding: var(--pt-space-12);
   max-width: 480px;
   width: 90%;
   text-align: center;
-  box-shadow: 0 24px 48px var(--pt-color-shadow);
 }
 
 .pausetube-intent-card h1 {
@@ -517,61 +451,17 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   margin: 0 0 32px 0;
 }
 
+/* The input and buttons are pt-input and pt-button. */
 .pausetube-intent-input {
   width: 100%;
-  padding: 14px 18px;
-  border: 2px solid var(--pt-color-border-strong);
-  border-radius: var(--pt-radius-lg);
-  background: var(--pt-color-page);
-  color: var(--pt-color-text);
-  font-family: inherit;
-  font-size: var(--pt-font-size-body-lg);
-  outline: none;
-  box-sizing: border-box;
-  transition: border-color var(--pt-duration-state-change);
-}
-
-.pausetube-intent-input:focus {
-  border-color: var(--pt-color-primary);
-}
-
-.pausetube-intent-input::placeholder {
-  color: var(--pt-color-text-subtle);
 }
 
 .pausetube-intent-submit {
-  margin-top: 16px;
-  padding: 12px 32px;
-  background: var(--pt-color-primary);
-  color: var(--pt-color-on-primary);
-  border: none;
-  border-radius: var(--pt-radius-lg);
-  font-family: inherit;
-  font-size: var(--pt-font-size-button);
-  font-weight: 500;
-  cursor: pointer;
-  transition: background var(--pt-duration-state-change);
-}
-
-.pausetube-intent-submit:hover,
-.pausetube-intent-submit:focus {
-  background: var(--pt-color-primary-hover);
+  margin-top: var(--pt-space-4);
 }
 
 .pausetube-intent-skip {
-  margin-top: 12px;
-  padding: 8px 16px;
-  background: none;
-  color: var(--pt-color-text-subtle);
-  border: none;
-  font-family: inherit;
-  font-size: var(--pt-font-size-body-sm);
-  cursor: pointer;
-}
-
-.pausetube-intent-skip:hover,
-.pausetube-intent-skip:focus {
-  color: var(--pt-color-text-muted);
+  margin-top: var(--pt-space-3);
 }
 
 /* --- Intent Sticky Reminder --- */
@@ -584,7 +474,7 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   border: 1px solid var(--pt-color-border);
   color: var(--pt-color-accent-text);
   padding: 8px 14px;
-  border-radius: var(--pt-radius-md);
+  border-radius: var(--pt-radius-full);
   font-size: var(--pt-font-size-body-sm);
   font-family: var(--pt-font-family);
   z-index: 99990;
@@ -603,23 +493,12 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
 
 /* --- Floating Session Badge --- */
 
+/* Position only. The look comes from .pt-badge and .pt-dot. */
 .pausetube-badge {
   position: fixed;
   bottom: 16px;
   right: 16px;
-  background: var(--pt-color-surface);
-  border: 1px solid var(--pt-color-border);
-  color: var(--pt-color-text);
-  padding: 8px 14px;
-  border-radius: var(--pt-radius-full);
-  font-size: var(--pt-font-size-body-sm);
-  font-family: var(--pt-font-family);
-  font-variant-numeric: tabular-nums;
   z-index: 99990;
-  box-shadow: 0 2px 12px var(--pt-color-shadow);
-  display: flex;
-  align-items: center;
-  gap: 8px;
   opacity: 0.85;
   transition: opacity 0.2s;
   user-select: none;
@@ -629,23 +508,3 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   opacity: 1;
 }
 
-.pausetube-badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--pt-color-status-ok);
-}
-
-.pausetube-badge-snoozed .pausetube-badge-dot {
-  background: var(--pt-color-status-snoozed);
-}
-
-.pausetube-badge-over .pausetube-badge-dot {
-  background: var(--pt-color-status-over);
-  animation: pausetube-pulse 2s infinite;
-}
-
-@keyframes pausetube-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}

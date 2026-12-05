@@ -66,6 +66,7 @@ utils/config.js         Settings schema + defaults + validation (shared everywhe
 utils/ask.js            Sends a question to YouTube's Ask panel (content script side)
 utils/tokens.js         Generated color tokens for JavaScript
 assets/tokens.css       Generated CSS tokens for the extension
+assets/components.css   Shared pt- components: buttons, inputs, cards, chips
 scripts/                Token generator and style checks
 entrypoints/
   background.js         Service worker (session, timers, snooze, settings, tab tracking)
@@ -74,6 +75,7 @@ entrypoints/
   popup/                Extension popup (stats, snooze, cancel)
   options/              Settings page
   debug/                Developer state console
+  gallery/              Every component and overlay in every state
 public/icons/           Action icons
 icons/                  Icon source SVG + generator
 site/                   pausetube.com landing and privacy pages (site/tokens.css is generated)

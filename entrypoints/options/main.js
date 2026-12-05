@@ -28,20 +28,20 @@ function fieldHtml(spec) {
   const id = controlId(spec.key);
   let control = "";
   if (spec.type === "bool") {
-    control = `<input type="checkbox" id="${id}" data-key="${spec.key}" />`;
+    control = `<input type="checkbox" class="pt-toggle" id="${id}" data-key="${spec.key}" />`;
   } else if (spec.type === "number") {
     control =
-      `<input type="number" id="${id}" data-key="${spec.key}"
+      `<input type="number" class="pt-input" id="${id}" data-key="${spec.key}"
         min="${spec.min / spec.scale}" max="${spec.max / spec.scale}" step="${spec.step / spec.scale}" />` +
       `<span class="unit">${esc(spec.unit)}</span>`;
   } else if (spec.type === "minutes-list") {
     control = `<div class="chips" id="${id}" data-key="${spec.key}"></div>`;
   } else if (spec.type === "select") {
-    control = `<select id="${id}" data-key="${spec.key}">${spec.options
+    control = `<select class="pt-input" id="${id}" data-key="${spec.key}">${spec.options
       .map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`)
       .join("")}</select>`;
   } else if (spec.type === "text") {
-    control = `<input type="text" id="${id}" data-key="${spec.key}" maxlength="${spec.maxLength}"
+    control = `<input type="text" class="pt-input" id="${id}" data-key="${spec.key}" maxlength="${spec.maxLength}"
       placeholder="${esc(spec.placeholder || "")}" spellcheck="false" />`;
   }
   return `
@@ -63,7 +63,7 @@ function buildForm() {
   }
   form.innerHTML = order
     .map(
-      (g) => `<section class="panel" data-group="${esc(g)}"><h2>${esc(g)}</h2>${byGroup.get(g).map(fieldHtml).join("")}</section>`
+      (g) => `<section class="panel pt-card" data-group="${esc(g)}"><h2 class="pt-overline">${esc(g)}</h2>${byGroup.get(g).map(fieldHtml).join("")}</section>`
     )
     .join("");
   form.addEventListener("change", onChange);
@@ -80,13 +80,13 @@ function renderChips(el, minutes) {
   el.innerHTML =
     minutes
       .map(
-        (m) => `<span class="chip">${m} min${
+        (m) => `<span class="chip pt-chip">${m} min${
           removable
-            ? `<button type="button" class="chip-remove" data-minutes="${m}" aria-label="Remove ${m} min">×</button>`
+            ? `<button type="button" class="chip-remove pt-chip-remove" data-minutes="${m}" aria-label="Remove ${m} min">×</button>`
             : ""
         }</span>`
       )
-      .join("") + `<button type="button" class="chip-add">+ Add</button>`;
+      .join("") + `<button type="button" class="chip-add pt-chip pt-chip--add">+ Add</button>`;
 }
 
 function chipValues(el) {
@@ -109,7 +109,7 @@ function onChipClick(e) {
 function openChipInput(chips, addBtn) {
   const input = document.createElement("input");
   input.type = "number";
-  input.className = "chip-input";
+  input.className = "chip-input pt-input pt-input--sm";
   input.min = "1";
   input.max = "180";
   input.placeholder = "min";

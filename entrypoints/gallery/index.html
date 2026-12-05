@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PauseTube Gallery</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!--
+    Every component and overlay in every state, for a screenshot after a UI
+    change. The overlay markup copies entrypoints/content/index.js. If you
+    change an overlay's markup there, change it here too.
+    data-pt-state forces a hover, focus, or active state without a mouse.
+  -->
+  <header class="page-head">
+    <h1>PauseTube gallery</h1>
+    <p class="sub">Iris night, Pill style. Source of truth: DESIGN.md.</p>
+  </header>
+
+  <section class="block">
+    <h2 class="pt-overline">Buttons</h2>
+    <table class="states">
+      <thead>
+        <tr><th></th><th>Default</th><th>Hover</th><th>Focus</th><th>Active</th><th>Disabled</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Primary</th>
+          <td><button class="pt-button pt-button--primary">I'm done</button></td>
+          <td><button class="pt-button pt-button--primary" data-pt-state="hover">I'm done</button></td>
+          <td><button class="pt-button pt-button--primary" data-pt-state="focus">I'm done</button></td>
+          <td><button class="pt-button pt-button--primary" data-pt-state="hover active">I'm done</button></td>
+          <td><button class="pt-button pt-button--primary" disabled>I'm done</button></td>
+        </tr>
+        <tr>
+          <th>Secondary</th>
+          <td><button class="pt-button">3 more min</button></td>
+          <td><button class="pt-button" data-pt-state="hover">3 more min</button></td>
+          <td><button class="pt-button" data-pt-state="focus">3 more min</button></td>
+          <td><button class="pt-button" data-pt-state="hover active">3 more min</button></td>
+          <td><button class="pt-button" disabled>3 more min</button></td>
+        </tr>
+        <tr>
+          <th>Quiet</th>
+          <td><button class="pt-button pt-button--quiet">Cancel session</button></td>
+          <td><button class="pt-button pt-button--quiet" data-pt-state="hover">Cancel session</button></td>
+          <td><button class="pt-button pt-button--quiet" data-pt-state="focus">Cancel session</button></td>
+          <td><button class="pt-button pt-button--quiet" data-pt-state="hover active">Cancel session</button></td>
+          <td><button class="pt-button pt-button--quiet" disabled>Cancel session</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="row">
+      <button class="pt-button pt-button--primary pt-button--sm">Small</button>
+      <button class="pt-button pt-button--primary">Medium</button>
+      <button class="pt-button pt-button--primary pt-button--lg">Large</button>
+      <a class="pt-button" href="#">Link as button</a>
+    </div>
+    <div class="narrow">
+      <button class="pt-button pt-button--block">Block</button>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="pt-overline">Inputs</h2>
+    <table class="states">
+      <thead>
+        <tr><th></th><th>Default</th><th>Hover</th><th>Focus</th><th>Disabled</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Text</th>
+          <td><input class="pt-input" type="text" placeholder="Placeholder" /></td>
+          <td><input class="pt-input" type="text" value="Next.js tutorial" data-pt-state="hover" /></td>
+          <td><input class="pt-input" type="text" value="Next.js tutorial" data-pt-state="focus" /></td>
+          <td><input class="pt-input" type="text" value="Next.js tutorial" disabled /></td>
+        </tr>
+        <tr>
+          <th>Number</th>
+          <td><input class="pt-input num" type="number" value="15" /></td>
+          <td><input class="pt-input num" type="number" value="15" data-pt-state="hover" /></td>
+          <td><input class="pt-input num" type="number" value="15" data-pt-state="focus" /></td>
+          <td><input class="pt-input num" type="number" value="15" disabled /></td>
+        </tr>
+        <tr>
+          <th>Select</th>
+          <td><select class="pt-input"><option>YouTube Ask</option></select></td>
+          <td><select class="pt-input" data-pt-state="hover"><option>YouTube Ask</option></select></td>
+          <td><select class="pt-input" data-pt-state="focus"><option>YouTube Ask</option></select></td>
+          <td><select class="pt-input" disabled><option>YouTube Ask</option></select></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="row">
+      <input class="pt-input pt-input--sm" type="text" placeholder="Small" />
+      <input class="pt-input" type="text" placeholder="Medium" />
+      <input class="pt-input pt-input--lg" type="text" placeholder="Large" />
+    </div>
+    <textarea class="pt-input pt-input--multiline" rows="3">Multiline: a textarea keeps rounded.lg, because a pill cannot hold many lines.</textarea>
+  </section>
+
+  <section class="block">
+    <h2 class="pt-overline">Chips and toggles</h2>
+    <div class="row">
+      <span class="pt-chip">3 min</span>
+      <span class="pt-chip">5 min<button type="button" class="pt-chip-remove" aria-label="Remove 5 min">×</button></span>
+      <span class="pt-chip">10 min<button type="button" class="pt-chip-remove" data-pt-state="hover" aria-label="Remove 10 min">×</button></span>
+      <button type="button" class="pt-chip pt-chip--add">+ Add</button>
+      <button type="button" class="pt-chip pt-chip--add" data-pt-state="hover">+ Add</button>
+      <input class="pt-input pt-input--sm chip-input" type="number" placeholder="min" />
+    </div>
+    <div class="row">
+      <label class="toggle-label"><input class="pt-toggle" type="checkbox" /> Off</label>
+      <label class="toggle-label"><input class="pt-toggle" type="checkbox" checked /> On</label>
+      <label class="toggle-label"><input class="pt-toggle" type="checkbox" checked data-pt-state="focus" /> Focus</label>
+      <label class="toggle-label"><input class="pt-toggle" type="checkbox" disabled /> Disabled</label>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="pt-overline">Cards</h2>
+    <div class="row cards">
+      <div class="pt-card">
+        <h3 class="pt-overline">Card</h3>
+        <p>Surface fill, no border.</p>
+        <div class="pt-card pt-card--raised">Raised: an item on a card</div>
+      </div>
+      <div class="pt-card pt-card--floating">
+        <h3 class="pt-overline">Floating</h3>
+        <p>Adds a shadow. For cards over YouTube.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="pt-overline">Status</h2>
+    <div class="row">
+      <span class="pt-badge"><span class="pt-dot pt-dot--ok"></span>12m left · 3 videos</span>
+      <span class="pt-badge"><span class="pt-dot pt-dot--snoozed"></span>2m snooze · 4 videos</span>
+      <span class="pt-badge"><span class="pt-dot pt-dot--over"></span>8m over · 6 videos</span>
+    </div>
+    <div class="row">
+      <span class="pt-toast">Snoozed for 3 minutes</span>
+    </div>
+    <div class="row" id="ramp" aria-label="Snooze ramp for 1 to 10 snoozes"></div>
+  </section>
+
+  <section class="block">
+    <h2 class="pt-overline">Type scale</h2>
+    <div class="type">
+      <p class="t-title-lg">Title large, 24</p>
+      <p class="t-title">Title, 20</p>
+      <p class="t-title-sm">Title small, 18</p>
+      <p class="t-body-lg">Body large, 16</p>
+      <p class="t-body">Body, 14. The default text in the extension.</p>
+      <p class="t-body-sm">Body small, 13</p>
+      <p class="t-label">Label, 12</p>
+      <p class="t-caption">Caption, 11</p>
+      <p class="t-mono">mono, 12: {"elapsedMs": 720000}</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="pt-overline">Gate: breathing</h2>
+    <div class="stage">
+      <div class="stage-scrim"></div>
+      <div class="pausetube-feed-banner pt-card pt-card--floating" role="dialog" aria-label="Gate, breathing phase">
+        <div class="pausetube-phase-breathe">
+          <div class="pausetube-breathe-title">Deep Breath</div>
+          <div class="pausetube-breathe-stage">
+            <div class="pausetube-breathe-ring"></div>
+            <div class="pausetube-breathe-circle inhaling"></div>
+          </div>
+          <div class="pausetube-breathe-text">
+            <div class="pausetube-breathe-viewport">
+              <div class="pausetube-breathe-strip">
+                <span class="pausetube-breathe-step past" data-phase="ready">ready</span>
+                <span class="pausetube-breathe-arrow">→</span>
+                <span class="pausetube-breathe-step past" data-phase="inhale">inhale</span>
+                <span class="pausetube-breathe-arrow">→</span>
+                <span class="pausetube-breathe-step active" data-phase="hold">hold</span>
+                <span class="pausetube-breathe-arrow">→</span>
+                <span class="pausetube-breathe-step" data-phase="exhale">exhale</span>
+              </div>
+            </div>
+            <span class="pausetube-breathe-count">3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="pt-overline">Gate: choices</h2>
+    <div class="stage">
+      <div class="stage-scrim"></div>
+      <div class="pausetube-feed-banner pt-card pt-card--floating" role="dialog" aria-label="Gate, choice phase">
+        <div class="pausetube-phase-snooze visible" style="display: flex">
+          <div class="pausetube-stats">
+            <div class="pausetube-stat">
+              <span class="pausetube-stat-num">24</span>
+              <span class="pausetube-stat-label">min here</span>
+            </div>
+            <div class="pausetube-stat">
+              <span class="pausetube-stat-num">5</span>
+              <span class="pausetube-stat-label">videos</span>
+            </div>
+            <div class="pausetube-stat pausetube-stat-snoozes active" data-snoozes="2">
+              <span class="pausetube-stat-num">2</span>
+              <span class="pausetube-stat-label">snoozes</span>
+            </div>
+          </div>
+          <button class="pausetube-choice-done pt-button pt-button--primary pt-button--lg" data-pt-state="focus">I'm done</button>
+          <button class="pausetube-choice-snooze pt-button">1 more min</button>
+          <button class="pausetube-choice-snooze pt-button">3 more min</button>
+          <button class="pausetube-choice-snooze pt-button">5 more min</button>
+          <button class="pausetube-choice-cancel pt-button pt-button--quiet pt-button--sm">Cancel session</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="pt-overline">Intent prompt</h2>
+    <div class="stage">
+      <div class="pausetube-intent-overlay" role="dialog" aria-label="Intent prompt">
+        <div class="pausetube-intent-card pt-card pt-card--floating">
+          <h1>What are you here to watch?</h1>
+          <p>Having a purpose helps you stay in control.</p>
+          <input class="pausetube-intent-input pt-input pt-input--lg" type="text" placeholder="e.g. Next.js tutorial, music for studying..." />
+          <br />
+          <button class="pausetube-intent-submit pt-button pt-button--primary pt-button--lg">Let's go</button>
+          <br />
+          <button class="pausetube-intent-skip pt-button pt-button--quiet">Just browsing</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="pt-overline">On the watch page</h2>
+    <div class="stage stage-short">
+      <div class="pausetube-intent-sticky">🎯 Next.js tutorial</div>
+      <div class="pausetube-toast pt-toast">Snoozed for 3 minutes</div>
+      <div class="pausetube-minute-pulse">11</div>
+      <div class="pausetube-badge pt-badge pausetube-badge-ok"><span class="pt-dot pt-dot--ok"></span>11m left · 3 videos</div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="pt-overline">Summary: loading, done, failed</h2>
+    <div class="stage stage-player">
+      <div class="pausetube-summary">
+        <div class="pausetube-summary-card">
+          <div class="pausetube-summary-head pt-overline">Summary</div>
+          <div class="pausetube-summary-status">Asking YouTube for a summary…</div>
+          <div class="pausetube-summary-body"></div>
+          <div class="pausetube-summary-actions">
+            <button class="pausetube-summary-watch pt-button">Watch anyway</button>
+            <button class="pausetube-summary-close pt-button pt-button--primary">Close tab</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stage stage-player">
+      <div class="pausetube-summary">
+        <div class="pausetube-summary-card">
+          <div class="pausetube-summary-head pt-overline">Summary</div>
+          <div class="pausetube-summary-status"></div>
+          <div class="pausetube-summary-body">The video builds a small blog with the Next.js app router. It covers layouts, server components, and data fetching, then deploys the result. The last third compares static and dynamic rendering.</div>
+          <div class="pausetube-summary-actions">
+            <button class="pausetube-summary-watch pt-button">Watch anyway</button>
+            <button class="pausetube-summary-close pt-button pt-button--primary">Close tab</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stage stage-player">
+      <div class="pausetube-summary pausetube-summary-failed">
+        <div class="pausetube-summary-card">
+          <div class="pausetube-summary-head pt-overline">Summary</div>
+          <div class="pausetube-summary-status">No API key. Add one in settings to get a summary.</div>
+          <div class="pausetube-summary-body"></div>
+          <div class="pausetube-summary-actions">
+            <button class="pausetube-summary-settings pt-button">Open settings</button>
+            <button class="pausetube-summary-watch pt-button">Watch anyway</button>
+            <button class="pausetube-summary-close pt-button pt-button--primary">Close tab</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
