@@ -56,6 +56,16 @@ html.pausetube-scroll-lock body {
   pointer-events: none !important;
 }
 
+/* --- Side Panels (Ask, transcript) --- */
+
+/* In a wide window, YouTube opens Ask and other side panels in the right
+   column. Another extension (Unhook) can hide that whole column, and then
+   the panel opens with no width. Show the column while a panel is open. The
+   gate's own rule above still hides it with visibility. */
+html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]) {
+  display: block !important;
+}
+
 /* --- Calm Thumbnails --- */
 
 /* Feed and sidebar cards (yt-thumbnail-view-model), search results
