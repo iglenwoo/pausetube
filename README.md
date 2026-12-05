@@ -11,7 +11,7 @@ ADHD-friendly YouTube nudges. Instead of blocking YouTube, it adds friction to t
 - **Snooze, no off switch.** Suppress nudges for 1/5/10 min from the popup, or 1/3 min from the overlay. No disable toggle.
 - **Stop autoplay (on by default).** Every video opens paused, including the next one in the queue. Your first click or key press lets play through. Thumbnails do not play a preview on hover. A snooze does not change this.
 - **Calm thumbnails (on by default).** Thumbnails show in gray and stay blurred until you point at them. Then they get sharp, but stay gray. Cards also lose YouTube's colored hover effect. You can choose gray only, or turn it off. A snooze does not change this.
-- **AI summary (on by default).** Each video opens paused, and PauseTube clicks "Summarize the video" in YouTube's own Ask feature. Ask answers in your YouTube language. The answer shows in YouTube's Ask panel, and you decide whether to press play. You can switch the source to the Anthropic API with your own key; that summary shows over the player, with **Close tab** and **Watch anyway**.
+- **Ask YouTube (on by default).** Each video opens paused, and PauseTube sends a question to YouTube's own Ask feature. The default question is "Summarize the video". You can write your own, for example "요약". The answer shows in YouTube's Ask panel, and you decide whether to press play.
 
 ## Settings
 
@@ -21,34 +21,21 @@ You can tune the friction, but not turn it off, from the **⚙ Settings** link i
 - **Breathing inhale / exhale** length
 - **Snooze button** options for the popup and the gate
 - **Intent prompt** on/off, and whether to also prompt on links opened from outside YouTube
-- **AI summary** on/off, the source (YouTube Ask or the Anthropic API), the summary language, and your Anthropic API key
+- **Stop autoplay** on/off, and **Calm thumbnails**: gray and blurred, gray only, or off
+- **The question to ask YouTube** when a video opens. Leave it empty to turn this off.
 
-## AI summary
-
-The summary has two sources. You pick one in Settings.
-
-### YouTube Ask (default, free)
+## Ask YouTube
 
 YouTube's Ask feature (Gemini) answers questions about a video. YouTube offers it only to signed-in adults, in some countries, on some videos. [utils/ask.js](utils/ask.js) does what a person would do:
 
 1. Pause the video. It stays paused until the answer is on screen.
 2. Click the Ask button in the video description. The click works while the description is collapsed. When you move to the next video, the Ask panel stays open and YouTube starts a fresh chat in it.
-3. Click the "Summarize the video" suggestion. If the panel shows no suggestion, type "Summarize the video" into the Ask box instead, with `document.execCommand("insertText")` and one `keyup`, and click Send. YouTube enables Send only after a key event. If the box empties before Send, PauseTube tries once more.
+3. Type the question from Settings into the Ask box with `document.execCommand("insertText")` and one `keyup`, and click Send. YouTube enables Send only after a key event. If the box empties before Send, PauseTube tries once more.
 4. The answer stays in YouTube's Ask panel. PauseTube follows it until YouTube adds its follow-up question chips, then lets go of the pause.
 
-If a video has no Ask button, a short note says so and the video is left alone. A snooze does not skip the summary.
+If a video has no Ask button, a short note says so and the video is left alone. A snooze does not skip the question.
 
 The selectors use element names, not English labels, so the flow also works when YouTube's UI is in another language. PauseTube's focus trap lets its own `keyup` through while a gate is on screen.
-
-### Anthropic API (your key)
-
-When you choose this source, the options page asks for access to `api.anthropic.com`. That permission is optional, so a default install never asks for it.
-
-1. The content script reads the transcript the way YouTube's own "Show transcript" panel does: `/youtubei/v1/next` gives the panel's params, and `/youtubei/v1/get_panel` gives the segments. The caption track URLs in the player response return an empty body, so the script does not use them. The requests go out without cookies.
-2. The content script sends the transcript to the service worker over a port. The service worker holds the API key and calls Claude (`claude-opus-5-5`, low effort) with the Anthropic SDK. Text streams back into the panel.
-3. The service worker caches the last 30 summaries in `chrome.storage.local`.
-
-A summary of a 15-minute talk sends about 3,500 input tokens. With the reply, it costs two to four cents.
 
 Settings are sparse overrides on the schema in [`utils/config.js`](./utils/config.js). That one schema drives the defaults, the options form, and validation. Only changed knobs are stored, so the rest keep tracking the defaults across updates.
 
@@ -73,12 +60,10 @@ The version comes from `package.json`; the rest of the manifest from `wxt.config
 ```
 wxt.config.js           Manifest fields (permissions, icons)
 utils/config.js         Settings schema + defaults + validation (shared everywhere)
-utils/ask.js            Gets a summary from YouTube's Ask panel (content script side)
-utils/transcript.js     Reads a video transcript from YouTube (content script side)
-utils/summary.js        Anthropic call, API key, and summary cache (service worker side)
+utils/ask.js            Sends a question to YouTube's Ask panel (content script side)
 entrypoints/
   background.js         Service worker (session, timers, snooze, settings, tab tracking)
-  content/index.js      Injected on youtube.com (overlay, intent, badge, pulse, summary panel)
+  content/index.js      Injected on youtube.com (overlay, intent, badge, pulse, autoplay, Ask)
   content/style.css     Overlay + badge styles
   popup/                Extension popup (stats, snooze, cancel)
   options/              Settings page

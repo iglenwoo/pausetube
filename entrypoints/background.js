@@ -2,9 +2,8 @@
 // Manages session state, timers, snooze logic, and badge updates
 
 import { PauseTubeConfig } from "@/utils/config";
-import { handleSummaryPort } from "@/utils/summary";
 
-const { effectiveSettings, toSparse, snoozeBadgeColors, SUMMARY_PORT } = PauseTubeConfig;
+const { effectiveSettings, toSparse, snoozeBadgeColors } = PauseTubeConfig;
 
 export default defineBackground(() => {
   const EMPTY_SESSION = {
@@ -40,6 +39,9 @@ export default defineBackground(() => {
     // sparse form, and (b) a changed default automatically reaches anyone who
     // hasn't overridden that key. session/snooze are only seeded when absent, so a
     // live session survives an extension reload.
+    // An earlier build could summarize with the Anthropic API. Drop the API
+    // key and the summary cache it may have stored.
+    await chrome.storage.local.remove(["anthropicApiKey", "summaries"]);
     await chrome.storage.local.set({
       settings: toSparse(effectiveSettings(settings)),
       session: session || EMPTY_SESSION,
@@ -359,27 +361,12 @@ export default defineBackground(() => {
     { url: [{ hostContains: "youtube.com" }] }
   );
 
-  // --- AI Summary ---
-
-  chrome.runtime.onConnect.addListener((port) => {
-    if (port.name !== SUMMARY_PORT) return;
-    handleSummaryPort(port, async () => (await getState()).settings);
-  });
-
   // --- Message Handling ---
 
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg.type === "get-state") {
       getState().then(sendResponse);
       return true;
-    }
-    if (msg.type === "close-tab") {
-      if (sender.tab?.id != null) chrome.tabs.remove(sender.tab.id);
-      return;
-    }
-    if (msg.type === "open-options") {
-      chrome.runtime.openOptionsPage();
-      return;
     }
     if (msg.type === "set-intent") {
       getState().then(async ({ session }) => {

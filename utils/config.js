@@ -96,29 +96,11 @@ const SETTINGS_SCHEMA = [
     ],
   },
   {
-    key: "summaryEnabled",
-    group: "AI summary",
-    label: "Summarize each video before it plays",
-    help: "Pauses the video and gets a summary, so you can skip watching. YouTube Ask shows it in its own panel. The Anthropic API shows it over the player.",
-    type: "bool", default: true,
-  },
-  {
-    key: "summarySource",
-    group: "AI summary",
-    label: "Who writes the summary",
-    help: "YouTube Ask is free, but YouTube offers it only to signed-in accounts, in some countries, on some videos. The Anthropic API works on any video with a transcript, and you pay for it with your own key.",
-    type: "select", default: "youtube",
-    options: [
-      { value: "youtube", label: "YouTube Ask (free)" },
-      { value: "anthropic", label: "Anthropic API (your key)" },
-    ],
-  },
-  {
-    key: "summaryLanguage",
-    group: "AI summary",
-    label: "Summary language",
-    help: "Used by the Anthropic API. For example Korean or English. Leave it empty to use your browser's language. YouTube Ask answers in your YouTube language.",
-    type: "text", default: "", maxLength: 40, placeholder: "Browser language",
+    key: "askPrompt",
+    group: "YouTube Ask",
+    label: "Question to ask when a video opens",
+    help: "PauseTube pauses the video, opens YouTube's Ask panel, and sends this question. The answer shows in that panel. Leave it empty to turn this off. YouTube offers Ask only to signed-in accounts, in some countries, on some videos. A snooze does not change this.",
+    type: "text", default: "Summarize the video", maxLength: 200, placeholder: "Off",
   },
 ];
 
@@ -240,20 +222,6 @@ function snoozeBadgeColors(count) {
   return { background: toHex(rgb), text: "#FFFFFF" };
 }
 
-// Port name for the AI summary channel between a YouTube tab and the worker.
-const SUMMARY_PORT = "pausetube-summary";
-
-// The summary language as a name the model understands ("Korean"). An empty
-// setting means the browser's UI language.
-function summaryLanguageName(setting, uiLanguage) {
-  if (setting) return setting;
-  try {
-    return new Intl.DisplayNames(["en"], { type: "language" }).of(uiLanguage) || "English";
-  } catch {
-    return "English";
-  }
-}
-
 export const PauseTubeConfig = {
   SETTINGS_SCHEMA,
   SCHEMA_BY_KEY,
@@ -264,6 +232,4 @@ export const PauseTubeConfig = {
   BADGE_COLORS,
   badgeState,
   snoozeBadgeColors,
-  SUMMARY_PORT,
-  summaryLanguageName,
 };

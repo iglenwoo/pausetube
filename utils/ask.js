@@ -1,11 +1,11 @@
-// Summary from YouTube's own "Ask" feature (Gemini), driven from the page.
+// Asks YouTube's own "Ask" feature (Gemini) a question, driven from the page.
 // Free, but YouTube offers Ask only to signed-in adults, in some countries,
 // on some videos. Runs in the content script.
 //
 // The flow is what a person would do: open the Ask panel from the button in
-// the description, click its "Summarize the video" suggestion, and read the
-// answer as it streams in. With no suggestion, it types the question instead. Selectors use element names, not English labels, so the flow
-// also works when YouTube's UI is in another language.
+// the description, type the question, send it, and wait for the answer.
+// Selectors use element names, not English labels, so the flow also works
+// when YouTube's UI is in another language.
 
 const ASK_SECTION_BUTTON = "yt-video-description-youchat-section-view-model button";
 const ASK_PANEL = 'ytd-engagement-panel-section-list-renderer[target-id="PAyouchat"]';
@@ -45,8 +45,9 @@ function openPanel() {
 
 // Every entry in the chat is a you-chat-item-view-model. Some hold only chips
 // of suggested questions: the opening ones, and the follow-ups that YouTube
-// adds after each answer.
+// adds after each answer. The follow-ups mean the answer is complete.
 const CHIPS = "you-chat-chips-data, yt-suggested-prompt-view-model";
+const FOLLOW_UPS = "you-chat-chips-data";
 
 function chatItems(panel) {
   return [...panel.querySelectorAll("you-chat-item-view-model")];
@@ -75,16 +76,6 @@ function answerText(item) {
 // Gemini writes light Markdown, and the panel shows the asterisks as text.
 function clean(text) {
   return text.replace(/\*\*?([^*\n]+?)\*\*?/g, "$1").replace(/\n{3,}/g, "\n\n").trim();
-}
-
-// The suggestion chips a fresh Ask chat opens with. "Summarize the video"
-// comes first. Its label follows the YouTube language, so match the word
-// where it can, and fall back to the first chip.
-function summarizeChip(panel) {
-  const chips = [...panel.querySelectorAll("yt-suggested-prompt-view-model button")].filter(
-    (b) => b.getClientRects().length > 0
-  );
-  return chips.find((b) => /summar|요약/i.test(b.innerText)) || chips[0] || null;
 }
 
 // Types the question the way a keyboard would, then presses Send. insertText
@@ -120,7 +111,7 @@ async function typeAndSend(panel, prompt, signal) {
   return true;
 }
 
-// Asks for a summary of the video on screen and leaves the answer in YouTube's
+// Asks a question about the video on screen and leaves the answer in YouTube's
 // Ask panel. Calls onText with the answer so far while it streams, and
 // resolves with the final text.
 export async function askYouTube({ videoId, prompt, signal, onText }) {
@@ -152,23 +143,14 @@ export async function askYouTube({ videoId, prompt, signal, onText }) {
   // after this point.
   const seen = new Set(chatItems(panel));
 
-  // Click "Summarize the video". The chips can load a moment after the panel.
-  const chip = await waitFor(() => summarizeChip(document.querySelector(ASK_PANEL) || panel), {
-    timeout: 3000,
-    signal,
-  });
-  if (chip) {
-    chip.click();
-  } else {
-    // No chip (a chat already under way): type the question. A panel reset
-    // can empty the box before Send is pressed, so the step gets a second try.
-    let sent = false;
-    for (let attempt = 0; attempt < 2 && !sent; attempt++) {
-      if (attempt > 0) await sleep(1000);
-      sent = await typeAndSend(document.querySelector(ASK_PANEL) || panel, prompt, signal);
-    }
-    if (!sent) throw new AskError("no-send", "PauseTube could not send the question to YouTube's Ask.");
+  // A panel reset can empty the box before Send is pressed, so the step gets
+  // a second try.
+  let sent = false;
+  for (let attempt = 0; attempt < 2 && !sent; attempt++) {
+    if (attempt > 0) await sleep(1000);
+    sent = await typeAndSend(document.querySelector(ASK_PANEL) || panel, prompt, signal);
   }
+  if (!sent) throw new AskError("no-send", "PauseTube could not send the question to YouTube's Ask.");
 
   // Wait for the answer, then follow it until the follow-up chips show up
   // (the answer is complete) or the text stops changing.
@@ -186,7 +168,7 @@ export async function askYouTube({ videoId, prompt, signal, onText }) {
       stableSince = Date.now();
       if (text) onText?.(text);
     }
-    const finished = fresh.some(isChips);
+    const finished = fresh.some((i) => i.querySelector(FOLLOW_UPS));
     if (last && (finished || Date.now() - stableSince > 4000)) return last;
     if (Date.now() > end) {
       if (last) return last;
