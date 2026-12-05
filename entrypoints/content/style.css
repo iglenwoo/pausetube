@@ -78,13 +78,11 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   filter: grayscale(1) !important;
 }
 
-/* Blur until you point at it. The thumbnail boxes clip their content, and
-   the scale keeps the blurred edge from fading into the page. */
+/* Blur until you point at it. */
 .pausetube-calm-blur :is(yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail) img,
 .pausetube-calm-blur :is(.ytp-modern-videowall-still-image, .ytp-videowall-still-image, .ytp-ce-covering-image, .ytp-autonav-endscreen-upnext-thumbnail) {
   filter: grayscale(1) blur(12px) !important;
-  transform: scale(1.12);
-  transition: filter 0.2s, transform 0.2s;
+  transition: filter 0.2s;
 }
 
 /* Pointing at a thumbnail, or tabbing to its link, makes it sharp. It stays
@@ -93,7 +91,6 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
 .pausetube-calm-blur a:is(:hover, :focus-visible) :is(yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail) img,
 .pausetube-calm-blur :is(.ytp-modern-videowall-still, .ytp-videowall-still, .ytp-ce-element, .ytp-autonav-endscreen-upnext-container):is(:hover, :focus-within) :is(.ytp-modern-videowall-still-image, .ytp-videowall-still-image, .ytp-ce-covering-image, .ytp-autonav-endscreen-upnext-thumbnail) {
   filter: grayscale(1) !important;
-  transform: none;
 }
 
 /* --- Feed Hidden Banner --- */
