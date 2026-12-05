@@ -485,6 +485,7 @@ export default defineContentScript({
       clearInterval(heartbeatInterval);
       clearTimeout(toastMidpointTimer);
       urlObserver.disconnect();
+      tintObserver.disconnect();
       closeSummary();
       ask?.abort.abort();
       stopPauseEnforcement();
@@ -747,13 +748,34 @@ export default defineContentScript({
 
     // --- Calm thumbnails ---
 
-    // style.css does the work, keyed on these classes.
+    // style.css does most of the work, keyed on these classes.
     function syncThumbnails() {
       const mode = getSettings().calmThumbnails;
+      const calm = mode === "gray" || mode === "grayBlur";
       const root = document.documentElement.classList;
-      root.toggle("pausetube-calm-gray", mode === "gray" || mode === "grayBlur");
+      root.toggle("pausetube-calm-gray", calm);
       root.toggle("pausetube-calm-blur", mode === "grayBlur");
+      if (calm) {
+        tintObserver.observe(document.documentElement, {
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["style"],
+        });
+      } else {
+        tintObserver.disconnect();
+      }
     }
+
+    // When you point at a card, YouTube's script colors its title and
+    // metadata with a tint taken from the thumbnail, as an inline style.
+    // YouTube's color variables have generated names that change between
+    // releases, so CSS cannot restore the default. Remove the inline color.
+    const TINTED_TEXT = ".ytLockupMetadataViewModelTitle, .ytLockupMetadataViewModelMetadata";
+    const tintObserver = new MutationObserver((records) => {
+      for (const { target } of records) {
+        if (target.style?.color && target.matches(TINTED_TEXT)) target.style.removeProperty("color");
+      }
+    });
 
     // --- Autoplay ---
 

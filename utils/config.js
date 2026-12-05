@@ -87,7 +87,7 @@ const SETTINGS_SCHEMA = [
     key: "calmThumbnails",
     group: "Playback",
     label: "Calm thumbnails",
-    help: "Takes the color, and the pull, out of thumbnails on the home page, in search, next to a video, and on the end screen. With blur, a thumbnail gets sharp (but stays gray) when you point at it. A snooze does not change this.",
+    help: "Takes the color, and the pull, out of thumbnails on the home page, in search, next to a video, and on the end screen. With blur, a thumbnail gets sharp (but stays gray) when you point at it. Cards also lose YouTube's colored hover effect. A snooze does not change this.",
     type: "select", default: "grayBlur",
     options: [
       { value: "grayBlur", label: "Gray, blurred until you point at it" },
