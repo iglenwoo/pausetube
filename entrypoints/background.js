@@ -54,16 +54,14 @@ export default defineBackground(() => {
     await ensureSession();
     await syncTimerWithYouTubeTabs();
     await updateBadge();
+    // Inject the same files the manifest declares. The build decides their
+    // paths (content-scripts/...), so read them instead of naming them here.
+    const { css = [], js = [] } = chrome.runtime.getManifest().content_scripts?.[0] || {};
     for (const tab of tabs) {
       if (tab.status !== "complete" || tab.discarded) continue;
-      chrome.scripting
-        .insertCSS({ target: { tabId: tab.id }, files: ["content.css"] })
-        .then(() =>
-          chrome.scripting.executeScript({
-            target: { tabId: tab.id },
-            files: ["config.js", "content.js"],
-          })
-        )
+      const target = { tabId: tab.id };
+      (css.length ? chrome.scripting.insertCSS({ target, files: css }) : Promise.resolve())
+        .then(() => chrome.scripting.executeScript({ target, files: js }))
         .catch(() => {});
     }
   });
