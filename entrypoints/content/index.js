@@ -388,10 +388,10 @@ export default defineContentScript({
       banner.className = "pausetube-feed-banner pt-card pt-card--floating";
       banner.setAttribute("role", "dialog");
       banner.setAttribute("aria-modal", "true");
-      banner.setAttribute("aria-label", "PauseTube session check");
+      banner.setAttribute("aria-label", "PauseTube break");
       banner.innerHTML = `
         <div class="pausetube-phase-breathe">
-          <div class="pausetube-breathe-title">Deep Breath</div>
+          <div class="pausetube-breathe-title">Take a breath</div>
           <div class="pausetube-breathe-stage">
             <div class="pausetube-breathe-circle"></div>
           </div>
@@ -565,8 +565,8 @@ export default defineContentScript({
       overlay.innerHTML = `
         <div class="pausetube-intent-card pt-card pt-card--floating">
           <h1 id="pausetube-intent-title">What are you here to watch?</h1>
-          <p>Having a purpose helps you stay in control.</p>
-          <input class="pausetube-intent-input pt-input pt-input--lg" type="text" placeholder="e.g. Next.js tutorial, music for studying..." autofocus />
+          <p>Name it, and it’s easier to stop when you’re done.</p>
+          <input class="pausetube-intent-input pt-input pt-input--lg" type="text" placeholder="A recipe, a lecture, a song to unwind" autofocus />
           <br />
           <button class="pausetube-intent-submit pt-button pt-button--primary pt-button--lg">Let's go</button>
           <br />
@@ -677,17 +677,26 @@ export default defineContentScript({
 
     // --- Autoplay ---
 
-    // Each new watch video opens paused, snooze or not. The hold lasts until
-    // the user's first real click or key press (isTrusted), so YouTube's
+    // Each new watch video and each new Short opens paused, snooze or not.
+    // The hold lasts until the user's first real click or key press
+    // (isTrusted), so YouTube's
     // autoplay and "Up next" cannot start it, but the user's own play can.
     // PauseTube's own clicks and key events are not trusted and do not count.
     let autoplayVideoId = null;
+
+    // The video to hold: the watch page's video, or the Short in view. A
+    // Short's URL is /shorts/<id>, and it changes as you scroll to the next.
+    function heldVideoId() {
+      const [, section, id] = location.pathname.split("/");
+      if (section === "shorts") return id || null;
+      return currentVideoId();
+    }
 
     function syncAutoplay() {
       const stop = getSettings().stopAutoplay;
       // Hover previews on thumbnails: hidden by CSS, paused by the play listener below.
       document.documentElement.classList.toggle("pausetube-no-previews", stop);
-      const videoId = stop ? currentVideoId() : null;
+      const videoId = stop ? heldVideoId() : null;
       if (!videoId) {
         autoplayVideoId = null;
         stopPauseEnforcement("autoplay");
@@ -764,9 +773,8 @@ export default defineContentScript({
       const snoozeCount = currentState?.session?.snoozeCount || 0;
       const totalSnoozedMs = currentState?.session?.totalSnoozedMs || 0;
       const totalMin = Math.round(totalSnoozedMs / 60000);
-      const text = totalMin > 0
-        ? `Snoozed ${snoozeCount}× · ${totalMin} min browsing`
-        : `Snoozed ${snoozeCount}×`;
+      const snoozes = `${snoozeCount} snooze${snoozeCount !== 1 ? "s" : ""}`;
+      const text = totalMin > 0 ? `${snoozes} · ${totalMin} extra min` : snoozes;
 
       const toast = document.createElement("div");
       toast.className = "pausetube-toast pt-toast";
@@ -827,7 +835,7 @@ export default defineContentScript({
       if (kind === "ok") timeText = `${minutes}m left`;
       else if (kind === "over") timeText = `${minutes}m over`;
       else if (minutes === null) timeText = "snoozed";
-      else timeText = `${minutes}m snooze`;
+      else timeText = `${minutes}m snooze left`;
       const text = `${timeText} · ${videos} video${videos !== 1 ? "s" : ""}`;
 
       badgeEl.innerHTML = `<span class="pt-dot pt-dot--${kind}"></span>${text}`;

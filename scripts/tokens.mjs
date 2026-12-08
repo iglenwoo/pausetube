@@ -3,9 +3,11 @@
 //   pnpm tokens           write assets/tokens.css, site/tokens.css, utils/tokens.js
 //   pnpm tokens --check   exit 1 if any generated file is out of date
 //
-// Colors in the `dark` group are the default on :root and :host, so extension
-// pages and shadow roots are dark. The `light` group applies only under
-// <html data-pt-theme="auto"> when the system prefers light (the website).
+// Colors in the `dark` group are the default on :root and :host, so the
+// YouTube overlays and shadow roots are dark. The `light` group applies only
+// under <html data-pt-theme="auto"> when the system prefers light: the
+// extension pages and the website. color-scheme is set only under that
+// attribute too, so the overlays never change YouTube's own scrollbars.
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -70,8 +72,13 @@ const css = `/* ${HEADER} */
 ${lines(base)}
 }
 
+:root[data-pt-theme="auto"] {
+  color-scheme: dark;
+}
+
 @media (prefers-color-scheme: light) {
   :root[data-pt-theme="auto"] {
+    color-scheme: light;
 ${lines(light, "    ")}
   }
 }

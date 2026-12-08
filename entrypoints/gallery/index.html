@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-pt-theme="auto">
 <head>
   <meta charset="utf-8" />
   <title>PauseTube Gallery</title>
@@ -14,7 +14,7 @@
   -->
   <header class="page-head">
     <h1>PauseTube gallery</h1>
-    <p class="sub">Iris night, Pill style. Source of truth: DESIGN.md.</p>
+    <p class="sub">Pure gray, Pill style, dark and light. Source of truth: DESIGN.md.</p>
   </header>
 
   <section class="block">
@@ -72,9 +72,9 @@
         <tr>
           <th>Text</th>
           <td><input class="pt-input" type="text" placeholder="Placeholder" /></td>
-          <td><input class="pt-input" type="text" value="Next.js tutorial" data-pt-state="hover" /></td>
-          <td><input class="pt-input" type="text" value="Next.js tutorial" data-pt-state="focus" /></td>
-          <td><input class="pt-input" type="text" value="Next.js tutorial" disabled /></td>
+          <td><input class="pt-input" type="text" value="Pasta recipe" data-pt-state="hover" /></td>
+          <td><input class="pt-input" type="text" value="Pasta recipe" data-pt-state="focus" /></td>
+          <td><input class="pt-input" type="text" value="Pasta recipe" disabled /></td>
         </tr>
         <tr>
           <th>Number</th>
@@ -137,7 +137,7 @@
     <h2 class="pt-overline">Status</h2>
     <div class="row">
       <span class="pt-badge"><span class="pt-dot pt-dot--ok"></span>12m left · 3 videos</span>
-      <span class="pt-badge"><span class="pt-dot pt-dot--snoozed"></span>2m snooze · 4 videos</span>
+      <span class="pt-badge"><span class="pt-dot pt-dot--snoozed"></span>2m snooze left · 4 videos</span>
       <span class="pt-badge"><span class="pt-dot pt-dot--over"></span>8m over · 6 videos</span>
     </div>
     <div class="narrow">
@@ -150,7 +150,7 @@
       <div class="pt-progress pt-progress--over"><div class="pt-progress-fill" style="width: 100%"></div></div>
     </div>
     <div class="row">
-      <span class="pt-toast">Snoozed for 3 minutes</span>
+      <span class="pt-toast">2 snoozes · 4 extra min</span>
     </div>
     <div class="row" id="ramp" aria-label="Snooze ramp for 1 to 10 snoozes"></div>
   </section>
@@ -176,7 +176,7 @@
       <div class="stage-scrim"></div>
       <div class="pausetube-feed-banner pt-card pt-card--floating" role="dialog" aria-label="Gate, breathing phase">
         <div class="pausetube-phase-breathe">
-          <div class="pausetube-breathe-title">Deep Breath</div>
+          <div class="pausetube-breathe-title">Take a breath</div>
           <div class="pausetube-breathe-stage">
             <div class="pausetube-breathe-ring"></div>
             <div class="pausetube-breathe-circle inhaling"></div>
@@ -236,8 +236,8 @@
       <div class="pausetube-intent-overlay" role="dialog" aria-label="Intent prompt">
         <div class="pausetube-intent-card pt-card pt-card--floating">
           <h1>What are you here to watch?</h1>
-          <p>Having a purpose helps you stay in control.</p>
-          <input class="pausetube-intent-input pt-input pt-input--lg" type="text" placeholder="e.g. Next.js tutorial, music for studying..." />
+          <p>Name it, and it’s easier to stop when you’re done.</p>
+          <input class="pausetube-intent-input pt-input pt-input--lg" type="text" placeholder="A recipe, a lecture, a song to unwind" />
           <br />
           <button class="pausetube-intent-submit pt-button pt-button--primary pt-button--lg">Let's go</button>
           <br />
@@ -250,8 +250,8 @@
   <section class="block">
     <h2 class="pt-overline">On the watch page</h2>
     <div class="stage stage-short">
-      <div class="pausetube-intent-sticky">🎯 Next.js tutorial</div>
-      <div class="pausetube-toast pt-toast">Snoozed for 3 minutes</div>
+      <div class="pausetube-intent-sticky">🎯 Pasta recipe</div>
+      <div class="pausetube-toast pt-toast">2 snoozes · 4 extra min</div>
       <div class="pausetube-minute-pulse">11</div>
       <div class="pausetube-badge pt-badge pausetube-badge-ok"><span class="pt-dot pt-dot--ok"></span>11m left · 3 videos</div>
     </div>

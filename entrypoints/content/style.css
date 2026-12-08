@@ -94,12 +94,49 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   display: none !important;
 }
 
+/* The blur fades in and out as the pointer comes and goes. YouTube sets no
+   transition of its own on these images. */
+.pausetube-calm-blur :is(yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail) img,
+.pausetube-calm-blur :is(.ytp-modern-videowall-still-image, .ytp-videowall-still-image, .ytp-ce-covering-image, .ytp-autonav-endscreen-upnext-thumbnail) {
+  transition: filter var(--pt-duration-surface-enter) var(--pt-ease-surface-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pausetube-calm-blur :is(yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail) img,
+  .pausetube-calm-blur :is(.ytp-modern-videowall-still-image, .ytp-videowall-still-image, .ytp-ce-covering-image, .ytp-autonav-endscreen-upnext-thumbnail),
+  .pausetube-calm-gray .html5-video-player :is(video, .ytp-cued-thumbnail-overlay-image) {
+    transition: none;
+  }
+}
+
 /* Pointing at a thumbnail, or tabbing to its link, makes it sharp. It stays
-   gray, so the color never comes back right before a click. */
+   gray, so the color never comes back right before a click. blur(0) keeps
+   the same filter functions as the blurred state, so the change animates. */
 .pausetube-calm-blur :is(yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail):is(:hover, :focus-within) img,
 .pausetube-calm-blur a:is(:hover, :focus-visible) :is(yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail) img,
 .pausetube-calm-blur :is(.ytp-modern-videowall-still, .ytp-videowall-still, .ytp-ce-element, .ytp-autonav-endscreen-upnext-container):is(:hover, :focus-within) :is(.ytp-modern-videowall-still-image, .ytp-videowall-still-image, .ytp-ce-covering-image, .ytp-autonav-endscreen-upnext-thumbnail) {
+  filter: grayscale(1) blur(0) !important;
+}
+
+/* A paused, unstarted, or ended player shows a still frame, which pulls
+   like a thumbnail, so it is gray too. YouTube sets these mode classes on
+   the watch player and on the Shorts player. Color comes back on play. */
+.pausetube-calm-gray .html5-video-player video,
+.pausetube-calm-gray .html5-video-player .ytp-cued-thumbnail-overlay-image {
+  transition: filter var(--pt-duration-surface-enter) ease;
+}
+
+.pausetube-calm-gray .html5-video-player:is(.paused-mode, .unstarted-mode, .ended-mode) video,
+.pausetube-calm-gray .html5-video-player .ytp-cued-thumbnail-overlay-image {
   filter: grayscale(1) !important;
+}
+
+/* In blur mode the still frame is blurred too. It does not get sharp when
+   you point at it, because the pointer must cross the frame to reach play.
+   The blur is stronger than on a thumbnail, because the frame is larger. */
+.pausetube-calm-blur .html5-video-player:is(.paused-mode, .unstarted-mode, .ended-mode) video,
+.pausetube-calm-blur .html5-video-player .ytp-cued-thumbnail-overlay-image {
+  filter: grayscale(1) blur(24px) !important;
 }
 
 /* --- Feed Hidden Banner --- */
@@ -160,7 +197,7 @@ html body ytd-watch-flexy #columns #secondary:has(ytd-engagement-panel-section-l
   height: 80px;
   border-radius: 50%;
   background-color: var(--pt-color-breath-exhale); /* exhale: small bright iris spark */
-  transform: scale(0.22);
+  transform: scale(0.1); /* an 8px dot at rest and at the end of each exhale */
   box-shadow: 0 0 12px 3px color-mix(in srgb, var(--pt-color-breath-exhale) 55%, transparent);
   transition: transform 4s ease-in-out, background-color 4s ease-in-out, box-shadow 4s ease-in-out;
 }

@@ -190,7 +190,7 @@ function onChange(e) {
 
 document.getElementById("reset").addEventListener("click", async () => {
   await chrome.runtime.sendMessage({ type: "set-settings", settings: CONFIG.DEFAULT_SETTINGS });
-  flash("Reset to defaults");
+  flash("Back to defaults");
   await reload();
 });
 

@@ -47,7 +47,7 @@ h1 {
 
 .field:first-of-type { border-top: none; padding-top: 0; }
 
-.field-label { display: block; color: var(--pt-color-text); font-size: var(--pt-font-size-body-lg); }
+.field-label { display: block; color: var(--pt-color-text); font-size: var(--pt-font-size-body-lg); font-weight: 500; }
 .field-help { display: block; color: var(--pt-color-text-muted); font-size: var(--pt-font-size-body); margin-top: 2px; }
 
 .control {
@@ -57,7 +57,7 @@ h1 {
   gap: var(--pt-space-2);
 }
 
-.unit { color: var(--pt-color-text-muted); font-size: var(--pt-font-size-body-sm); }
+.unit { color: var(--pt-color-text-muted); font-size: var(--pt-font-size-body); }
 
 input[type="number"].pt-input {
   width: 84px;

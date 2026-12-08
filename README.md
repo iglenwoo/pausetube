@@ -9,8 +9,8 @@ ADHD-friendly YouTube nudges. Instead of blocking YouTube, it adds friction to t
 - **Session timer** with minute pulses and a floating badge: blue = minutes left before the gate, yellow = minutes left in a snooze, red = minutes past the gate.
 - **Snooze count** on the extension icon. The color blends from blue at 1 through violet and crimson to red-black at 10+, getting more serious with each snooze. Resets with the session.
 - **Snooze, no off switch.** Suppress nudges for 1/5/10 min from the popup, or 1/3 min from the overlay. No disable toggle.
-- **Stop autoplay (on by default).** Every video opens paused, including the next one in the queue. Your first click or key press lets play through. Thumbnails do not play a preview on hover. A snooze does not change this.
-- **Calm thumbnails (on by default).** Thumbnails show in gray and stay blurred until you point at them. Then they get sharp, but stay gray. Cards also lose YouTube's colored hover effect. You can choose gray only, or turn it off. A snooze does not change this.
+- **Stop autoplay (on by default).** Every video and Short opens paused, including the next one in the queue and the next Short you scroll to. Your first click or key press lets play through. Thumbnails do not play a preview on hover. A snooze does not change this.
+- **Calm thumbnails (on by default).** Thumbnails show in gray and stay blurred until you point at them. Then they get sharp, but stay gray. A paused video, a Short included, is gray too, and blurred when blur is on, until it plays. Cards also lose YouTube's colored hover effect. You can choose gray only, or turn it off. A snooze does not change this.
 - **Ask YouTube (on by default).** Each video opens paused, and PauseTube sends a question to YouTube's own Ask feature. The default question is "Summarize the video". You can write your own, for example "요약". The answer shows in YouTube's Ask panel, and you decide whether to press play.
 
 ## Settings

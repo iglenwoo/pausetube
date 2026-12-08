@@ -126,7 +126,7 @@ export async function askYouTube({ videoId, prompt, signal, onText }) {
   if (!ready) {
     throw new AskError(
       "no-ask",
-      "YouTube's Ask is not available for this video. It needs a signed-in account, and YouTube offers it only in some countries and on some videos."
+      "YouTube Ask isn’t available for this video."
     );
   }
   await sleep(500); // let the description finish re-rendering
@@ -136,7 +136,7 @@ export async function askYouTube({ videoId, prompt, signal, onText }) {
     document.querySelector(ASK_SECTION_BUTTON).click();
     panel = await waitFor(openPanel, { timeout: 8000, signal });
   }
-  if (!panel) throw new AskError("no-panel", "YouTube's Ask panel did not open.");
+  if (!panel) throw new AskError("no-panel", "YouTube Ask didn’t open.");
 
   // Remember the entries already there, not their count: when the video
   // changes, YouTube resets an open panel to a fresh chat, and that can land
@@ -150,7 +150,7 @@ export async function askYouTube({ videoId, prompt, signal, onText }) {
     if (attempt > 0) await sleep(1000);
     sent = await typeAndSend(document.querySelector(ASK_PANEL) || panel, prompt, signal);
   }
-  if (!sent) throw new AskError("no-send", "PauseTube could not send the question to YouTube's Ask.");
+  if (!sent) throw new AskError("no-send", "Couldn’t send your question to YouTube Ask.");
 
   // Wait for the answer, then follow it until the follow-up chips show up
   // (the answer is complete) or the text stops changing.
@@ -172,7 +172,7 @@ export async function askYouTube({ videoId, prompt, signal, onText }) {
     if (last && (finished || Date.now() - stableSince > 4000)) return last;
     if (Date.now() > end) {
       if (last) return last;
-      throw new AskError("timeout", "YouTube's Ask did not answer in time.");
+      throw new AskError("timeout", "YouTube Ask didn’t answer in time.");
     }
     await sleep(400);
   }

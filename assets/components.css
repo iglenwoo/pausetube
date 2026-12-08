@@ -65,7 +65,7 @@
 /* Quiet: no fill. For the softest choice, such as "Cancel session". */
 .pt-button--quiet {
   background: transparent;
-  color: var(--pt-color-text-subtle);
+  color: var(--pt-color-text-muted);
 }
 
 .pt-button--quiet:hover:not(:disabled),
@@ -241,6 +241,9 @@
   font-size: var(--pt-font-size-body);
   line-height: 1;
   cursor: pointer;
+  transition:
+    background-color var(--pt-duration-state-change) var(--pt-ease-state-change),
+    color var(--pt-duration-state-change) var(--pt-ease-state-change);
 }
 
 .pt-chip-remove:hover,

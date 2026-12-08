@@ -1,7 +1,7 @@
 ---
 version: alpha
-name: PauseTube Iris night
-description: Calm, cool design system for the PauseTube extension and website. Slate neutrals with one iris accent, built from Radix Colors.
+name: PauseTube Pure gray
+description: Calm design system for the PauseTube extension and website. Untinted gray in dark, slate in light, and one iris accent, built from Radix Colors.
 colors:
   primary: "#5b5bd6"
   on-primary: "#ffffff"
@@ -18,14 +18,14 @@ colors:
     "7": "#ce2c31"
     "10": "#500f1c"
   dark:
-    page: "#111113"
-    surface: "#171625"
-    surface-raised: "#202248"
-    border: "#262a65"
-    border-strong: "#3d3e82"
-    text: "#edeef0"
-    text-muted: "#b0b4ba"
-    text-subtle: "#777b84"
+    page: "#111111"
+    surface: "#222222"
+    surface-raised: "#313131"
+    border: "#3a3a3a"
+    border-strong: "#484848"
+    text: "#eeeeee"
+    text-muted: "#b4b4b4"
+    text-subtle: "#7b7b7b"
     accent-text: "#b1a9ff"
     accent-text-strong: "#e0dffe"
     primary-hover: "#6e6ade"
@@ -35,9 +35,9 @@ colors:
     scrim: "#000000e6"
     shadow: "#00000066"
   light:
-    page: "#f9f9fb"
+    page: "#f0f0f3"
     surface: "#ffffff"
-    surface-raised: "#f0f1fe"
+    surface-raised: "#e8e8ec"
     border: "#d9d9e0"
     border-strong: "#b9bbc6"
     text: "#1c2024"
@@ -48,13 +48,13 @@ colors:
     primary-hover: "#5151cd"
     focus: "#5753c6"
     danger-text: "#ce2c31"
-    success-text: "#218358"
+    success-text: "#1a7544"
     scrim: "#1c202480"
     shadow: "#1c20241a"
 typography:
   body:
     fontFamily: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
-    fontSize: 14px
+    fontSize: 15px
     fontWeight: 400
     lineHeight: 1.5
   caption:
@@ -62,10 +62,10 @@ typography:
     fontWeight: 400
     lineHeight: 1.4
   overline:
-    fontSize: 11px
+    fontSize: 12px
     fontWeight: 600
     lineHeight: 1.2
-    letterSpacing: 0.08em
+    letterSpacing: 0.1em
   label:
     fontSize: 12px
     fontWeight: 400
@@ -176,7 +176,7 @@ components:
     backgroundColor: "{colors.dark.border}"
   button-quiet:
     backgroundColor: transparent
-    textColor: "{colors.dark.text-subtle}"
+    textColor: "{colors.dark.text-muted}"
     rounded: "{rounded.full}"
   button-quiet-hover:
     textColor: "{colors.dark.accent-text}"
@@ -218,7 +218,7 @@ components:
     backgroundColor: "{colors.status-over}"
 ---
 
-# PauseTube design system: Iris night
+# PauseTube design system: Pure gray
 
 This file is the source of truth for how PauseTube looks, in the extension and on the website. The tokens in the front matter are the values. The prose explains when to use them.
 
@@ -228,22 +228,22 @@ This file is the source of truth for how PauseTube looks, in the extension and o
 
 PauseTube adds a pause to YouTube. The interface feels calm, cool, and quiet. It is friction without shame: it slows the user down, but it never scolds.
 
-The UI always sits next to YouTube, which is neutral gray with red for action. PauseTube uses a cool iris tint so that the user sees at once that the gate is not part of YouTube. Red means "YouTube is winning" in this product, so red appears only when the user is past the gate.
+The UI always sits next to YouTube, which is neutral gray with red for action. PauseTube keeps its layers neutral and puts its one iris accent on the actions, so the main choice is the most colorful thing on the screen. Red means "YouTube is winning" in this product, so red appears only when the user is past the gate.
 
 The component style is "Pill": every control is fully round, and cards are tonal fills with no border. Round shapes read as soft and calm, and the chips, badge, and toast were already pills.
 
-The extension is dark. The YouTube overlays are always dark, because they cover a video behind a dark scrim. The popup, options, and debug pages are dark too. The website follows the system setting, light or dark.
+The YouTube overlays are always dark, because they cover a video behind a dark scrim. The popup, options, debug, and gallery pages and the website follow the system setting, light or dark. A page opts in with `<html data-pt-theme="auto">`. There is no theme setting: a setting that changed the pages but not the overlays would look broken, and the system setting is the choice the user already made.
 
 ## Colors
 
-All values come from Radix Colors: Slate for neutrals, Iris for the accent, and Indigo, Amber, Red, Violet, and Green for status. Each Radix scale has 12 steps, and each step has a job: steps 1 and 2 are backgrounds, 3 to 5 are component backgrounds, 6 to 8 are borders, 9 and 10 are solid fills, and 11 and 12 are text.
+All values come from Radix Colors: Gray for the dark neutrals, Slate for the light neutrals, Iris for the accent, and Indigo, Amber, Red, Violet, and Green for status. Each Radix scale has 12 steps, and each step has a job: steps 1 and 2 are backgrounds, 3 to 5 are component backgrounds, 6 to 8 are borders, 9 and 10 are solid fills, and 11 and 12 are text.
 
 - Primary (`primary`, Iris 9): the one accent. Use it for the main action on a screen and for selected states. One primary button per view.
-- Page (`page`, Slate 1 in dark, Slate 2 in light): the page background and the background of text fields.
-- Surface (`surface`, Iris 2 in dark): cards, panels, the gate, and the popup controls. The faint iris tint is what makes PauseTube look different from YouTube.
-- Surface raised (`surface-raised`, Iris 3 in dark): items that sit on a card, such as stat tiles and chips.
-- Border (`border`, Iris 4) and border strong (`border-strong`, Iris 6): hairlines and the hover state of outlined controls.
-- Text (`text`, Slate 12), text muted (`text-muted`, Slate 11), and text subtle (`text-subtle`, Slate 10): three levels of text. Text subtle is for the softest choices, such as "Cancel session". Do not use it for anything the user must read.
+- Page (`page`, Gray 1 in dark, Slate 3 in light): the page background and the background of text fields.
+- Surface (`surface`, Gray 3 in dark, white in light): cards, panels, the gate, and the popup background.
+- Surface raised (`surface-raised`, Gray 5 in dark, Slate 4 in light): items that sit on a card, such as stat tiles and chips, and the fill of secondary buttons.
+- Border (`border`, Gray 6 in dark, Slate 6 in light) and border strong (`border-strong`, Gray 7 in dark, Slate 8 in light): hairlines and the hover state of outlined controls.
+- Text (`text`, step 12), text muted (`text-muted`, step 11), and text subtle (`text-subtle`, step 10), from Gray in dark and Slate in light: three levels of text. Text subtle is below 4.5:1 on the page and raised layers. Use it only for placeholders and minor details, never for a button label or anything the user must read.
 - Accent text (`accent-text`, Iris 11): links, section headings, and the intent reminder.
 - Breath colors (`breath-exhale`, `breath-inhale`): the breathing orb only.
 - Status colors: `status-ok` (blue) is time left before the gate, `status-snoozed` (amber) is borrowed time, and `status-over` (red) is time past the gate.
@@ -255,9 +255,9 @@ Mode-dependent colors live in the `dark` and `light` groups. Both groups use the
 
 The font is the system font stack. MV3 extensions cannot load remote fonts, and the system font loads at once on YouTube.
 
-- `body` (14px) is the default text in the extension.
+- `body` (15px) is the default text in the extension. Light text on a dark background looks thinner than dark text on white, so the extension sizes are one step larger than a light UI needs.
 - `caption`, `label`, and `body-sm` are for help text, units, and small controls.
-- `overline` is for small uppercase section headings. Use it with `text-transform: uppercase`.
+- `overline` (12px) is for small uppercase section headings. Use it with `text-transform: uppercase`. Do not make it smaller: uppercase text is harder to read than sentence case.
 - `title-sm`, `title`, and `title-lg` are headings in the overlays and pages.
 - `stat`, `count`, and `pulse` are the large numbers on the gate, the breathing count, and the minute pulse.
 - `mono` is for raw values on the debug page.
@@ -271,7 +271,7 @@ Spacing uses a 4px base. The tokens `space-1` to `space-12` are multiples of 4px
 
 ## Elevation & Depth
 
-Depth comes from tonal layers: page, then surface, then surface raised. Each step is one Radix step lighter in dark mode. Cards have no border: the fill alone separates them from the layer below. Shadows use the `shadow` color and only appear on floating overlays: the gate, the intent card, the toast, the badge, and the intent reminder.
+Depth comes from tonal layers: page, then surface, then surface raised. In dark mode each layer is lighter than the one below: page Gray 1, surface Gray 3, surface raised Gray 5. In light mode the surface is white, and the page and surface raised are light grays (Slate 3 and Slate 4), so a raised item on a card is a step darker than the card. Cards have no border: the fill alone separates them from the layer below. Shadows use the `shadow` color and only appear on floating overlays: the gate, the intent card, the toast, the badge, and the intent reminder.
 
 The badge, the toast, and the intent reminder float straight on YouTube, which can be any color. These three keep a 1px `border` hairline so that their edge always shows.
 
@@ -288,7 +288,7 @@ The icon is the Pill tile: a `primary` square with a 40/128 corner radius and tw
 
 ## Motion & Micro-interaction
 
-Hover and focus changes use `state-change` (150ms). Phases that appear, such as the snooze choices, use `surface-enter`. The toast fades out with `surface-exit`. The breathing animation takes its timing from the user's settings. Honor `prefers-reduced-motion`: the breathing rings do not show when it is set.
+Hover and focus changes on controls use `state-change` (150ms). Every control with a hover state has a transition. A calm thumbnail sharpens and blurs with `surface-enter` (400ms), because a blur that snaps reads as a flicker. Phases that appear, such as the snooze choices, use `surface-enter`. The toast fades out with `surface-exit`. The breathing animation takes its timing from the user's settings. Honor `prefers-reduced-motion`: the breathing rings do not show when it is set, and the thumbnail and paused-video filters change at once.
 
 ## Voice & Content Strategy
 
@@ -307,7 +307,7 @@ To see every component in every state, open the gallery page (`gallery.html`, li
 |---|---|
 | `pt-button` | Secondary button: `surface-raised` fill, `text` color, `border` fill on hover. |
 | `pt-button--primary` | The one main action in a view: `primary` fill, `on-primary` text, `primary-hover` on hover. |
-| `pt-button--quiet` | The softest choice, such as "Cancel session" or "Just browsing": no fill, `text-subtle` text, `accent-text` on hover. |
+| `pt-button--quiet` | The softest choice, such as "Cancel session" or "Just browsing": no fill, `text-muted` text, `accent-text` on hover. |
 | `pt-button--sm`, `pt-button--lg`, `pt-button--block` | Sizes, and full width. |
 | `pt-input` | Text, number, and select fields: `page` fill, `border-strong` outline, `primary` outline on focus. Sizes `pt-input--sm` and `pt-input--lg`. |
 | `pt-input--multiline` | A text area. It uses `rounded.lg`. |

@@ -1,7 +1,6 @@
 /* Colors and sizes come from tokens.css, which `pnpm tokens` generates from
    DESIGN.md. The site follows the system theme through data-pt-theme="auto". */
 
-:root { color-scheme: light dark; }
 * { box-sizing: border-box; }
 body {
   margin: 0;

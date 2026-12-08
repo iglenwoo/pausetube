@@ -16,14 +16,14 @@ export const COLORS = {
   "snooze-7": "#ce2c31",
   "snooze-10": "#500f1c",
   "dark": {
-    "page": "#111113",
-    "surface": "#171625",
-    "surface-raised": "#202248",
-    "border": "#262a65",
-    "border-strong": "#3d3e82",
-    "text": "#edeef0",
-    "text-muted": "#b0b4ba",
-    "text-subtle": "#777b84",
+    "page": "#111111",
+    "surface": "#222222",
+    "surface-raised": "#313131",
+    "border": "#3a3a3a",
+    "border-strong": "#484848",
+    "text": "#eeeeee",
+    "text-muted": "#b4b4b4",
+    "text-subtle": "#7b7b7b",
     "accent-text": "#b1a9ff",
     "accent-text-strong": "#e0dffe",
     "primary-hover": "#6e6ade",
@@ -34,9 +34,9 @@ export const COLORS = {
     "shadow": "#00000066"
   },
   "light": {
-    "page": "#f9f9fb",
+    "page": "#f0f0f3",
     "surface": "#ffffff",
-    "surface-raised": "#f0f1fe",
+    "surface-raised": "#e8e8ec",
     "border": "#d9d9e0",
     "border-strong": "#b9bbc6",
     "text": "#1c2024",
@@ -47,7 +47,7 @@ export const COLORS = {
     "primary-hover": "#5151cd",
     "focus": "#5753c6",
     "danger-text": "#ce2c31",
-    "success-text": "#218358",
+    "success-text": "#1a7544",
     "scrim": "#1c202480",
     "shadow": "#1c20241a"
   }

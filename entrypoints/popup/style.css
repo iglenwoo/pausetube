@@ -12,7 +12,9 @@ body {
   font-family: var(--pt-font-family);
   font-size: var(--pt-font-size-body);
   line-height: var(--pt-line-height-body);
-  background: var(--pt-color-page);
+  /* The popup is one panel, so it takes the surface color. On the page color,
+     the light secondary buttons would not show. */
+  background: var(--pt-color-surface);
   color: var(--pt-color-text);
   padding: var(--pt-space-4);
 }
@@ -52,7 +54,7 @@ body {
 
 .videos {
   color: var(--pt-color-text-muted);
-  font-size: var(--pt-font-size-body-sm);
+  font-size: var(--pt-font-size-body);
   font-weight: 400;
 }
 
