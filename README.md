@@ -1,6 +1,6 @@
 # PauseTube
 
-ADHD-friendly YouTube nudges. Instead of blocking YouTube, it adds friction to the dopamine loop.
+YouTube nudges for ADHD brains. PauseTube does not block YouTube. It adds a short pause, so you choose to keep watching on purpose.
 
 ## What it does
 
