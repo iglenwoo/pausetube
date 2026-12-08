@@ -16,13 +16,13 @@ body {
 
 /* --- Page frame --- */
 
+/* One frame for the header, the content, and the footer. The side gutter is
+   outside the frame, so the footer rule lines up with the text above it. */
 .site-header,
 main,
 .site-footer {
-  max-width: 1120px;
+  width: min(1072px, calc(100% - 2 * var(--pt-space-6)));
   margin: 0 auto;
-  padding-left: var(--pt-space-6);
-  padding-right: var(--pt-space-6);
 }
 
 .site-header {
@@ -92,6 +92,7 @@ a:focus-visible {
 /* --- Captures --- */
 
 .shot {
+  position: relative;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--pt-color-border);
@@ -107,6 +108,13 @@ a:focus-visible {
 }
 
 .shot--hero { box-shadow: 0 24px 48px var(--pt-color-shadow); }
+
+/* The pause button that clips.js adds to each clip. */
+.shot-toggle {
+  position: absolute;
+  right: var(--pt-space-3);
+  bottom: var(--pt-space-3);
+}
 
 /* --- Hero: text beside the gate --- */
 
@@ -156,11 +164,16 @@ a:focus-visible {
 
 .privacy p { margin: 0; }
 
-/* --- The privacy page: one reading column --- */
+/* --- The privacy page: one reading column ---
+   The column starts at the frame's left edge, in line with the logo. */
 
-.prose {
-  max-width: 728px;
-  padding-bottom: 64px;
+.prose { padding-bottom: 64px; }
+
+.prose > * { max-width: 680px; }
+
+.prose code {
+  font-family: var(--pt-font-family-mono);
+  font-size: var(--pt-font-size-body);
 }
 
 .prose h1 { margin-top: var(--pt-space-8); }
