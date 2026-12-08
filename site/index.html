@@ -4,34 +4,98 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PauseTube</title>
-  <meta name="description" content="ADHD-friendly YouTube nudges. Instead of blocking YouTube, it adds friction to the dopamine loop.">
+  <meta name="description" content="A Chrome extension for people with ADHD. It does not block YouTube. It adds a short pause, so you choose to keep watching instead of drifting.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="icon.svg" alt="" width="32" height="32">PauseTube</a>
+    <a class="pt-button pt-button--quiet" href="/privacy">Privacy</a>
+  </header>
+
   <main>
-    <header>
-      <img src="icon.svg" alt="">
-      <a href="/">PauseTube</a>
-    </header>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="pt-overline">For ADHD brains on YouTube</p>
+        <h1>Don't block YouTube. Add a pause.</h1>
+        <p class="lede">After a few minutes, PauseTube stops the video, breathes with you for ten seconds, and asks what you want to do next.</p>
+        <div class="cta">
+          <a class="pt-button pt-button--primary pt-button--lg" href="#install">Add to Chrome</a>
+          <span class="cta-note">Free. No account.</span>
+        </div>
+      </div>
+      <figure class="shot shot--hero">
+        <video autoplay muted loop playsinline width="950" height="774" poster="media/gate.webp" aria-label="The PauseTube gate on YouTube: a breathing circle, then the choices.">
+          <source src="media/gate.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </section>
 
-    <h1>Don't block YouTube. Add a pause.</h1>
-    <p class="lede">PauseTube is an ADHD-friendly Chrome extension that adds gentle friction to the YouTube dopamine loop, so you choose to keep watching instead of drifting.</p>
+    <section class="steps" aria-labelledby="how">
+      <h2 id="how">How it works</h2>
 
-    <ul class="features">
-      <li><strong>Intent prompt</strong>Asks what you came to watch before you start browsing.</li>
-      <li><strong>Time gate</strong>After a few minutes, pauses the video, runs a short breathing beat, and asks what you want to do next.</li>
-      <li><strong>Session timer</strong>A floating badge shows how long you've been watching, and the toolbar icon counts your snoozes.</li>
-      <li><strong>Snooze, no off switch</strong>Take a few more minutes when you need them. There's no disable toggle to reach for.</li>
-    </ul>
+      <article class="step">
+        <div class="step-text">
+          <p class="pt-overline">Step 1</p>
+          <h3>Say what you came for</h3>
+          <p>When you open YouTube, PauseTube asks what you want to watch. Your answer stays in the corner, so you remember it.</p>
+        </div>
+        <figure class="shot">
+          <video autoplay muted loop playsinline width="1070" height="716" poster="media/intent.webp" aria-label="The question card: What are you here to watch?">
+            <source src="media/intent.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </article>
 
-    <p>Everything runs locally in your browser. PauseTube has no account, no tracking, and no servers.</p>
+      <article class="step">
+        <div class="step-text">
+          <p class="pt-overline">Step 2</p>
+          <h3>Watch as usual</h3>
+          <p>Thumbnails stay gray and soft until you point at one. Videos open paused. A small badge counts your minutes.</p>
+        </div>
+        <figure class="shot">
+          <video autoplay muted loop playsinline width="950" height="806" poster="media/thumbs.webp" aria-label="Search results with gray, blurred thumbnails. One gets sharp under the pointer.">
+            <source src="media/thumbs.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </article>
 
-    <footer>
-      <a href="/privacy">Privacy</a>
-      <a href="mailto:hi@pausetube.com">hi@pausetube.com</a>
-    </footer>
+      <article class="step">
+        <div class="step-text">
+          <p class="pt-overline">Step 3</p>
+          <h3>Breathe, then choose</h3>
+          <p>When time is up, take one breath. Then stop, or take a few more minutes. There is no off switch, and the toolbar icon counts your snoozes.</p>
+        </div>
+        <figure class="shot">
+          <video autoplay muted loop playsinline width="652" height="488" poster="media/choose.webp" aria-label="The gate choices. Picking 3 more min brings the page back with a snooze count.">
+            <source src="media/choose.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </article>
+    </section>
+
+    <section class="privacy">
+      <h2>Stays on your computer</h2>
+      <p>PauseTube runs only in your browser. It has no account, no tracking, and no servers.</p>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <a href="/privacy">Privacy</a>
+    <a href="mailto:hi@pausetube.com">hi@pausetube.com</a>
+  </footer>
+
+  <script>
+    // Respect reduced motion: show each clip's poster frame and do not play.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll("video").forEach((v) => {
+        v.removeAttribute("autoplay");
+        v.pause();
+      });
+    }
+  </script>
 </body>
 </html>

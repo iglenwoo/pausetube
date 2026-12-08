@@ -1,7 +1,10 @@
 /* Colors and sizes come from tokens.css, which `pnpm tokens` generates from
-   DESIGN.md. The site follows the system theme through data-pt-theme="auto". */
+   DESIGN.md. Buttons and overlines come from components.css, a copy of the
+   extension's pt- components. This file adds layout only. The site follows
+   the system theme through data-pt-theme="auto". */
 
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: var(--pt-color-page);
@@ -10,40 +13,172 @@ body {
   font-size: var(--pt-font-size-site-body);
   line-height: var(--pt-line-height-site-body);
 }
-main { max-width: 680px; margin: 0 auto; padding: var(--pt-space-12) var(--pt-space-4) 64px; }
-header { display: flex; align-items: center; gap: var(--pt-space-3); margin-bottom: var(--pt-space-10); }
-header img { width: 40px; height: 40px; }
-header a {
-  color: var(--pt-color-text);
-  text-decoration: none;
-  font-weight: var(--pt-font-weight-site-h1);
-  font-size: var(--pt-font-size-title);
+
+/* --- Page frame --- */
+
+.site-header,
+main,
+.site-footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: var(--pt-space-6);
+  padding-right: var(--pt-space-6);
 }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--pt-space-6);
+  padding-bottom: var(--pt-space-6);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-3);
+  color: var(--pt-color-text);
+  font-size: var(--pt-font-size-title);
+  font-weight: var(--pt-font-weight-site-h1);
+  text-decoration: none;
+}
+
+.site-footer {
+  display: flex;
+  gap: var(--pt-space-6);
+  padding-top: var(--pt-space-10);
+  padding-bottom: var(--pt-space-12);
+  border-top: 1px solid var(--pt-color-border);
+  font-size: var(--pt-font-size-body);
+}
+
+/* --- Type --- */
+
 h1 {
+  margin: var(--pt-space-3) 0 var(--pt-space-4);
   font-size: var(--pt-font-size-site-h1);
   font-weight: var(--pt-font-weight-site-h1);
   line-height: var(--pt-line-height-site-h1);
   letter-spacing: var(--pt-letter-spacing-site-h1);
-  margin: 0 0 var(--pt-space-4);
 }
-h2 {
+
+h2,
+h3 {
+  margin: 0 0 var(--pt-space-2);
   font-size: var(--pt-font-size-site-h2);
   font-weight: var(--pt-font-weight-site-h2);
   line-height: var(--pt-line-height-site-h2);
-  margin: var(--pt-space-10) 0 var(--pt-space-2);
 }
-p, li { color: var(--pt-color-text-muted); }
+
+p,
+li { color: var(--pt-color-text-muted); }
+
 a { color: var(--pt-color-accent-text); }
-a:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; border-radius: var(--pt-radius-sm); }
-ul { padding-left: var(--pt-space-5); }
-.lede { font-size: var(--pt-font-size-site-lede); line-height: var(--pt-line-height-site-lede); }
-.features { display: grid; gap: var(--pt-space-3); margin: var(--pt-space-8) 0; padding: 0; list-style: none; }
-.features li {
-  background: var(--pt-color-surface);
-  border: 1px solid var(--pt-color-border);
-  border-radius: var(--pt-radius-lg);
-  padding: var(--pt-space-4) var(--pt-space-5);
+
+a:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+  border-radius: var(--pt-radius-sm);
 }
-.features strong { color: var(--pt-color-text); display: block; }
-footer { margin-top: 64px; font-size: var(--pt-font-size-body); color: var(--pt-color-text-muted); }
-footer a { margin-right: var(--pt-space-4); }
+
+.pt-button:focus-visible { border-radius: var(--pt-radius-full); }
+
+.lede {
+  margin: 0;
+  font-size: var(--pt-font-size-site-lede);
+  line-height: var(--pt-line-height-site-lede);
+}
+
+/* --- Captures --- */
+
+.shot {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--pt-color-border);
+  border-radius: var(--pt-radius-xl);
+  background: var(--pt-color-surface);
+}
+
+.shot video,
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot--hero { box-shadow: 0 24px 48px var(--pt-color-shadow); }
+
+/* --- Hero: text beside the gate --- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--pt-space-12);
+  align-items: center;
+  padding: var(--pt-space-10) 0 96px;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-4);
+  margin-top: var(--pt-space-8);
+}
+
+.cta-note {
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-font-size-body);
+}
+
+/* --- How it works: one row per step, the capture beside the words --- */
+
+.steps > h2 { margin-bottom: var(--pt-space-8); }
+
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--pt-space-12);
+  align-items: center;
+  margin-bottom: 80px;
+}
+
+.step-text .pt-overline { margin-bottom: var(--pt-space-2); }
+
+.step-text p:last-child { margin: 0; }
+
+/* --- Privacy note --- */
+
+.privacy {
+  max-width: 640px;
+  padding: var(--pt-space-8) 0 80px;
+}
+
+.privacy p { margin: 0; }
+
+/* --- The privacy page: one reading column --- */
+
+.prose {
+  max-width: 728px;
+  padding-bottom: 64px;
+}
+
+.prose h1 { margin-top: var(--pt-space-8); }
+
+.prose h2 { margin-top: var(--pt-space-10); }
+
+.prose ul { padding-left: var(--pt-space-5); }
+
+/* --- Narrow screens: stack everything --- */
+
+@media (max-width: 860px) {
+  .hero,
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--pt-space-6);
+  }
+
+  .hero { padding-bottom: 64px; }
+
+  .step { margin-bottom: 64px; }
+}

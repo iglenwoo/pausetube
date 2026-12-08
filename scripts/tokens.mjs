@@ -1,6 +1,7 @@
 // Generates the token files from the front matter of DESIGN.md.
 //
-//   pnpm tokens           write assets/tokens.css, site/tokens.css, utils/tokens.js
+//   pnpm tokens           write assets/tokens.css, site/tokens.css, utils/tokens.js,
+//                         and copy assets/components.css to site/components.css
 //   pnpm tokens --check   exit 1 if any generated file is out of date
 //
 // Colors in the `dark` group are the default on :root and :host, so the
@@ -94,6 +95,10 @@ const outputs = {
   "assets/tokens.css": css,
   "site/tokens.css": css,
   "utils/tokens.js": js,
+  // The site has no build step, so it gets a copy of the shared components.
+  "site/components.css":
+    "/* Generated from assets/components.css by pnpm tokens. Do not edit. */\n\n" +
+    readFileSync(join(ROOT, "assets/components.css"), "utf8"),
 };
 
 const check = process.argv.includes("--check");
