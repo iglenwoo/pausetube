@@ -9,6 +9,6 @@ icons/node_modules/
 .claude/
 
 # WXT build output
-.output/
+dist/
 .wxt/
 web-ext.config.js

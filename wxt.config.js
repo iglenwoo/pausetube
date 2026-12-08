@@ -9,6 +9,7 @@ const ICONS = {
 // The manifest is generated from this config plus the entrypoints/ folder.
 // name, version and description come from package.json.
 export default defineConfig({
+  outDir: "dist",
   manifest: {
     name: "PauseTube",
     homepage_url: "https://pausetube.com",

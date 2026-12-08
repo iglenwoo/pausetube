@@ -45,13 +45,13 @@ Built with [WXT](https://wxt.dev). Needs Node 22+ and pnpm (`brew install pnpm`)
 
 ```sh
 pnpm install
-pnpm dev      # dev build in .output/chrome-mv3-dev/ with hot reload; load it unpacked
-pnpm build    # production build in .output/chrome-mv3/
-pnpm zip      # store-ready zip in .output/
+pnpm dev      # dev build in dist/chrome-mv3-dev/ with hot reload; load it unpacked
+pnpm build    # production build in dist/chrome-mv3/
+pnpm zip      # store-ready zip in dist/
 pnpm icons    # regenerate public/icons/*.png from icons/icon.svg
 ```
 
-To load a build by hand: `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select `.output/chrome-mv3/`.
+To load a build by hand: `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select `dist/chrome-mv3/`.
 
 The version comes from `package.json`; the rest of the manifest from `wxt.config.js` and `entrypoints/`.
 
