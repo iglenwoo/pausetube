@@ -40,7 +40,7 @@ const SETTINGS_SCHEMA = [
     label: "Inhale",
     help: "Length of the inhale beat on the breathing gate.",
     type: "number", unit: "sec", scale: 1,
-    default: 4, min: 1, max: 10, step: 1,
+    default: 3, min: 1, max: 10, step: 1,
   },
   {
     key: "breatheExhaleSec",
@@ -48,7 +48,7 @@ const SETTINGS_SCHEMA = [
     label: "Exhale",
     help: "Length of the exhale beat on the breathing gate.",
     type: "number", unit: "sec", scale: 1,
-    default: 4, min: 1, max: 10, step: 1,
+    default: 3, min: 1, max: 10, step: 1,
   },
   {
     key: "popupSnoozeOptions",

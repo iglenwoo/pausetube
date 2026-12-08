@@ -8,22 +8,22 @@ body {
   background: var(--pt-color-page);
   color: var(--pt-color-text);
   padding: 28px var(--pt-space-5) var(--pt-space-12);
-  max-width: 560px;
+  max-width: 640px;
   margin: 0 auto;
-  font-size: var(--pt-font-size-body);
-  line-height: var(--pt-line-height-body);
+  font-size: var(--pt-font-size-body-lg);
+  line-height: var(--pt-line-height-body-lg);
 }
 
 h1 {
-  font-size: var(--pt-font-size-title);
-  font-weight: var(--pt-font-weight-title);
-  line-height: var(--pt-line-height-title);
+  font-size: var(--pt-font-size-title-lg);
+  font-weight: var(--pt-font-weight-title-lg);
+  line-height: var(--pt-line-height-title-lg);
 }
 
 .sub {
   color: var(--pt-color-text-muted);
-  font-size: var(--pt-font-size-body-sm);
-  margin: var(--pt-space-1) 0 22px;
+  font-size: var(--pt-font-size-body);
+  margin: var(--pt-space-1) 0 var(--pt-space-6);
 }
 
 /* Each settings group is a pt-card. */
@@ -47,8 +47,8 @@ h1 {
 
 .field:first-of-type { border-top: none; padding-top: 0; }
 
-.field-label { display: block; color: var(--pt-color-text); font-size: var(--pt-font-size-body); }
-.field-help { display: block; color: var(--pt-color-text-muted); font-size: var(--pt-font-size-label); margin-top: 2px; }
+.field-label { display: block; color: var(--pt-color-text); font-size: var(--pt-font-size-body-lg); }
+.field-help { display: block; color: var(--pt-color-text-muted); font-size: var(--pt-font-size-body); margin-top: 2px; }
 
 .control {
   flex-shrink: 0;
@@ -57,7 +57,7 @@ h1 {
   gap: var(--pt-space-2);
 }
 
-.unit { color: var(--pt-color-text-muted); font-size: var(--pt-font-size-label); }
+.unit { color: var(--pt-color-text-muted); font-size: var(--pt-font-size-body-sm); }
 
 input[type="number"].pt-input {
   width: 84px;
@@ -78,7 +78,18 @@ input[type="password"].pt-input {
   justify-content: flex-end;
   align-items: center;
   gap: 6px;
-  max-width: 240px;
+  max-width: 260px;
+}
+
+/* This page fills a tab, so its controls run one step above the component
+   defaults. */
+.pt-input,
+.pt-button {
+  font-size: var(--pt-font-size-body-lg);
+}
+
+.pt-chip {
+  font-size: var(--pt-font-size-body);
 }
 
 input[type="number"].chip-input {
@@ -96,4 +107,4 @@ input[type="number"].chip-input {
   margin-top: var(--pt-space-2);
 }
 
-#status { color: var(--pt-color-success-text); font-size: var(--pt-font-size-body-sm); min-height: 18px; }
+#status { color: var(--pt-color-success-text); font-size: var(--pt-font-size-body); min-height: 18px; }

@@ -6,27 +6,31 @@
 </head>
 <body>
   <div class="header">
+    <img class="mark" src="/icons/icon32.png" width="22" height="22" alt="" />
     <h1>PauseTube</h1>
-    <span class="stats" id="stats">-</span>
+    <button class="pt-button pt-button--quiet pt-button--icon" id="debug-link" aria-label="Debug console" title="Debug console"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9V7a3 3 0 0 1 6 0v2"/><rect x="7" y="9" width="10" height="11" rx="5"/><path d="M12 13v7M3 13h4M17 13h4M5 7l2.5 2.5M19 7l-2.5 2.5M5 19l2.5-2M19 19l-2.5-2"/></svg></button>
+    <button class="pt-button pt-button--quiet pt-button--icon" id="settings-link" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+
+  <!-- Time watched against the time before the gate. -->
+  <div class="progress" id="progress">
+    <div class="progress-text">
+      <span id="time">-</span>
+      <span class="videos" id="videos">0 videos</span>
+    </div>
+    <div class="pt-progress" id="progress-bar"><div class="pt-progress-fill" id="progress-fill"></div></div>
   </div>
 
   <div class="intent empty" id="intent"></div>
 
-  <div class="snooze-row" id="snooze-controls">
-    <span class="snooze-label">Snooze</span>
-  </div>
+  <div class="snooze-row" id="snooze-controls"></div>
 
   <div class="snooze-active pt-card" id="snooze-active" style="display: none">
     <span class="remaining" id="snooze-remaining">-</span>
-    <button class="pt-button pt-button--sm" id="snooze-cancel">End snooze</button>
+    <button class="pt-button" id="snooze-cancel">End snooze</button>
   </div>
 
   <button class="session-cancel pt-button pt-button--quiet pt-button--block hidden" id="session-cancel">Cancel session</button>
-
-  <div class="footer">
-    <button class="debug-link pt-button pt-button--quiet pt-button--sm" id="settings-link">⚙ Settings</button>
-    <button class="debug-link pt-button pt-button--quiet pt-button--sm" id="debug-link">🐞 Debug</button>
-  </div>
 
   <script type="module" src="./main.js"></script>
 </body>

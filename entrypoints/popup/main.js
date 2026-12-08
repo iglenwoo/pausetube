@@ -1,12 +1,22 @@
 // PauseTube popup script
 
-const statsEl = document.getElementById("stats");
+const timeEl = document.getElementById("time");
+const videosEl = document.getElementById("videos");
+const progressBar = document.getElementById("progress-bar");
+const progressFill = document.getElementById("progress-fill");
 const intentEl = document.getElementById("intent");
 const snoozeControls = document.getElementById("snooze-controls");
 const snoozeActiveEl = document.getElementById("snooze-active");
 const snoozeRemaining = document.getElementById("snooze-remaining");
 const snoozeCancelBtn = document.getElementById("snooze-cancel");
 const sessionCancelBtn = document.getElementById("session-cancel");
+
+// 750000 ms -> "12m", 4500000 ms -> "1h 15m", 210000 ms -> "3.5m".
+function formatMinutes(ms) {
+  const min = ms / 60000;
+  if (min >= 60) return `${Math.floor(min / 60)}h ${Math.floor(min % 60)}m`;
+  return `${Math.round(min * 2) / 2}m`;
+}
 
 async function loadState() {
   try {
@@ -30,6 +40,7 @@ function buildSnoozeButtons(options) {
     const btn = document.createElement("button");
     btn.className = "snooze-btn pt-button";
     btn.textContent = `${min}m`;
+    btn.title = `Snooze ${min} min`;
     btn.addEventListener("click", async () => {
       await chrome.runtime.sendMessage({ type: "start-snooze", minutes: min, videoLimit: null });
       // Resume only the tab the user is looking at, like the in-page gate does.
@@ -46,21 +57,31 @@ function render(state) {
   const snooze = state.snooze || { active: false };
   buildSnoozeButtons(state.settings?.popupSnoozeOptions || [1, 5, 10]);
 
-  // Stats
-  let timeText = "-";
+  // Progress: time watched against the time before the gate.
+  const limitMs = state.settings?.highRiskMs || 3 * 60 * 1000;
+  let elapsed = 0;
   if (session.startTime) {
-    const elapsedBase = session.elapsedMs || 0;
     const runningElapsed = session.timerStartedAt ? Date.now() - session.timerStartedAt : 0;
-    const elapsed = elapsedBase + runningElapsed;
-    const min = Math.floor(elapsed / 60000);
-    timeText = min < 60 ? `${min}m` : `${Math.floor(min / 60)}h ${min % 60}m`;
+    elapsed = (session.elapsedMs || 0) + runningElapsed;
+  }
+  const watched = formatMinutes(Math.floor(elapsed / 60000) * 60000);
+  const over = elapsed >= limitMs;
+  if (!session.startTime) {
+    timeEl.textContent = "Not watching";
+  } else if (over) {
+    timeEl.textContent = `${watched} · ${formatMinutes(Math.floor((elapsed - limitMs) / 60000) * 60000)} past the gate`;
+  } else {
+    timeEl.textContent = `${watched} of ${formatMinutes(limitMs)}`;
   }
   const videos = session.videoCount || 0;
-  statsEl.textContent = `${timeText} · ${videos} video${videos !== 1 ? "s" : ""}`;
+  videosEl.textContent = `${videos} video${videos !== 1 ? "s" : ""}`;
+  progressFill.style.width = `${Math.min(100, (elapsed / limitMs) * 100)}%`;
+  progressBar.classList.toggle("pt-progress--over", over && !snooze.active);
+  progressBar.classList.toggle("pt-progress--snoozed", Boolean(snooze.active));
 
   // Intent
   if (session.intent && session.intent !== "Just browsing") {
-    intentEl.textContent = `🎯 ${session.intent}`;
+    intentEl.textContent = session.intent;
     intentEl.classList.remove("empty");
   } else {
     intentEl.classList.add("empty");

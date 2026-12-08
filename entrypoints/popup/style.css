@@ -8,7 +8,7 @@
 }
 
 body {
-  width: 280px;
+  width: 300px;
   font-family: var(--pt-font-family);
   font-size: var(--pt-font-size-body);
   line-height: var(--pt-line-height-body);
@@ -19,27 +19,47 @@ body {
 
 .header {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 10px;
+  align-items: center;
+  gap: var(--pt-space-2);
+  margin: calc(var(--pt-space-1) * -1) calc(var(--pt-space-2) * -1) var(--pt-space-3) 0;
 }
 
 .header h1 {
-  font-size: var(--pt-font-size-body-lg);
+  flex: 1;
+  font-size: var(--pt-font-size-title-sm);
   font-weight: var(--pt-font-weight-title);
 }
 
-.stats {
-  font-size: var(--pt-font-size-label);
-  color: var(--pt-color-text-muted);
+.mark {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.progress {
+  margin-bottom: var(--pt-space-3);
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--pt-space-2);
+  font-size: var(--pt-font-size-body-lg);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
+}
+
+.videos {
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-font-size-body-sm);
+  font-weight: 400;
 }
 
 .intent {
   color: var(--pt-color-accent-text);
-  font-size: var(--pt-font-size-label);
-  font-style: italic;
-  margin-bottom: var(--pt-space-4);
+  font-size: var(--pt-font-size-body);
+  margin-bottom: var(--pt-space-3);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -55,16 +75,15 @@ body {
   gap: var(--pt-space-2);
 }
 
-.snooze-label {
-  font-size: var(--pt-font-size-label);
-  color: var(--pt-color-text-muted);
-}
-
 .snooze-btn {
   flex: 1;
+  font-size: var(--pt-font-size-body);
   padding-left: var(--pt-space-1);
   padding-right: var(--pt-space-1);
 }
+
+/* Popup text runs one step above the components' defaults, because the
+   time and the snooze choices are the whole menu. */
 
 /* Active snooze */
 .snooze-active {
@@ -75,25 +94,16 @@ body {
 }
 
 .snooze-active .remaining {
-  font-size: var(--pt-font-size-body-sm);
+  font-size: var(--pt-font-size-body);
   color: var(--pt-color-accent-text);
   font-variant-numeric: tabular-nums;
 }
 
 .session-cancel {
+  font-size: var(--pt-font-size-body);
   margin-top: var(--pt-space-3);
 }
 
 .session-cancel.hidden {
   display: none;
-}
-
-.footer {
-  display: flex;
-  gap: var(--pt-space-2);
-  margin-top: var(--pt-space-3);
-}
-
-.debug-link {
-  flex: 1;
 }

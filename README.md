@@ -48,7 +48,7 @@ pnpm install
 pnpm dev      # dev build in dist/chrome-mv3-dev/ with hot reload; load it unpacked
 pnpm build    # production build in dist/chrome-mv3/
 pnpm zip      # store-ready zip in dist/
-pnpm icons    # regenerate public/icons/*.png from icons/icon.svg
+pnpm icons    # regenerate public/icons/*.png and site/icon.svg from icons/icon.svg
 pnpm tokens   # regenerate the token files from DESIGN.md
 pnpm lint     # check that all styles use the DESIGN.md tokens
 ```

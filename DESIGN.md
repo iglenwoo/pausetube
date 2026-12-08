@@ -282,6 +282,10 @@ The badge, the toast, and the intent reminder float straight on YouTube, which c
 - `rounded.lg` (12px): items on a card, such as stat tiles, and text areas, because a pill cannot hold many lines.
 - `rounded.sm` (6px) and `rounded.md` (8px): not used by the components. Do not use them for a control.
 
+### App icon
+
+The icon is the Pill tile: a `primary` square with a 40/128 corner radius and two `on-primary` pause bars. The source is `icons/icon.svg`. Run `pnpm icons` to write the toolbar PNGs (16, 32, 48 and 128 px) and `site/icon.svg`. The bars sit on whole pixels at every size, so keep their x positions at multiples of 8 in the 128 grid. Do not add a second color or a border. The toolbar badge draws the snooze count on top of the icon.
+
 ## Motion & Micro-interaction
 
 Hover and focus changes use `state-change` (150ms). Phases that appear, such as the snooze choices, use `surface-enter`. The toast fades out with `surface-exit`. The breathing animation takes its timing from the user's settings. Honor `prefers-reduced-motion`: the breathing rings do not show when it is set.

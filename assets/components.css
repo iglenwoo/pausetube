@@ -96,6 +96,25 @@
   width: 100%;
 }
 
+/* Icon: a round button that holds only an icon. Give it an aria-label. */
+.pt-button--icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--pt-color-text-muted);
+}
+
+.pt-button--icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pt-button--icon.pt-button--quiet:hover:not(:disabled),
+.pt-button--icon.pt-button--quiet[data-pt-state~="hover"] {
+  background: var(--pt-color-surface-raised);
+  color: var(--pt-color-text);
+}
+
 /* --- Input, select, textarea --- */
 
 .pt-input {
@@ -326,6 +345,31 @@
   .pt-dot--over {
     animation: none;
   }
+}
+
+/* --- Progress: a pill track that fills toward a limit ---
+   Set the fill width inline. The modifier names the same states as the dot. */
+
+.pt-progress {
+  overflow: hidden;
+  height: 6px;
+  border-radius: var(--pt-radius-full);
+  background: var(--pt-color-surface-raised);
+}
+
+.pt-progress-fill {
+  height: 100%;
+  border-radius: var(--pt-radius-full);
+  background: var(--pt-color-primary);
+  transition: width var(--pt-duration-state-change) var(--pt-ease-state-change);
+}
+
+.pt-progress--snoozed .pt-progress-fill {
+  background: var(--pt-color-status-snoozed);
+}
+
+.pt-progress--over .pt-progress-fill {
+  background: var(--pt-color-status-over);
 }
 
 /* --- Badge and toast: pills that float over YouTube ---
