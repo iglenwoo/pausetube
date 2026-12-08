@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PauseTube store screenshot</title>
+  <!-- One 1280x800 Chrome Web Store screenshot per ?n=1..4.
+       scripts/store-screenshots.mjs renders each one to a PNG. -->
+  <link rel="stylesheet" href="../../site/tokens.css">
+  <link rel="stylesheet" href="../../site/components.css">
+  <link rel="stylesheet" href="screens.css">
+</head>
+<body>
+  <main class="screen">
+    <div class="words">
+      <p class="brand"><img src="../../site/icon.svg" alt="" width="36" height="36">PauseTube</p>
+      <h1 id="title"></h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <figure class="shot"><img id="shot" alt=""></figure>
+  </main>
+
+  <script>
+    const SCREENS = {
+      1: {
+        file: "breathe",
+        title: "Take a breath before the next video",
+        lede: "After a few minutes, PauseTube pauses YouTube and breathes with you for ten seconds.",
+      },
+      2: {
+        file: "intent",
+        title: "Say what you came for",
+        lede: "When you open YouTube, PauseTube asks what you want to watch and keeps your answer in the corner.",
+      },
+      3: {
+        file: "thumbs",
+        title: "Calm thumbnails",
+        lede: "Thumbnails stay gray and blurred until you point at one. Videos open paused.",
+      },
+      4: {
+        file: "choose",
+        title: "Then choose on purpose",
+        lede: "Stop, or take a few more minutes. There is no off switch, and the toolbar icon counts your snoozes.",
+      },
+    };
+    const screen = SCREENS[new URLSearchParams(location.search).get("n")] || SCREENS[1];
+    document.getElementById("title").textContent = screen.title;
+    document.getElementById("lede").textContent = screen.lede;
+    document.getElementById("shot").src = `frames/${screen.file}.webp`;
+  </script>
+</body>
+</html>
