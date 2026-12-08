@@ -19,7 +19,7 @@ The popular systems are a poor fit for the content script on YouTube, and the ex
 |---|---|---|
 | Popup | `entrypoints/popup/index.html` | 280 px wide, inline `<style>` block |
 | Options page | `entrypoints/options/index.html` | Opens in a tab, 560 px column, inline `<style>` block |
-| YouTube overlays | `entrypoints/content/style.css`, `index.js` | Gate, breathing circle, intent prompt, badge, toast, minute pulse, summary panel |
+| YouTube overlays | `entrypoints/content/style.css`, `index.js` | Gate, breathing circle, intent prompt, badge, toast, minute pulse |
 | Debug page | `entrypoints/debug/index.html` | Session state and controls |
 | Marketing site | `site/style.css` | Separate palette, light and dark mode |
 

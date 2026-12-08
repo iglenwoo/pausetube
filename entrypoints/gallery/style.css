@@ -144,10 +144,6 @@ textarea.pt-input {
   height: 300px;
 }
 
-.stage-player {
-  height: 300px;
-}
-
 .stage-scrim {
   position: absolute;
   inset: 0;

@@ -3,7 +3,7 @@
 // the only place where raw values live.
 export default {
   plugins: ["stylelint-declaration-strict-value"],
-  ignoreFiles: ["assets/tokens.css", "site/tokens.css", ".output/**", ".wxt/**", "node_modules/**"],
+  ignoreFiles: ["assets/tokens.css", "site/tokens.css", "dist/**", ".output/**", ".wxt/**", "node_modules/**"],
   rules: {
     "color-no-hex": true,
     "color-named": "never",
