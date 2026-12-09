@@ -2,7 +2,8 @@
 //
 //   node scripts/store-screenshots.mjs
 //
-// Writes store/screenshots/1-breathe.png to 4-choose.png, each 1280x800.
+// Writes store/screenshots/1-breathe.png to 4-choose.png, each 1280x800,
+// and the 440x280 small promo tile, promo-tile.png, from promo.html.
 // It runs Chrome headless with a temporary profile. If Chrome is not at its
 // usual macOS path, set CHROME to the browser binary.
 
@@ -27,28 +28,35 @@ if (!chrome) {
   process.exit(1);
 }
 
+const SHOTS = [
+  ...SCREENS.map((name, i) => ({
+    out: `${i + 1}-${name}.png`,
+    url: `${pathToFileURL(join(DIR, "screens.html")).href}?n=${i + 1}`,
+    size: "1280,800",
+  })),
+  { out: "promo-tile.png", url: pathToFileURL(join(DIR, "promo.html")).href, size: "440,280" },
+];
+
 const profile = mkdtempSync(join(tmpdir(), "pausetube-shots-"));
 try {
-  SCREENS.forEach((name, i) => {
-    const n = i + 1;
-    const out = join(DIR, `${n}-${name}.png`);
-    const url = `${pathToFileURL(join(DIR, "screens.html")).href}?n=${n}`;
+  for (const shot of SHOTS) {
+    const out = join(DIR, shot.out);
     execFileSync(chrome, [
       "--headless=new",
       `--user-data-dir=${profile}`,
       "--no-first-run",
       "--hide-scrollbars",
       "--force-device-scale-factor=1",
-      "--window-size=1280,800",
+      `--window-size=${shot.size}`,
       "--virtual-time-budget=2000",
       `--screenshot=${out}.tmp.png`,
-      url,
+      shot.url,
     ], { stdio: "ignore" });
     // The store wants PNG without an alpha channel.
     execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", `${out}.tmp.png`, "-pix_fmt", "rgb24", out]);
     rmSync(`${out}.tmp.png`);
     console.log(`wrote ${out.slice(ROOT.length + 1)}`);
-  });
+  }
 } finally {
   rmSync(profile, { recursive: true, force: true });
 }

@@ -1,27 +1,31 @@
 # Chrome Web Store listing
 
-Upload: `dist/pausetube-0.1.0-chrome.zip` (built with `pnpm zip`).
+Upload: `dist/pausetube-0.1.1-chrome.zip` (built with `pnpm zip`).
 
 ## Store listing tab
 
-**Category:** Productivity
+**Category:** Lifestyle > Well-being (or Productivity > Workflow & Planning if Well-being is missing)
 **Language:** English
 
-**Summary** (132 chars max):
+**Name** (from the manifest, 75 chars max; the store searches it first):
 
-> YouTube nudges for ADHD brains. PauseTube does not block YouTube. It adds a short pause, so you choose to keep watching on purpose.
+> PauseTube: Mindful Timer & Autoplay Stop for YouTube
+
+**Summary** (from the manifest `description`, 132 chars max):
+
+> A mindful YouTube timer for ADHD. Stops autoplay, calms thumbnails, and adds a short pause so you watch on purpose, not by habit.
 
 **Description:**
 
 ```
-PauseTube is for people who open YouTube for one video and look up an hour later.
+PauseTube is a mindful YouTube timer for people who open YouTube for one video and look up an hour later. It helps with ADHD, screen time, and the pull of autoplay and Shorts.
 
 It does not block YouTube. Blocking tends to fail: you turn it off, or you find a way around it. PauseTube adds small pauses to the loop instead, so you notice where your time goes and decide on purpose.
 
 WHAT IT DOES
 
 - Intent prompt: when you open YouTube, it asks what you are here to watch. Your answer stays in the corner of the page.
-- Time gate: after a few minutes, it pauses the video, breathes with you for about ten seconds, and then asks what you want to do: stop, take a few more minutes, or end the session.
+- Time gate (a soft time limit): after a few minutes, it pauses the video, breathes with you for about ten seconds, and then asks what you want to do: stop, take a few more minutes, or end the session.
 - Session timer: a small badge shows the minutes left before the gate, the minutes left in a snooze, or the minutes past the gate.
 - Snooze count: the toolbar icon shows how many times you snoozed in this session. Its color gets more serious with each snooze.
 - Stop autoplay: every video and Short opens paused, including the next one in the queue. Your first click or key press lets it play. Thumbnails do not play a preview on hover.
@@ -48,7 +52,7 @@ Open source (MIT): https://github.com/iglenwoo/pausetube
 Graphics:
 - Store icon 128x128: `public/icons/icon128.png`
 - Screenshots, 1280x800: `store/screenshots/1-breathe.png` to `4-choose.png`. Upload them in this order. To make them again, run `node scripts/store-screenshots.mjs`.
-- Small promo tile 440x280: optional
+- Small promo tile 440x280: `store/screenshots/promo-tile.png`
 
 ## Privacy practices tab
 

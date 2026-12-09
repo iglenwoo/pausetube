@@ -12,7 +12,10 @@ const ICONS = {
 export default defineConfig({
   outDir: "dist",
   manifest: {
-    name: "PauseTube",
+    // The store searches the name, so it carries what PauseTube does.
+    // short_name is for places with little room.
+    name: "PauseTube: Mindful Timer & Autoplay Stop for YouTube",
+    short_name: "PauseTube",
     homepage_url: "https://pausetube.com",
     permissions: ["storage", "scripting", "tabs", "webNavigation", "alarms"],
     host_permissions: ["https://www.youtube.com/*"],

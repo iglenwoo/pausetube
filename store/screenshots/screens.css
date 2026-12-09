@@ -60,3 +60,27 @@ h1 {
   object-fit: cover;
   object-position: top;
 }
+
+/* The 440x280 small promo tile (promo.html). */
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 440px;
+  height: 280px;
+  padding: 0 var(--pt-space-10);
+  overflow: hidden;
+}
+
+.tile .brand {
+  margin-bottom: var(--pt-space-4);
+  font-size: var(--pt-font-size-site-h1);
+}
+
+.tile-line {
+  margin: 0;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-font-size-site-lede);
+  line-height: var(--pt-line-height-site-lede);
+}
