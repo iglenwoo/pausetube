@@ -45,6 +45,7 @@ main,
 
 .site-footer {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--pt-space-6);
   padding-top: var(--pt-space-10);
   padding-bottom: var(--pt-space-12);
