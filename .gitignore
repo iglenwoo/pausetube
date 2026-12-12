@@ -6,7 +6,8 @@ icons/node_modules/
 .DS_Store
 .idea/
 .vscode/
-.claude/
+.claude/*
+!.claude/skills/
 
 # WXT build output
 dist/
