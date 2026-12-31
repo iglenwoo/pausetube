@@ -22,6 +22,49 @@ export class AskError extends Error {
   }
 }
 
+// The fallback for accounts with no Ask button under videos: "Ask YouTube" in
+// the search bar. Its answer page has an address, so there is nothing to type.
+// Where Ask YouTube is not available, YouTube drops the page parameter and
+// shows normal search results.
+const ASK_PAGE = "ai_search";
+
+// The search box is a textarea on accounts that have Ask YouTube, and an input
+// on accounts that do not. The Ask YouTube button itself is not a safe sign:
+// YouTube hides it while the search box holds text.
+export function hasAskYouTubeSearch() {
+  return document.querySelector('yt-searchbox textarea[name="search_query"]') !== null;
+}
+
+// Ask YouTube is a search: a short question gets a short answer, padded with
+// other videos. Three parts of this question change that. The title helps it
+// find the video, "8 key points" sets the length, and "only this video" keeps
+// others out. Do not ask for timestamps: it makes them up from other videos.
+const askSearchQuestion = (title) =>
+  `Go through ${title ? `the video "${title}"` : "this video"} from start to end. ` +
+  "List its 8 key points, and explain each one in detail. Use only this video";
+
+// With no prompt, asks for a full summary.
+export function askSearchUrl({ videoId, title, prompt }) {
+  const address = `https://www.youtube.com/watch?v=${videoId}`;
+  const query = prompt
+    ? `${prompt}: ${title ? `"${title}" ` : ""}${address}`
+    : `${askSearchQuestion(title)}: ${address}`;
+  const url = new URL("https://www.youtube.com/results");
+  url.searchParams.set("search_query", query);
+  url.searchParams.set("page", ASK_PAGE);
+  return url.href;
+}
+
+export function isAskSearchUrl(href) {
+  if (!href) return false;
+  const url = new URL(href);
+  return (
+    url.hostname === "www.youtube.com" &&
+    url.pathname === "/results" &&
+    url.searchParams.get("page") === ASK_PAGE
+  );
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function waitFor(fn, { timeout, signal, every = 250 }) {

@@ -2,7 +2,7 @@
 // Injected into YouTube pages: blur, intent prompt, floating badge, YouTube Ask
 
 import { PauseTubeConfig as CONFIG } from "@/utils/config";
-import { askYouTube, syntheticKeyEvents } from "@/utils/ask";
+import { askYouTube, hasAskYouTubeSearch, isAskSearchUrl, syntheticKeyEvents } from "@/utils/ask";
 import "./style.css";
 
 export default defineContentScript({
@@ -550,6 +550,7 @@ export default defineContentScript({
       if (!settings.intentPromptEnabled) return false;
       if (isSnoozed()) return false;
       if (currentState.session.intent) return false;
+      if (currentState.summaryTab && isAskSearchUrl(location.href)) return false;
       if (!settings.promptOnDirectLinks && isDirectVideoLink()) return false;
       return true;
     }
@@ -745,13 +746,52 @@ export default defineContentScript({
 
       // PauseTube types the question from Settings and sends it.
       askYouTube({ videoId, prompt, signal: a.abort.signal })
-        .catch((err) => {
-          if (ask === a && err.code !== "aborted") showNote(err.message);
+        .catch(async (err) => {
+          if (ask !== a || err.code === "aborted") return;
+          if (err.code === "no-ask" && hasAskYouTubeSearch()) await openSummaryTab(videoId, prompt);
+          else showNote(err.message);
         })
         .finally(() => {
           // The answer is on screen (or there is none). Play is the user's call.
           if (ask === a) stopPauseEnforcement("ask");
         });
+    }
+
+    // This account has no Ask button under the video, but it has Ask YouTube in
+    // the search bar. That leaves the video page, so it gets its own tab.
+    async function openSummaryTab(videoId, prompt) {
+      const title = document.querySelector("ytd-watch-metadata h1")?.textContent;
+      // Ask YouTube needs a fuller question than the Ask panel does. The
+      // user's own question goes as it is.
+      const isDefault = prompt === CONFIG.DEFAULT_SETTINGS.askPrompt;
+      // Behind a gate or the intent prompt, open the tab without going to it,
+      // so the summary is not a way around the pause.
+      const active = !document.querySelector(".pausetube-feed-banner, .pausetube-intent-overlay");
+      const { result } = await chrome.runtime.sendMessage({
+        type: "open-summary",
+        videoId,
+        title: title?.replaceAll('"', "'").replace(/\s+/g, " ").trim(),
+        prompt: isDefault ? null : prompt,
+        active,
+      });
+      if (result === "failed") showNote("The summary tab didn’t open.");
+      else if (result === "already-open" || (result === "opened" && !active)) {
+        showNote("The summary is open in another tab.");
+      }
+    }
+
+    // The search box can promise Ask YouTube and the page still show normal
+    // results. YouTube drops the page parameter then, within a few seconds.
+    function checkSummaryPage() {
+      const isVideoQuestion = () =>
+        location.pathname === "/results" &&
+        new URLSearchParams(location.search).get("search_query")?.includes("/watch?v=");
+      if (!currentState?.summaryTab || !isVideoQuestion()) return;
+      setTimeout(() => {
+        if (isVideoQuestion() && !isAskSearchUrl(location.href)) {
+          showNote("YouTube Ask isn’t available for this video.");
+        }
+      }, 5000);
     }
 
     function showNote(text) {
@@ -871,6 +911,7 @@ export default defineContentScript({
       await fetchState();
       applyRiskUI();
       syncWatchPage();
+      checkSummaryPage();
 
       // Intent prompt
       if (shouldShowIntent()) {

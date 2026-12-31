@@ -2,6 +2,7 @@
 // Manages session state, timers, snooze logic, and badge updates
 
 import { PauseTubeConfig } from "@/utils/config";
+import { askSearchUrl, isAskSearchUrl } from "@/utils/ask";
 
 const { effectiveSettings, toSparse, snoozeBadgeColors } = PauseTubeConfig;
 
@@ -178,11 +179,15 @@ export default defineBackground(() => {
   }
 
   async function syncTimerWithYouTubeTabs() {
-    const [{ session }, youtubeTabsOpen] = await Promise.all([getState(), hasOpenYouTubeTabs()]);
+    const [{ session }, youtubeTabsOpen, readingSummary] = await Promise.all([
+      getState(),
+      hasOpenYouTubeTabs(),
+      isSummaryInFront(),
+    ]);
 
     if (!session.startTime) return session;
 
-    const nextSession = youtubeTabsOpen ? resumeTimer(session) : pauseTimer(session);
+    const nextSession = youtubeTabsOpen && !readingSummary ? resumeTimer(session) : pauseTimer(session);
     if (
       nextSession.elapsedMs !== session.elapsedMs ||
       nextSession.timerStartedAt !== session.timerStartedAt ||
@@ -193,6 +198,60 @@ export default defineBackground(() => {
 
     return nextSession;
   }
+
+  // --- Summary Tabs ---
+
+  // Tabs that PauseTube opened on the Ask YouTube answer page, as
+  // { tabId: videoId }. Time spent reading one does not count. An Ask YouTube
+  // page that the user opened is not in here, and counts as usual.
+  async function getSummaryTabs() {
+    const { summaryTabs } = await chrome.storage.session.get("summaryTabs");
+    return summaryTabs || {};
+  }
+
+  async function isSummaryInFront() {
+    const [[tab], summaryTabs] = await Promise.all([
+      chrome.tabs.query({ active: true, lastFocusedWindow: true }),
+      getSummaryTabs(),
+    ]);
+    return Boolean(tab && tab.id in summaryTabs && isAskSearchUrl(tab.url || tab.pendingUrl));
+  }
+
+  // Returns "opened", "already-open", or "same-tab" (the user went from the
+  // summary to its video, so they have read it).
+  async function openSummary({ videoId, title, prompt, active }, opener) {
+    const summaryTabs = await getSummaryTabs();
+    if (summaryTabs[opener.id] === videoId) return "same-tab";
+    for (const [id, summarized] of Object.entries(summaryTabs)) {
+      if (summarized !== videoId) continue;
+      const tab = await chrome.tabs.get(Number(id)).catch(() => null);
+      if (tab && isAskSearchUrl(tab.url || tab.pendingUrl)) return "already-open";
+    }
+
+    await ensureSession(); // count the time up to now before the timer stops
+    const tab = await chrome.tabs.create({
+      url: askSearchUrl({ videoId, title, prompt }),
+      active,
+      openerTabId: opener.id,
+      windowId: opener.windowId,
+      index: opener.index + 1,
+    });
+    await chrome.storage.session.set({ summaryTabs: { ...summaryTabs, [tab.id]: videoId } });
+    await syncTimerWithYouTubeTabs();
+    return "opened";
+  }
+
+  // Stop the timer when a summary comes to the front, and start it again when
+  // the user leaves it.
+  async function onFrontTabChanged() {
+    if (Object.keys(await getSummaryTabs()).length === 0) return;
+    const { session } = await getState();
+    if (session.timerStartedAt && (await isSummaryInFront())) await ensureSession();
+    await syncTimerWithYouTubeTabs();
+  }
+
+  chrome.tabs.onActivated.addListener(onFrontTabChanged);
+  chrome.windows.onFocusChanged.addListener(onFrontTabChanged);
 
   // --- Video Tracking ---
 
@@ -296,7 +355,10 @@ export default defineBackground(() => {
     }
   });
 
-  chrome.tabs.onRemoved.addListener(async () => {
+  chrome.tabs.onRemoved.addListener(async (tabId) => {
+    const { [tabId]: closed, ...summaryTabs } = await getSummaryTabs();
+    if (closed) await chrome.storage.session.set({ summaryTabs });
+
     if (await hasOpenYouTubeTabs()) {
       await syncTimerWithYouTubeTabs();
       await updateBadge();
@@ -365,7 +427,16 @@ export default defineBackground(() => {
 
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg.type === "get-state") {
-      getState().then(sendResponse);
+      Promise.all([getState(), getSummaryTabs()]).then(([state, summaryTabs]) =>
+        sendResponse({ ...state, summaryTab: sender.tab?.id in summaryTabs })
+      );
+      return true;
+    }
+    if (msg.type === "open-summary") {
+      // A video opened in a background tab must not pull the user to its summary.
+      openSummary({ ...msg, active: msg.active && sender.tab.active }, sender.tab)
+        .then((result) => sendResponse({ result }))
+        .catch(() => sendResponse({ result: "failed" }));
       return true;
     }
     if (msg.type === "set-intent") {

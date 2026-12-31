@@ -101,7 +101,7 @@ const SETTINGS_SCHEMA = [
     key: "askPrompt",
     group: "YouTube Ask",
     label: "Question for each new video",
-    help: "PauseTube pauses the video and asks this in YouTube’s Ask panel. Leave it empty to skip. Ask needs a signed-in account and isn’t on every video.",
+    help: "PauseTube pauses the video and asks this in YouTube’s Ask panel, or in a new tab if your account only has Ask YouTube in the search bar. Leave it empty to skip. Ask needs a signed-in account and isn’t on every video.",
     type: "text", default: "Summarize the video", maxLength: 200, placeholder: "Off",
   },
 ];

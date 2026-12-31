@@ -30,7 +30,7 @@ WHAT IT DOES
 - Snooze count: the toolbar icon shows how many times you snoozed in this session. Its color gets more serious with each snooze.
 - Stop autoplay: every video and Short opens paused, including the next one in the queue. Your first click or key press lets it play. Thumbnails do not play a preview on hover.
 - Calm thumbnails: thumbnails show in gray and stay blurred until you point at one. A paused video is gray too.
-- Ask YouTube: when a video opens, PauseTube types a question into YouTube's own Ask feature, such as "Summarize the video", so you can read what a video is about before you press play. You can change the question or turn it off.
+- Ask YouTube: when a video opens, PauseTube types a question into YouTube's own Ask feature, such as "Summarize the video", so you can read what a video is about before you press play. You can change the question or turn it off. If your account has no Ask button under videos, the answer opens in a new tab, through Ask YouTube in the search bar.
 - No off switch: you can snooze the nudges for a few minutes, but there is no disable toggle.
 
 SETTINGS
@@ -41,7 +41,7 @@ PRIVACY
 
 PauseTube keeps your settings and the current session in Chrome's local storage on your device. It has no servers, no account, and no analytics, and it sends nothing to its developer. It runs only on youtube.com.
 
-The one thing that leaves your device is the Ask YouTube question. PauseTube types it into YouTube's Ask feature on the page, as you would yourself, so it goes to YouTube in your signed-in account. Turn Ask YouTube off in Settings to stop this.
+The one thing that leaves your device is the Ask YouTube question. PauseTube types it into YouTube's Ask feature on the page, or opens it with the video's title and address in Ask YouTube search, as you would yourself. It goes to YouTube in your signed-in account. Turn Ask YouTube off in Settings to stop this.
 
 Open source (MIT): https://github.com/iglenwoo/pausetube
 ```

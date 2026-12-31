@@ -15,6 +15,12 @@
   visibility: hidden !important;
 }
 
+/* The Ask panel sits in that column. A hidden box cannot take focus, so
+   PauseTube could not type its question while the gate is up. */
+.pausetube-blur ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer[target-id="PAyouchat"] {
+  visibility: visible !important;
+}
+
 /* Full-page dim overlay. Sits behind the banner (z-index 9998 < 9999).
    Eats clicks: the gate is modal, so nothing behind it stays reachable. The
    banner's own buttons sit above this layer and still work. */
