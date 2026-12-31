@@ -760,7 +760,9 @@ export default defineContentScript({
     // This account has no Ask button under the video, but it has Ask YouTube in
     // the search bar. That leaves the video page, so it gets its own tab.
     async function openSummaryTab(videoId, prompt) {
-      // The default question names no video. This one leads into the address.
+      const title = document.querySelector("ytd-watch-metadata h1")?.textContent;
+      // Ask YouTube needs a fuller question than the Ask panel does. The
+      // user's own question goes as it is.
       const isDefault = prompt === CONFIG.DEFAULT_SETTINGS.askPrompt;
       // Behind a gate or the intent prompt, open the tab without going to it,
       // so the summary is not a way around the pause.
@@ -768,7 +770,8 @@ export default defineContentScript({
       const { result } = await chrome.runtime.sendMessage({
         type: "open-summary",
         videoId,
-        prompt: isDefault ? "Summarize this video" : prompt,
+        title: title?.replaceAll('"', "'").replace(/\s+/g, " ").trim(),
+        prompt: isDefault ? null : prompt,
         active,
       });
       if (result === "failed") showNote("The summary tab didn’t open.");

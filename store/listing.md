@@ -41,7 +41,7 @@ PRIVACY
 
 PauseTube keeps your settings and the current session in Chrome's local storage on your device. It has no servers, no account, and no analytics, and it sends nothing to its developer. It runs only on youtube.com.
 
-The one thing that leaves your device is the Ask YouTube question. PauseTube types it into YouTube's Ask feature on the page, or opens it with the video's address in Ask YouTube search, as you would yourself. It goes to YouTube in your signed-in account. Turn Ask YouTube off in Settings to stop this.
+The one thing that leaves your device is the Ask YouTube question. PauseTube types it into YouTube's Ask feature on the page, or opens it with the video's title and address in Ask YouTube search, as you would yourself. It goes to YouTube in your signed-in account. Turn Ask YouTube off in Settings to stop this.
 
 Open source (MIT): https://github.com/iglenwoo/pausetube
 ```

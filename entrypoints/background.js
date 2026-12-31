@@ -219,7 +219,7 @@ export default defineBackground(() => {
 
   // Returns "opened", "already-open", or "same-tab" (the user went from the
   // summary to its video, so they have read it).
-  async function openSummary({ videoId, prompt, active }, opener) {
+  async function openSummary({ videoId, title, prompt, active }, opener) {
     const summaryTabs = await getSummaryTabs();
     if (summaryTabs[opener.id] === videoId) return "same-tab";
     for (const [id, summarized] of Object.entries(summaryTabs)) {
@@ -230,7 +230,7 @@ export default defineBackground(() => {
 
     await ensureSession(); // count the time up to now before the timer stops
     const tab = await chrome.tabs.create({
-      url: askSearchUrl(videoId, prompt),
+      url: askSearchUrl({ videoId, title, prompt }),
       active,
       openerTabId: opener.id,
       windowId: opener.windowId,

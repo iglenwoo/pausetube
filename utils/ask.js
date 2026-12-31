@@ -35,9 +35,22 @@ export function hasAskYouTubeSearch() {
   return document.querySelector('yt-searchbox textarea[name="search_query"]') !== null;
 }
 
-export function askSearchUrl(videoId, prompt) {
+// Ask YouTube is a search: a short question gets a short answer, padded with
+// other videos. Three parts of this question change that. The title helps it
+// find the video, "8 key points" sets the length, and "only this video" keeps
+// others out. Do not ask for timestamps: it makes them up from other videos.
+const askSearchQuestion = (title) =>
+  `Go through ${title ? `the video "${title}"` : "this video"} from start to end. ` +
+  "List its 8 key points, and explain each one in detail. Use only this video";
+
+// With no prompt, asks for a full summary.
+export function askSearchUrl({ videoId, title, prompt }) {
+  const address = `https://www.youtube.com/watch?v=${videoId}`;
+  const query = prompt
+    ? `${prompt}: ${title ? `"${title}" ` : ""}${address}`
+    : `${askSearchQuestion(title)}: ${address}`;
   const url = new URL("https://www.youtube.com/results");
-  url.searchParams.set("search_query", `${prompt}: https://www.youtube.com/watch?v=${videoId}`);
+  url.searchParams.set("search_query", query);
   url.searchParams.set("page", ASK_PAGE);
   return url.href;
 }
