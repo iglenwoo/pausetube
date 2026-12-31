@@ -1,6 +1,6 @@
 {
   "name": "pausetube",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "A mindful YouTube timer for ADHD. Stops autoplay, calms thumbnails, and adds a short pause so you watch on purpose, not by habit.",
   "license": "MIT",
   "private": true,

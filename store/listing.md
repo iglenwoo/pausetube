@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-Upload: `dist/pausetube-0.1.1-chrome.zip` (built with `pnpm zip`).
+Upload: `dist/pausetube-0.2.0-chrome.zip` (built with `pnpm zip`).
 
 ## Store listing tab
 
@@ -64,7 +64,7 @@ Graphics:
 
 - `storage`: Saves the user's settings, the current browsing session (start time, timer, snooze state) and snooze counts in chrome.storage.local. Nothing leaves the device.
 - `alarms`: Ends a snooze when its time is up, and refreshes the toolbar badge once a minute, even after the service worker has gone idle.
-- `tabs`: Finds open YouTube tabs to know whether a session is active, keeps the timer running only while one is open, and closes the current YouTube tab when the user chooses "done" in the gate.
+- `tabs`: Finds open YouTube tabs to know whether a session is active, keeps the timer running only while one is open, closes the current YouTube tab when the user chooses "done" in the gate, opens the Ask YouTube summary in a new tab, and stops the timer while that tab is in front.
 - `scripting`: On install or update, injects the PauseTube content script into YouTube tabs that were already open, so they work without a reload.
 - `webNavigation`: YouTube is a single-page app. Navigation events on youtube.com tell PauseTube when the user moves to a new video without a full page load, so it can count the videos watched in the current session (stored locally only).
 - Host permission `https://www.youtube.com/*`: The extension's only job is on YouTube. It shows the intent prompt, timer badge and gate overlay on youtube.com and nowhere else.
