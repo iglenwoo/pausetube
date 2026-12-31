@@ -36,7 +36,7 @@ YouTube's Ask feature (Gemini) answers questions about a video. YouTube offers i
 Some accounts have no Ask button under videos, but have Ask YouTube in the search bar. If there is no Ask button after 10 seconds, PauseTube looks for that:
 
 1. It looks at the search box. The box is a `textarea` on accounts that have Ask YouTube, and an `input` on accounts that do not.
-2. It opens `/results?search_query=<question, title, and video URL>&page=ai_search` in a new tab. YouTube answers there, so there is nothing to type. Ask YouTube gives short answers to short questions, so the default question becomes a request for 8 key points in detail, from this video only. Your own question goes as it is. If a gate or the intent prompt is on screen, the tab opens in the background.
+2. It opens `/results?search_query=<question, title, and video URL>&page=ai_search` in a new tab. YouTube answers there, so there is nothing to type. Ask YouTube gives short answers to short questions, so the default question becomes a request for 5 to 15 key points in detail, from this video only. Your own question goes as it is. If a gate or the intent prompt is on screen, the tab opens in the background.
 3. The summary page does not add to the video count, and the timer stops while that tab is in front. PauseTube opens one summary tab for each video, not one for each reload.
 
 If neither is available, a short note says so and the video is left alone. A snooze does not skip the question.

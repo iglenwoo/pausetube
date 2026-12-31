@@ -37,11 +37,12 @@ export function hasAskYouTubeSearch() {
 
 // Ask YouTube is a search: a short question gets a short answer, padded with
 // other videos. Three parts of this question change that. The title helps it
-// find the video, "8 key points" sets the length, and "only this video" keeps
-// others out. Do not ask for timestamps: it makes them up from other videos.
+// find the video, "5 to 15 key points" lets the length fit the video, and "only
+// this video" keeps others out. With no number, short videos get padded again.
+// Do not ask for timestamps: it makes them up from other videos.
 const askSearchQuestion = (title) =>
   `Go through ${title ? `the video "${title}"` : "this video"} from start to end. ` +
-  "List its 8 key points, and explain each one in detail. Use only this video";
+  "List its 5 to 15 key points, and explain each one in detail. Use only this video";
 
 // With no prompt, asks for a full summary.
 export function askSearchUrl({ videoId, title, prompt }) {
