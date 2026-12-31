@@ -11,7 +11,7 @@ YouTube nudges for ADHD brains. PauseTube does not block YouTube. It adds a shor
 - **Snooze, no off switch.** Suppress nudges for 1/5/10 min from the popup, or 1/3 min from the overlay. No disable toggle.
 - **Stop autoplay (on by default).** Every video and Short opens paused, including the next one in the queue and the next Short you scroll to. Your first click or key press lets play through. Thumbnails do not play a preview on hover. A snooze does not change this.
 - **Calm thumbnails (on by default).** Thumbnails show in gray and stay blurred until you point at them. Then they get sharp, but stay gray. A paused video, a Short included, is gray too, and blurred when blur is on, until it plays. Cards also lose YouTube's colored hover effect. You can choose gray only, or turn it off. A snooze does not change this.
-- **Ask YouTube (on by default).** Each video opens paused, and PauseTube sends a question to YouTube's own Ask feature. The default question is "Summarize the video". You can write your own, for example "요약". The answer shows in YouTube's Ask panel, and you decide whether to press play.
+- **Ask YouTube (on by default).** Each video opens paused, and PauseTube sends a question to YouTube's own Ask feature. The default question is "Summarize the video". You can write your own, for example "요약". The answer shows in YouTube's Ask panel, and you decide whether to press play. If your account has no Ask button under videos, the answer opens in a new tab, through Ask YouTube in the search bar.
 
 ## Settings
 
@@ -33,7 +33,13 @@ YouTube's Ask feature (Gemini) answers questions about a video. YouTube offers i
 3. Type the question from Settings into the Ask box with `document.execCommand("insertText")` and one `keyup`, and click Send. YouTube enables Send only after a key event. If the box empties before Send, PauseTube tries once more.
 4. The answer stays in YouTube's Ask panel. PauseTube follows it until YouTube adds its follow-up question chips, then lets go of the pause.
 
-If a video has no Ask button, a short note says so and the video is left alone. A snooze does not skip the question.
+Some accounts have no Ask button under videos, but have Ask YouTube in the search bar. If there is no Ask button after 10 seconds, PauseTube looks for that:
+
+1. It looks at the search box. The box is a `textarea` on accounts that have Ask YouTube, and an `input` on accounts that do not.
+2. It opens `/results?search_query=<question>: <video URL>&page=ai_search` in a new tab. YouTube answers there, so there is nothing to type. The default question becomes "Summarize this video". If a gate or the intent prompt is on screen, the tab opens in the background.
+3. The summary page does not add to the video count, and the timer stops while that tab is in front. PauseTube opens one summary tab for each video, not one for each reload.
+
+If neither is available, a short note says so and the video is left alone. A snooze does not skip the question.
 
 The selectors use element names, not English labels, so the flow also works when YouTube's UI is in another language. PauseTube's focus trap lets its own `keyup` through while a gate is on screen.
 

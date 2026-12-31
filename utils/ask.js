@@ -22,6 +22,36 @@ export class AskError extends Error {
   }
 }
 
+// The fallback for accounts with no Ask button under videos: "Ask YouTube" in
+// the search bar. Its answer page has an address, so there is nothing to type.
+// Where Ask YouTube is not available, YouTube drops the page parameter and
+// shows normal search results.
+const ASK_PAGE = "ai_search";
+
+// The search box is a textarea on accounts that have Ask YouTube, and an input
+// on accounts that do not. The Ask YouTube button itself is not a safe sign:
+// YouTube hides it while the search box holds text.
+export function hasAskYouTubeSearch() {
+  return document.querySelector('yt-searchbox textarea[name="search_query"]') !== null;
+}
+
+export function askSearchUrl(videoId, prompt) {
+  const url = new URL("https://www.youtube.com/results");
+  url.searchParams.set("search_query", `${prompt}: https://www.youtube.com/watch?v=${videoId}`);
+  url.searchParams.set("page", ASK_PAGE);
+  return url.href;
+}
+
+export function isAskSearchUrl(href) {
+  if (!href) return false;
+  const url = new URL(href);
+  return (
+    url.hostname === "www.youtube.com" &&
+    url.pathname === "/results" &&
+    url.searchParams.get("page") === ASK_PAGE
+  );
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function waitFor(fn, { timeout, signal, every = 250 }) {
